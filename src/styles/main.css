@@ -1,0 +1,40 @@
+:root {
+  --font-primary: "Plus Jakarta Sans", sans-serif;
+  --color-accent: #36783f;
+  --color-primary: #144668;
+  --color-light: #d2dddc;
+  --color-light-gray: #97a8b1;
+  --color-green-light: #85b17b;
+  --color-secondary: #335e69;
+  --color-dry-green: #658e74;
+  --color-8: #5d798c;
+  --color-9: #29526d;
+  --color-dark-blue: #183d59;
+}
+
+body {
+  font-family: var(--font-primary);
+}
+
+h1 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+}
+
+h2 {
+  font-weight: 500;
+}
+
+p {
+  font-weight: 400;
+}
+
+.light-text {
+  font-weight: 200;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

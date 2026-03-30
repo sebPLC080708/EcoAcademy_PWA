@@ -1,0 +1,37 @@
+.field-container {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem 0;
+}
+
+.field-container label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-light-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.field-container input {
+  font-size: 1rem;
+  font-family: var(--font-primary);
+  color: #1f2937;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 2px 0;
+  width: 100%;
+}
+
+.field-container input:focus {
+  color: var(--color-primary);
+}
+
+.error {
+  font-size: 0.8rem;
+  color: #dc2626;
+  margin-top: 4px;
+  font-weight: 500;
+}

@@ -1,0 +1,77 @@
+.profile-layout {
+  min-height: 100vh;
+  background-color: #f5f7f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.picture-row {
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  padding: 3rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pic-container {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-row {
+  flex: 1;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.info-row form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.submit-profile-info {
+  margin-top: 2rem;
+  padding: 12px 24px;
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+  width: 100%;
+}
+
+.submit-profile-info:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .info-row {
+    padding: 1.5rem 1rem;
+  }
+}

@@ -1,0 +1,55 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.course-container {
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+}
+
+.course-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.info-container {
+  padding: 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+  line-height: 1.3;
+}
+
+.card-author {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.card-hours {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-top: 4px;
+  background-color: #f0f8f0;
+  border-radius: 10px;
+  padding: 2px 8px;
+  width: fit-content;
+}
+
+.course-link {
+  text-decoration: none;
+}
