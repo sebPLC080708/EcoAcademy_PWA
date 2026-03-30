@@ -1,63 +1,17 @@
 import "./Profile.css";
 import InfoField from "../../components/InfoField/InfoField";
-import { useState } from "react";
 import { useLoaderData } from "react-router";
-import validators from "../../utils/validators";
+import { useProfileForm } from "../../hooks/useProfileForm";
 
 function Profile() {
   const userInfo = useLoaderData();
-  const [formData, setFormData] = useState({
-    name: userInfo.name,
-    email: userInfo.email,
-    school: userInfo.school,
-    username: userInfo.username,
-  });
-
-  const [errors, setErrors] = useState({});
-
-  function validate(field, value) {
-    setErrors((prev) => {
-      const newErrors = { ...prev };
-
-      const errorMessage = validators[field]?.(value);
-
-      if (errorMessage) {
-        newErrors[field] = errorMessage;
-      } else {
-        delete newErrors[field];
-      }
-
-      return newErrors;
-    });
-  }
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    validate(name, value);
-  };
+  const { formData, errors, handleChange, validateAll } =
+    useProfileForm(userInfo);
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    const newErrors = {};
-
-    Object.keys(formData).forEach((field) => {
-      const value = formData[field];
-      const errorMessage = validators[field]?.(value);
-
-      if (errorMessage) {
-        newErrors[field] = errorMessage;
-      }
-    });
-
-    setErrors(newErrors);
-
-    if (Object.keys(newErrors).length > 0) {
-      return;
-    }
-
-    // TODO: Replace with a React Router action (see TASK 6 in project notes)
+    if (!validateAll()) return;
     alert("Cambios guardados (mock)");
   }
 
