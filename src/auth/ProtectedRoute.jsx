@@ -1,6 +1,8 @@
 import { Navigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
-function ProtectedRoute({ isAuthenticated, children }) {
+function ProtectedRoute({ children }) {
+  const { isAuthenticated } = useAuth();
   if (!isAuthenticated) {
     return <Navigate to={"/"} />;
   }
