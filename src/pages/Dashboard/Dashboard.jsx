@@ -21,7 +21,7 @@ function Dashboard() {
       <div className="course-layout">
         {courses.map((card) => (
           <div className="course" key={card.id}>
-            <CourseCard {...card} />
+            <CourseCard course={card} />
           </div>
         ))}
       </div>

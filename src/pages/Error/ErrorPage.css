@@ -1,0 +1,44 @@
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f7f5;
+  padding: 2rem;
+}
+
+.error-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.error-status {
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.error-message {
+  font-size: 1.1rem;
+  color: #6b7280;
+  max-width: 400px;
+}
+
+.error-home-link {
+  margin-top: 0.5rem;
+  padding: 10px 24px;
+  background-color: var(--color-accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.error-home-link:hover {
+  background-color: var(--color-primary);
+}

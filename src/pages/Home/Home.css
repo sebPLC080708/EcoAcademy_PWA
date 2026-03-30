@@ -52,160 +52,13 @@
 .button-cta:hover {
   background-color: white;
   color: var(--color-accent);
-  transform: scale(1.15);
-}
-
-/* ─── Benefits ─── */
-.benefits-section {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-  padding: 4rem 6rem;
-  background: white;
-}
-
-.benefit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-}
-
-.benefit-img-container {
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.benefit-img {
-  width: 100px;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.benefit-text {
-  font-size: 0.95rem;
-  color: #374151;
-  line-height: 1.6;
-}
-
-/* ─── Examples / Carousel ─── */
-.examples-section {
-  display: grid;
-  grid-template-columns: 55fr 45fr;
-  background-image: linear-gradient(
-    325deg,
-    rgba(43, 87, 10, 0.85),
-    rgba(43, 87, 10)
-  );
-  min-height: 400px;
-}
-
-.example-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  color: white;
-  font-weight: normal;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.carrousel-layout {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem 0;
-}
-
-.carrousel-container {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.carrousel-window {
-  width: 400px;
-  overflow: hidden;
-}
-
-.carrousel-track {
-  display: flex;
-  transition: transform 0.4s ease;
-}
-
-.carrousel-slide {
-  min-width: 400px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.slide {
-  width: 400px;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.carrousel-slide p {
-  color: white;
-  margin-top: 0.5rem;
-  font-weight: 600;
-}
-
-.carrousel-btn-prev,
-.carrousel-btn-next {
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
-  color: white;
-  font-size: 1.3rem;
-  padding: 0.5rem 0.8rem;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: 0.2s;
-  flex-shrink: 0;
-}
-
-.carrousel-btn-prev:hover,
-.carrousel-btn-next:hover {
-  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
 }
 
 /* ─── Tablet ─── */
 @media (max-width: 900px) {
   .title {
     font-size: 2.8rem;
-  }
-
-  .benefits-section {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 3rem 3rem;
-    gap: 2rem;
-  }
-
-  .examples-section {
-    grid-template-columns: 1fr;
-  }
-
-  .example-container {
-    height: auto;
-    padding: 2rem 3rem;
-  }
-
-  .carrousel-window {
-    width: 320px;
-  }
-  .carrousel-slide {
-    min-width: 320px;
-  }
-  .slide {
-    width: 320px;
-    height: 220px;
   }
 }
 
@@ -216,29 +69,5 @@
   }
   .subtitle {
     font-size: 0.95rem;
-  }
-
-  .benefits-section {
-    grid-template-columns: 1fr;
-    padding: 2rem 1.5rem;
-  }
-
-  .examples-section {
-    grid-template-columns: 1fr;
-  }
-
-  .carrousel-window {
-    width: 260px;
-  }
-  .carrousel-slide {
-    min-width: 260px;
-  }
-  .slide {
-    width: 260px;
-    height: 180px;
-  }
-
-  .example-container {
-    padding: 1.5rem;
   }
 }

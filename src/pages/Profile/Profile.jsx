@@ -1,7 +1,8 @@
 import "./Profile.css";
-import InfoField from "../../components/infoField/infoField";
+import InfoField from "../../components/InfoField/InfoField";
 import { useState } from "react";
 import { useLoaderData } from "react-router";
+import validators from "../../utils/validators";
 
 function Profile() {
   const userInfo = useLoaderData();
@@ -13,16 +14,6 @@ function Profile() {
   });
 
   const [errors, setErrors] = useState({});
-
-  const validators = {
-    email: (value) => (!value.includes("@") ? "Debe incluir @" : null),
-
-    school: (value) => (value.trim() === "" ? "Escuela requerida" : null),
-
-    name: (value) => (value.trim() === "" ? "Nombre requerido" : null),
-
-    username: (value) => (value.length < 5 ? "Minimo 5 caracteres" : null),
-  };
 
   function validate(field, value) {
     setErrors((prev) => {
@@ -66,7 +57,8 @@ function Profile() {
       return;
     }
 
-    console.log("Formulario válido", formData);
+    // TODO: Replace with a React Router action (see TASK 6 in project notes)
+    alert("Cambios guardados (mock)");
   }
 
   return (
@@ -92,7 +84,7 @@ function Profile() {
             error={errors.name}
           />
           <InfoField
-            label={"Email adress"}
+            label={"Email address"}
             inputType={"text"}
             name={"email"}
             id={"studentEmail"}

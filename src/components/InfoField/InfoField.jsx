@@ -10,6 +10,7 @@ function InfoField({ label, inputType, name, id, value, onChange, error }) {
         id={id}
         value={value}
         onChange={onChange}
+        required={true}
       />
       {error && <p className="error">{error}</p>}
     </div>
