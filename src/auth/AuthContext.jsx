@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useEffect } from "react";
 
 export const AuthContext = createContext(null);
 // Crea el objeto de contexto con un valor por defecto de null
@@ -11,11 +11,40 @@ export function AuthProvider({ children }) {
   // Arma el valor que se le asignara al objeto de contexto, en este caso, los datos del usuario. Esto es un componente.
   const [user, setUser] = useState(null);
 
-  function login(userData) {
-    setUser(userData);
+  // On first render, check if a token exists and restore the session
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    // Verify the token is still valid by calling the profile endpoint
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/user/profile`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((userData) => setUser(userData))
+      .catch(() => localStorage.removeItem("token"));
+  }, []);
+
+  async function login(credentials) {
+    //credentials = { email, password }
+    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(credentials),
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message);
+    }
+
+    const { token, user } = await res.json();
+    localStorage.setItem("token", token); //Persiste aunque la pagina se recargue
+    setUser(user);
   }
 
   function logout() {
+    localStorage.removeItem("token");
     setUser(null);
   }
 

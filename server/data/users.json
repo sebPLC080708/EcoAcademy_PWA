@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "name": "Carlos Mendoza",
+    "username": "CarlMend",
+    "email": "carl@gmail.com",
+    "password": "$2b$10$fUpHLKq1XPaF.cC3wBnKWeU8M6s9NJ4pB3v4IE7vCf.dVh5riZBCW",
+    "role": "student",
+    "school": "Cbtis271",
+    "profileImg": "https://picsum.photos/seed/user1/200/200"
+  }
+]
