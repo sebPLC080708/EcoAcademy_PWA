@@ -1,5 +1,5 @@
 import "./Header.css";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
 
 const MOCK_USER = {
@@ -10,7 +10,6 @@ const MOCK_USER = {
 
 function Header() {
   const { isAuthenticated, user, login, logout } = useAuth();
-  const location = useLocation();
   return (
     <header className="header">
       <div className="container">
