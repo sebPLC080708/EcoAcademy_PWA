@@ -4,14 +4,15 @@ import { useLoaderData } from "react-router";
 import { useProfileForm } from "../../hooks/useProfileForm";
 
 function Profile() {
-  const userInfo = useLoaderData();
+  const userInfo = useLoaderData(); //Carga datos del loader, un objeto MOCK por ahora
   const { formData, errors, handleChange, validateAll } =
-    useProfileForm(userInfo);
+    useProfileForm(userInfo); //Llama a useProfileForm pasando el objeto MOCK
+  //Las 2 funciones vienen de useProfileForm
 
   function handleSubmit(e) {
-    e.preventDefault();
+    e.preventDefault(); //Previene que se recargue la pagina
 
-    if (!validateAll()) return;
+    if (!validateAll()) return; //Evalua el booleano regresado, si no hay errores, permite guardar cambios
     alert("Cambios guardados (mock)");
   }
 
@@ -33,9 +34,9 @@ function Profile() {
             inputType={"text"}
             name={"name"}
             id={"studentName"}
-            value={formData.name}
-            onChange={handleChange}
-            error={errors.name}
+            value={formData.name} //El valor inicial de cada input es el que venga en el objeto de info de usuario
+            onChange={handleChange} //Llama a handleChange cuando cambia
+            error={errors.name} //Si hay error (string) se renderiza, si no hay (null) no aparece
           />
           <InfoField
             label={"Email address"}

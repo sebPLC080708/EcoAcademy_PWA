@@ -11,7 +11,6 @@ const MOCK_USER = {
 function Header() {
   const { isAuthenticated, user, login, logout } = useAuth();
   const location = useLocation();
-  const isHome = location.pathname === "/";
   return (
     <header className="header">
       <div className="container">
