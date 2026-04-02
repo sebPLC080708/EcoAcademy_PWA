@@ -4,7 +4,7 @@ import validators from "../utils/validators";
 export function useProfileForm(initialData) {
   // Pasa el objeto con la info de usuario
   const [formData, setFormData] = useState({
-    //formData = datos mock, estos datos se muestran en los inputs
+    //Estos datos se muestran en los inputs
     name: initialData.name, //MOCK.name
     email: initialData.email, //MOCK.email
     school: initialData.school, //MOCK.school

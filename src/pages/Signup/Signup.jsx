@@ -1,0 +1,100 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import InfoField from "../../components/InfoField/InfoField";
+import { useAuthForm } from "../../hooks/useAuthForm";
+import { useAuth } from "../../hooks/useAuth";
+import "./Signup.css";
+
+function Signup() {
+  const { signup } = useAuth();
+  const { validateAll, handleChange, formInfo, errors } = useAuthForm();
+  const navigate = useNavigate();
+  const [authError, setAuthError] = useState(null);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setAuthError(null);
+    if (!validateAll()) return;
+
+    try {
+      await signup({
+        email: formInfo.email,
+        password: formInfo.password,
+        name: formInfo.name,
+        username: formInfo.username,
+      });
+      navigate("/dashboard");
+    } catch (err) {
+      setAuthError(err.message);
+    }
+  }
+
+  return (
+    <section className="layout">
+      <div className="left">
+        <Link to="/" className="logo-link">
+          <img
+            src="../../assets/images/logo_circular.svg"
+            alt="EcoAcademy"
+            className="logo-overlay"
+          />
+        </Link>
+      </div>
+      <div className="right">
+        <div>
+          <h1 className="form-title">Crear una cuenta nueva</h1>
+          <hr className="title-hr" />
+        </div>
+        <form onSubmit={handleSubmit} className="user-form">
+          <div className="form-container">
+            <InfoField
+              label={"Nombre completo"}
+              inputType={"text"}
+              name={"name"}
+              id={"userFullName"}
+              value={formInfo.name}
+              onChange={handleChange}
+              error={errors.name}
+            />
+            <InfoField
+              label={"Nombre de usuario"}
+              inputType={"text"}
+              name={"username"}
+              id={"userUsername"}
+              value={formInfo.username}
+              onChange={handleChange}
+              error={errors.username}
+            />
+            <InfoField
+              label={"Correo Electronico"}
+              inputType={"text"}
+              name={"email"}
+              id={"userEmail"}
+              value={formInfo.email}
+              onChange={handleChange}
+              error={errors.email}
+            />
+            <InfoField
+              label={"Contraseña"}
+              inputType={"password"}
+              name={"password"}
+              id={"userPassword"}
+              value={formInfo.password}
+              onChange={handleChange}
+              error={errors.password}
+            />
+            {authError && <p className="auth-error">{authError}</p>}
+            <button className="form-button">Crear cuenta nueva</button>
+            <div className="link-container">
+              <Link to="/auth/login" className="link">
+                Ya tienes una cuenta ? Inicia sesion
+              </Link>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+export default Signup;

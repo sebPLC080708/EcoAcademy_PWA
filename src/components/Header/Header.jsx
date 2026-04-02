@@ -30,9 +30,12 @@ function Header() {
               </button>
             </>
           ) : (
-            <button onClick={() => login(MOCK_USER)} className="nav-link">
-              Entrar
-            </button>
+            // <button onClick={() => login(MOCK_USER)} className="nav-link">
+            //   Entrar
+            // </button>
+            <Link to="/auth/login" className="nav-link">
+              Iniciar Sesion
+            </Link>
           )}
         </nav>
       </div>

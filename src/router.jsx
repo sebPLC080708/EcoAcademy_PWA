@@ -1,11 +1,14 @@
 import { createBrowserRouter } from "react-router";
 import Layout from "./components/Layout/Layout.jsx";
+import AuthLayout from "./components/AuthLayout/AuthLayout.jsx";
 import ProtectedRoute from "./auth/ProtectedRoute.jsx";
 import Home from "./pages/Home/Home.jsx";
 import Dashboard from "./pages/Dashboard/Dashboard.jsx";
 import Profile from "./pages/Profile/Profile.jsx";
 import Course from "./pages/Course/Course.jsx";
 import ErrorPage from "./pages/Error/ErrorPage.jsx";
+import Login from "./pages/Login/Login.jsx";
+import Signup from "./pages/Signup/Signup.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
 import { courseLoader } from "./loaders/courseLoader.js";
@@ -26,8 +29,39 @@ const router = createBrowserRouter([
         ),
         loader: dashboardLoader,
       },
-      { path: "profile", element: <Profile />, loader: profileLoader },
-      { path: "course/:id", element: <Course />, loader: courseLoader },
+      {
+        path: "profile",
+        element: (
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        ),
+        loader: profileLoader,
+      },
+      {
+        path: "course/:id",
+        element: (
+          <ProtectedRoute>
+            <Course />
+          </ProtectedRoute>
+        ),
+        loader: courseLoader,
+      },
+    ],
+  },
+  {
+    path: "/auth",
+    element: <AuthLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        path: "login",
+        element: <Login />,
+      },
+      {
+        path: "signup",
+        element: <Signup />,
+      },
     ],
   },
 ]);
