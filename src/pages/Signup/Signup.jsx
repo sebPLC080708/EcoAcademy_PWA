@@ -7,7 +7,8 @@ import "./Signup.css";
 
 function Signup() {
   const { signup } = useAuth();
-  const { validateAll, handleChange, formInfo, errors } = useAuthForm();
+  const { validateAll, handleChange, formInfo, errors, handleBlur } =
+    useAuthForm();
   const navigate = useNavigate();
   const [authError, setAuthError] = useState(null);
 
@@ -53,8 +54,9 @@ function Signup() {
               name={"name"}
               id={"userFullName"}
               value={formInfo.name}
-              onChange={handleChange}
+              onBlur={handleBlur}
               error={errors.name}
+              onChange={handleChange}
             />
             <InfoField
               label={"Nombre de usuario"}
@@ -64,6 +66,7 @@ function Signup() {
               value={formInfo.username}
               onChange={handleChange}
               error={errors.username}
+              onBlur={handleBlur}
             />
             <InfoField
               label={"Correo Electronico"}
@@ -73,6 +76,7 @@ function Signup() {
               value={formInfo.email}
               onChange={handleChange}
               error={errors.email}
+              onBlur={handleBlur}
             />
             <InfoField
               label={"Contraseña"}
@@ -82,6 +86,7 @@ function Signup() {
               value={formInfo.password}
               onChange={handleChange}
               error={errors.password}
+              onBlur={handleBlur}
             />
             {authError && <p className="auth-error">{authError}</p>}
             <button className="form-button">Crear cuenta nueva</button>

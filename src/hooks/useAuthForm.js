@@ -42,8 +42,19 @@ export function useAuthForm() {
   function handleChange(e) {
     const { name, value } = e.target;
     setFormInfo((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function handleBlur(e) {
+    const { name, value } = e.target;
     validate(name, value);
   }
 
-  return { validateAll, formInfo, errors, handleChange, setFormInfo };
+  return {
+    validateAll,
+    formInfo,
+    errors,
+    handleChange,
+    setFormInfo,
+    handleBlur,
+  };
 }

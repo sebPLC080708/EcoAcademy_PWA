@@ -1,6 +1,15 @@
 import "./InfoField.css";
 
-function InfoField({ label, inputType, name, id, value, onChange, error }) {
+function InfoField({
+  label,
+  inputType,
+  name,
+  id,
+  value,
+  onBlur,
+  error,
+  onChange,
+}) {
   return (
     <div className="field-container">
       <label htmlFor={id}>{label}</label>
@@ -9,8 +18,9 @@ function InfoField({ label, inputType, name, id, value, onChange, error }) {
         name={name}
         id={id}
         value={value}
-        onChange={onChange}
+        onBlur={onBlur}
         required={true}
+        onChange={onChange}
       />
       {error && <p className="error">{error}</p>}
     </div>

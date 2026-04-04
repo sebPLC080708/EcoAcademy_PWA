@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import InfoField from "../../components/InfoField/InfoField";
 import { useAuthForm } from "../../hooks/useAuthForm";
 import { useAuth } from "../../hooks/useAuth";
@@ -10,6 +10,7 @@ function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [authError, setAuthError] = useState(null);
+  const location = useLocation();
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -18,7 +19,10 @@ function Login() {
 
     try {
       await login({ email: formInfo.email, password: formInfo.password });
-      navigate("/dashboard");
+      console.log("FROM:", location.state?.from);
+      navigate(
+        location.state?.from?.pathname ?? location.state?.from ?? "/dashboard",
+      );
     } catch (err) {
       setAuthError(err.message);
     }

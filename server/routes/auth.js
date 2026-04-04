@@ -1,7 +1,7 @@
 import { Router } from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import { readFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 
 const router = Router();
 
@@ -84,8 +84,9 @@ router.post("/signup", async (req, res) => {
     profileImg: null,
   };
 
-  // Con el mock de JSON, el usuario solo existe en memoria hasta que el server se reinicie
   users.push(newUser);
+  // Persist the new user to the JSON file so other routes can find them
+  writeFileSync("./data/users.json", JSON.stringify(users, null, 2));
 
   // Generar token igual que en login
   const token = jwt.sign(
