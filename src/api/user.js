@@ -15,3 +15,23 @@ export async function getUserProfile() {
     throw new Response("Error al cargar perfil", { status: res.status });
   return res.json();
 }
+
+export async function updateUserProfile(data) {
+  const token = getToken();
+  if (!token) {
+    throw new Response("No autenticadp", { status: 401 });
+  }
+
+  const res = await fetch(`${BASE_URL}/user/profile`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok)
+    throw new Response("Error al guardar datos", { status: res.status });
+  return res.json();
+}

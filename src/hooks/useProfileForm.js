@@ -5,10 +5,11 @@ export function useProfileForm(initialData) {
   // Pasa el objeto con la info de usuario
   const [formData, setFormData] = useState({
     //Estos datos se muestran en los inputs
-    name: initialData.name, //MOCK.name
-    email: initialData.email, //MOCK.email
-    school: initialData.school, //MOCK.school
-    username: initialData.username, //MOCK.username
+    name: initialData.name,
+    email: initialData.email,
+    school: initialData.school,
+    username: initialData.username,
+    role: initialData.role,
   });
 
   const [errors, setErrors] = useState({}); //Objeto de errores que se mostraran
@@ -48,5 +49,17 @@ export function useProfileForm(initialData) {
     return Object.keys(newErrors).length === 0; //Se hace Object.Keys en el nuevo objeto de errores para transformar sus keys en un array, se mide la longitud de ese array. Si es 0 no hay errores, da true, si es mas de 0, hay errores y regresa false
   }
 
-  return { formData, errors, handleChange, validateAll }; //Regresa el objeto con la info en el formulario actual, los errores que hay y las funciones
+  function getChangedFields(original, current) {
+    const changes = {};
+
+    Object.keys(current).forEach((key) => {
+      if (current[key] !== original[key]) {
+        changes[key] = current[key];
+      }
+    });
+
+    return changes;
+  }
+
+  return { formData, errors, handleChange, validateAll, getChangedFields }; //Regresa el objeto con la info en el formulario actual, los errores que hay y las funciones
 }

@@ -27,6 +27,9 @@ const validators = {
     value.length < 8 || !multipleIncludes(value, specialCharacters)
       ? "La contraseña no puede tener menos de 8 caracteres y debe contener un caracter especial"
       : null,
+
+  role: (value) =>
+    value != "alumno" || value != "docente" ? "Solo existen 2 roles" : null,
 };
 
 export default validators;

@@ -24,4 +24,33 @@ router.get("/profile", requireAuth, async (req, res) => {
   }
 });
 
+router.put("/profile", requireAuth, async (req, res) => {
+  try {
+    const updates = req.body;
+    const fields = Object.keys(req.body);
+
+    if (fields.length === 0)
+      return res.status(400).json({ message: "No hay campos para actualizar" });
+
+    const setClause = fields
+      .map((field, index) => `${field} = $${index + 1}`)
+      .join(", ");
+
+    const values = Object.values(updates);
+    values.push(req.user.id);
+
+    const query = `UPDATE users SET ${setClause} WHERE id = $${fields.length + 1} RETURNING *`;
+    const result = await pool.query(query, values);
+
+    if (result.rows.length === 0) {
+      return res.status(500).json({ message: "Error en base de datos" });
+    }
+
+    return res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error al actualizar perfil" });
+  }
+});
+
 export default router;
