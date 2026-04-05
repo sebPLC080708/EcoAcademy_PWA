@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   username  TEXT UNIQUE NOT NULL,
   email     TEXT UNIQUE NOT NULL,
   password  TEXT NOT NULL,
-  role      TEXT NOT NULL DEFAULT 'student',
+  role      TEXT NOT NULL DEFAULT 'alumno',
   school    TEXT,
   profile_img TEXT,
   created_at TIMESTAMP DEFAULT NOW()
@@ -32,7 +32,7 @@ VALUES (
   'CarlMend',
   'carl@gmail.com',
   '$2b$10$feLN4m3aoXpxt8HmOcJEAuVgsWmPAWJX4p/9zN.nj6q0iftur5c7q',
-  'student',
+  'alumno',
   'Cbtis271',
   'https://picsum.photos/seed/user1/200/200'
 )

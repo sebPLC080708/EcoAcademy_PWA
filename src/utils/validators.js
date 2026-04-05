@@ -29,7 +29,7 @@ const validators = {
       : null,
 
   role: (value) =>
-    value != "alumno" || value != "docente" ? "Solo existen 2 roles" : null,
+    !(value == "alumno" || value == "docente") ? "Solo existen 2 roles" : null, //Artificial NOR operator, so it activates when values isnt alumno NOR docente
 };
 
 export default validators;
