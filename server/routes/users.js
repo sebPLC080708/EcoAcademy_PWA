@@ -1,25 +1,27 @@
 import { Router } from "express";
-import { readFileSync } from "fs";
+import pool from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
-function getUsers() {
-  return JSON.parse(readFileSync("./data/users.json", "utf8"));
-}
+// GET /api/user/profile — requires valid JWT
+router.get("/profile", requireAuth, async (req, res) => {
+  try {
+    // req.user.id comes from the decoded JWT payload set by requireAuth
+    const result = await pool.query(
+      'SELECT id, name, username, email, role, school, profile_img AS "profileImg" FROM users WHERE id = $1',
+      [req.user.id],
+    );
 
-router.get("/profile", requireAuth, (req, res) => {
-  //si requireAuth() falla la ruta no se ejecuta
-  const users = getUsers();
-  const user = users.find((u) => u.id === req.user.id);
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
 
-  if (!user) {
-    return res.status(404).json({ message: "Usuario no encontrado" });
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error al cargar el perfil" });
   }
-
-  const { password, ...publicUser } = user; //Aqui lo que hicimos fue crear un objeto con la informacion del usuario pero sin su password, ya que no debe mostrarse
-  //Always do this before sending user objects to the client.
-  res.json(publicUser);
 });
 
 export default router;

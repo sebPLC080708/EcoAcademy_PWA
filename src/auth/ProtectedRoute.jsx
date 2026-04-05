@@ -3,7 +3,6 @@ import { useAuth } from "../hooks/useAuth";
 
 function ProtectedRoute({ children }) {
   const location = useLocation();
-  console.log("ProtectedRoute HIT", location.pathname);
   const { isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) {

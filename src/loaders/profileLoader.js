@@ -1,18 +1,17 @@
-import { redirect } from "react-router";
 import { getToken } from "../utils/getToken.js";
-import { Navigate } from "react-router";
 import { getUserProfile } from "../api/user.js";
 
 export async function profileLoader() {
-  if (!getToken()) return redirect("/auth/login");
+  // If there is no token, return null so the element renders.
+  // ProtectedRoute will then redirect to /auth/login WITH location state,
+  // which allows Login.jsx to send the user back here after login.
+  if (!getToken()) return null;
 
   try {
     return await getUserProfile();
   } catch (e) {
-    // If the server says the token is expired/invalid, send to login
-    if (e instanceof Response && e.status === 401) {
-      return redirect("/auth/login");
-    }
-    throw e; // Any other error (404, 500) → ErrorPage
+    // Expired or invalid token: same strategy — let ProtectedRoute redirect with state
+    if (e instanceof Response && e.status === 401) return null;
+    throw e; // Any other error (500, network) → ErrorPage
   }
 }

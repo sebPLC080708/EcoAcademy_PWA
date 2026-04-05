@@ -19,7 +19,6 @@ function Login() {
 
     try {
       await login({ email: formInfo.email, password: formInfo.password });
-      console.log("FROM:", location.state?.from);
       navigate(
         location.state?.from?.pathname ?? location.state?.from ?? "/dashboard",
       );

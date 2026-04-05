@@ -1,112 +1,98 @@
 import { Router } from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import { readFileSync, writeFileSync } from "fs";
+import pool from "../db.js";
 
 const router = Router();
 
-function getUsers() {
-  return JSON.parse(readFileSync("./data/users.json", "utf8")); //Aqui deberia ser una query obteniendo todos los usuarios en la DB
-}
-
 router.post("/login", async (req, res) => {
-  //Al momento de hacer click en iniciar sesion, el usuario hace una request POST a esta ruta
-  const { email, password } = req.body; //El formulario debe mandar un email y password
-  const users = getUsers(); //Obtenemos todos los usuarios
-  const user = users.find((account) => account.email === email); //Hallamos el que coincida con el correo
-  if (!user) {
-    return res.status(401).json({ message: "Credenciales Invalidas" });
-  } //Si no hay, devolvemos
-  const passwordMatch = await bcrypt.compare(password, user.password); //Si coinciden, comparamos passwords
+  const { email, password } = req.body;
 
-  if (!passwordMatch) {
-    return res.status(401).json({ message: "Credenciales Invalidas" });
-  } //Si no coinciden, devolvemos
+  if (!email || !password) {
+    return res.status(400).json({ message: "Email y contraseña son requeridos" });
+  }
 
-  const token = jwt.sign(
-    { id: user.id, email: user.email, role: user.role },
-    process.env.JWT_SECRET,
-    { expiresIn: "7d" },
-  );
+  try {
+    // Find user by email — $1 is a parameterized query placeholder (prevents SQL injection)
+    const result = await pool.query(
+      'SELECT id, name, username, email, password, role, school, profile_img AS "profileImg" FROM users WHERE email = $1',
+      [email],
+    );
 
-  res.json({
-    token,
-    user: {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      username: user.username,
-      role: user.role,
-      profileImg: user.profileImg,
-    },
-  });
+    if (result.rows.length === 0) {
+      return res.status(401).json({ message: "Credenciales Invalidas" });
+    }
+
+    const user = result.rows[0];
+    const passwordMatch = await bcrypt.compare(password, user.password);
+
+    if (!passwordMatch) {
+      return res.status(401).json({ message: "Credenciales Invalidas" });
+    }
+
+    const token = jwt.sign(
+      { id: user.id, email: user.email, role: user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" },
+    );
+
+    const { password: _pw, ...publicUser } = user;
+    res.json({ token, user: publicUser });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error del servidor" });
+  }
 });
 
 router.post("/signup", async (req, res) => {
   const { name, username, email, password } = req.body;
 
-  // Validar que llegaron los datos necesarios
   if (!name || !username || !email || !password) {
-    return res
-      .status(400)
-      .json({ message: "Todos los campos son requeridos" });
+    return res.status(400).json({ message: "Todos los campos son requeridos" });
   }
 
-  const users = getUsers();
+  try {
+    // Check for duplicate email
+    const emailCheck = await pool.query(
+      "SELECT id FROM users WHERE email = $1",
+      [email],
+    );
+    if (emailCheck.rows.length > 0) {
+      return res.status(409).json({ message: "El email ya está registrado" });
+    }
 
-  // Verificar que el email no esté ya registrado
-  const existingEmail = users.find((u) => u.email === email);
-  if (existingEmail) {
-    return res.status(409).json({ message: "El email ya está registrado" });
+    // Check for duplicate username
+    const usernameCheck = await pool.query(
+      "SELECT id FROM users WHERE username = $1",
+      [username],
+    );
+    if (usernameCheck.rows.length > 0) {
+      return res.status(409).json({ message: "El nombre de usuario ya está en uso" });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // INSERT and get the new user back with RETURNING
+    const result = await pool.query(
+      `INSERT INTO users (name, username, email, password, role, school, profile_img)
+       VALUES ($1, $2, $3, $4, 'student', '', NULL)
+       RETURNING id, name, username, email, role, school, profile_img AS "profileImg"`,
+      [name, username, email, hashedPassword],
+    );
+
+    const newUser = result.rows[0];
+
+    const token = jwt.sign(
+      { id: newUser.id, email: newUser.email, role: newUser.role },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" },
+    );
+
+    res.status(201).json({ token, user: newUser });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error del servidor" });
   }
-
-  // Verificar que el username no esté ya registrado
-  const existingUsername = users.find((u) => u.username === username);
-  if (existingUsername) {
-    return res
-      .status(409)
-      .json({ message: "El nombre de usuario ya está en uso" });
-  }
-
-  // Hashear la contraseña antes de guardar
-  const hashedPassword = await bcrypt.hash(password, 10);
-
-  // Crear el nuevo usuario
-  // Aquí debería ser una query INSERT a la DB
-  const newUser = {
-    id: users.length + 1,
-    name,
-    username,
-    email,
-    password: hashedPassword,
-    role: "student",
-    school: "",
-    profileImg: null,
-  };
-
-  users.push(newUser);
-  // Persist the new user to the JSON file so other routes can find them
-  writeFileSync("./data/users.json", JSON.stringify(users, null, 2));
-
-  // Generar token igual que en login
-  const token = jwt.sign(
-    { id: newUser.id, email: newUser.email, role: newUser.role },
-    process.env.JWT_SECRET,
-    { expiresIn: "7d" },
-  );
-
-  res.status(201).json({
-    token,
-    user: {
-      id: newUser.id,
-      name: newUser.name,
-      username: newUser.username,
-      email: newUser.email,
-      role: newUser.role,
-      school: newUser.school,
-      profileImg: newUser.profileImg,
-    },
-  });
 });
 
 export default router;

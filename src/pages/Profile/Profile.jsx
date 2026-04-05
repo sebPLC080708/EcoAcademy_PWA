@@ -28,7 +28,7 @@ function Profile() {
         </div>
       </div>
       <div className="info-row">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} encType="multipart/form-data">
           <InfoField
             label={"Full name"}
             inputType={"text"}
