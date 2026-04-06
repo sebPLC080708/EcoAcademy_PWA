@@ -1,6 +1,7 @@
 import "./Header.css";
 import { Link } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
+import logo from "../../assets/images/logo_ind.png";
 
 function Header() {
   const { isAuthenticated, user, logout } = useAuth();
@@ -8,7 +9,7 @@ function Header() {
     <header className="header">
       <div className="container">
         <Link to="/" className="logo">
-          EcoAcademy
+          <img src={logo} alt="EcoAcademy" className="logo-img" />
         </Link>
         <nav className="nav">
           {isAuthenticated ? (

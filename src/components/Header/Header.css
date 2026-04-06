@@ -1,12 +1,15 @@
 .header {
-  background: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  padding: 1rem 0;
+  background: linear-gradient(90deg, #2f6f3a, #3f8a4a);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* sutil línea */
+  padding: 0.75rem 0;
   position: sticky;
   top: 0;
   z-index: 100;
+  backdrop-filter: blur(6px);
 }
 
+/* Container */
 .header .container {
   display: flex;
   justify-content: space-between;
@@ -16,71 +19,84 @@
   padding: 0 1.5rem;
 }
 
+/* Logo */
 .logo {
-  display: block;
+  display: flex;
+  align-items: center;
   text-decoration: none;
 }
 
 .logo-img {
-  height: 50px;
+  height: 46px;
   width: auto;
   object-fit: contain;
-  display: block;
-  margin-left: 0;
+  transition: transform 0.2s ease;
 }
 
+.logo:hover .logo-img {
+  transform: scale(1.05);
+}
+
+/* Navigation */
 .nav {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
   align-items: center;
 }
 
+/* Links */
 .nav-link {
-  color: #374151;
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.2s;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
   white-space: nowrap;
 }
 
 .nav-link:hover {
-  color: #10b981;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
 }
 
-.user-greeting {
-  color: #374151;
+/* Greeting (más sutil que botón) */
+.nav-link:first-child {
   font-weight: 600;
-  white-space: nowrap;
+  color: #e5f7ea;
 }
 
-.profile-link {
-  text-decoration: none;
-  color: #374151;
+/* Logout button (más destacado como acción) */
+button.nav-link {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  cursor: pointer;
 }
 
-.profile-picture {
-  object-fit: cover;
-  height: 38px;
-  border-radius: 50%;
+button.nav-link:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
 
+/* Course title (si lo usas luego) */
 .course-title {
-  color: black;
-  font-size: 1.1rem;
+  color: #ffffff;
+  font-size: 1.05rem;
   margin-left: 0.75rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 400px;
+  opacity: 0.9;
 }
 
 .course-title-logo-container {
   display: flex;
-  justify-content: start;
   align-items: center;
   min-width: 0;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
   .header .container {
     padding: 0 1rem;
@@ -97,19 +113,12 @@
 
   .nav-link {
     font-size: 0.85rem;
-  }
-
-  .user-greeting {
-    display: none;
+    padding: 0.3rem 0.5rem;
   }
 
   .course-title {
     font-size: 0.9rem;
     max-width: 200px;
-  }
-
-  .profile-picture {
-    height: 32px;
   }
 }
 
@@ -125,13 +134,4 @@
   .course-title {
     max-width: 140px;
   }
-}
-
-button.nav-link {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-size: inherit;
-  font-family: inherit;
 }

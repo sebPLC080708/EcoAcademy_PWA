@@ -1,7 +1,7 @@
 .hero {
   height: 100vh;
   min-height: 500px;
-  margin-top: 3px;
+  margin-top: 0px;
   background-image:
     linear-gradient(rgba(20, 70, 104, 0.25), rgba(20, 70, 104, 0.25)),
     url("../../assets/images/bg_home_2.jpg");
