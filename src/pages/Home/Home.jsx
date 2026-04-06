@@ -1,4 +1,5 @@
 import "./Home.css";
+import { Link } from "react-router";
 
 function Home() {
   return (
@@ -9,9 +10,11 @@ function Home() {
           <h2 className="subtitle">
             Plataforma digital de educación ecológica y sostenibilidad ambiental
           </h2>
-          <button className="button-cta" type="button">
-            Unete a nosotros
-          </button>
+          <Link to="/auth/signup">
+            <button className="button-cta" type="button">
+              Unete a nosotros
+            </button>
+          </Link>
         </div>
       </section>
       <section className="benefits-section">

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 import InfoField from "../../components/InfoField/InfoField";
 import { useAuthForm } from "../../hooks/useAuthForm";
 import { useAuth } from "../../hooks/useAuth";
+import logo from "../../assets/images/logo_circular.svg";
 import "./Signup.css";
 
 function Signup() {
@@ -34,11 +35,7 @@ function Signup() {
     <section className="layout">
       <div className="left">
         <Link to="/" className="logo-link">
-          <img
-            src="../../assets/images/logo_circular.svg"
-            alt="EcoAcademy"
-            className="logo-overlay"
-          />
+          <img src={logo} alt="EcoAcademy" className="logo-overlay" />
         </Link>
       </div>
       <div className="right">

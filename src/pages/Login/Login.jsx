@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import InfoField from "../../components/InfoField/InfoField";
 import { useAuthForm } from "../../hooks/useAuthForm";
+import logo from "../../assets/images/logo_circular.svg";
 import { useAuth } from "../../hooks/useAuth";
 import "./Login.css";
 
@@ -36,11 +37,7 @@ function Login() {
     <section className="layout">
       <div className="left">
         <Link to="/" className="logo-link">
-          <img
-            src="../../assets/images/logo_circular.svg"
-            alt="EcoAcademy"
-            className="logo-overlay"
-          />
+          <img src={logo} alt="EcoAcademy" className="logo-overlay" />
         </Link>
       </div>
       <div className="right">
