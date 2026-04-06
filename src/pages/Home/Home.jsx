@@ -1,7 +1,9 @@
 import "./Home.css";
 import { Link } from "react-router";
+import { useAuth } from "../../hooks/useAuth";
 
 function Home() {
+  const { isAuthenticated } = useAuth();
   return (
     <>
       <section className="hero">
@@ -10,7 +12,7 @@ function Home() {
           <h2 className="subtitle">
             Plataforma digital de educación ecológica y sostenibilidad ambiental
           </h2>
-          <Link to="/auth/signup">
+          <Link to={isAuthenticated ? "/dashboard" : "/auth/signup"}>
             <button className="button-cta" type="button">
               Unete a nosotros
             </button>
