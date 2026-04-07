@@ -11,7 +11,7 @@ import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
-import { courseLoader } from "./loaders/courseLoader.js";
+import { courseLessonsLoader } from "./loaders/courseLessonsLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -39,15 +39,15 @@ const router = createBrowserRouter([
         loader: profileLoader,
       },
       {
-        path: "course/:id",
+        path: "courses/:id",
         element: (
           <ProtectedRoute>
             <Course />
           </ProtectedRoute>
         ),
-        loader: courseLoader,
+        loader: courseLessonsLoader,
         handle: {
-          title: (data) => data.title,
+          title: (data) => data?.course?.title ?? "Curso",
           logo: "course",
         },
       },

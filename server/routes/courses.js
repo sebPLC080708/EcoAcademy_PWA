@@ -1,5 +1,6 @@
 import { Router } from "express";
 import pool from "../db.js";
+import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -7,7 +8,7 @@ const router = Router();
 router.get("/", async (_req, res) => {
   try {
     const result = await pool.query(
-      'SELECT id, title, description, image_url AS img, author, hours FROM courses ORDER BY id',
+      "SELECT id, title, description, image_url AS img, author, hours FROM courses ORDER BY id",
     );
     res.json(result.rows);
   } catch (err) {
@@ -20,7 +21,7 @@ router.get("/", async (_req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const result = await pool.query(
-      'SELECT id, title, description, image_url AS img, author, hours FROM courses WHERE id = $1',
+      "SELECT id, title, description, image_url AS img, author, hours FROM courses WHERE id = $1",
       [req.params.id],
     );
     if (result.rows.length === 0) {
@@ -30,6 +31,23 @@ router.get("/:id", async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Error al cargar el curso" });
+  }
+});
+
+router.get("/:id/lessons", requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, course_id AS "rootCourseId", category, lesson_content AS "lessonContent", numeric_order AS "numericOrder" FROM lessons WHERE course_id = $1`,
+      [req.params.id],
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "Lecciones no encontradas" });
+    }
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error al cargar lecciones" });
   }
 });
 

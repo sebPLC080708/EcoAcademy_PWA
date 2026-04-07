@@ -2,7 +2,7 @@ import "./CourseCard.css";
 import { Link } from "react-router";
 
 function CourseCard({ course }) {
-  const url = `/course/${course.id}`;
+  const url = `/courses/${course.id}`;
   return (
     <Link to={url} className="course-link">
       <div className="card">
