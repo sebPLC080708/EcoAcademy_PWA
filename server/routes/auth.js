@@ -15,7 +15,7 @@ router.post("/login", async (req, res) => {
   try {
     // Find user by email — $1 is a parameterized query placeholder (prevents SQL injection)
     const result = await pool.query(
-      'SELECT id, name, username, email, password, role, school, profile_img AS "profileImg" FROM users WHERE email = $1',
+      "SELECT id, name, username, email, password, role, school, profile_img FROM users WHERE email = $1",
       [email],
     );
 
@@ -76,7 +76,7 @@ router.post("/signup", async (req, res) => {
     const result = await pool.query(
       `INSERT INTO users (name, username, email, password, role, school, profile_img)
        VALUES ($1, $2, $3, $4, 'student', '', NULL)
-       RETURNING id, name, username, email, role, school, profile_img AS "profileImg"`,
+       RETURNING id, name, username, email, role, school, profile_img`,
       [name, username, email, hashedPassword],
     );
 

@@ -19,7 +19,7 @@ export async function getUserProfile() {
 export async function updateUserProfile(data) {
   const token = getToken();
   if (!token) {
-    throw new Response("No autenticadp", { status: 401 });
+    throw new Response("No autenticado", { status: 401 });
   }
 
   const res = await fetch(`${BASE_URL}/user/profile`, {

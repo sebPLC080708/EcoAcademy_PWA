@@ -4,12 +4,16 @@ import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
+// Fields a user is allowed to update on their own profile.
+// Anything NOT in this set is silently ignored — users cannot escalate their
+// own role, change their id, or overwrite their password through this endpoint.
+const ALLOWED_UPDATE_FIELDS = new Set(["name", "username", "school", "profile_img"]);
+
 // GET /api/user/profile — requires valid JWT
 router.get("/profile", requireAuth, async (req, res) => {
   try {
-    // req.user.id comes from the decoded JWT payload set by requireAuth
     const result = await pool.query(
-      'SELECT id, name, username, email, role, school, profile_img AS "profileImg" FROM users WHERE id = $1',
+      "SELECT id, name, username, email, role, school, profile_img FROM users WHERE id = $1",
       [req.user.id],
     );
 
@@ -24,23 +28,31 @@ router.get("/profile", requireAuth, async (req, res) => {
   }
 });
 
+// PUT /api/user/profile — requires valid JWT
 router.put("/profile", requireAuth, async (req, res) => {
   try {
-    const updates = req.body;
-    const fields = Object.keys(req.body);
+    // Only keep fields the user is allowed to change
+    const safeFields = Object.keys(req.body).filter((f) =>
+      ALLOWED_UPDATE_FIELDS.has(f),
+    );
 
-    if (fields.length === 0)
+    if (safeFields.length === 0) {
       return res.status(400).json({ message: "No hay campos para actualizar" });
+    }
 
-    const setClause = fields
+    // Build parameterized SET clause: "name = $1, school = $2"
+    const setClause = safeFields
       .map((field, index) => `${field} = $${index + 1}`)
       .join(", ");
 
-    const values = Object.values(updates);
-    values.push(req.user.id);
+    const values = safeFields.map((f) => req.body[f]);
+    values.push(req.user.id); // last placeholder is the WHERE id
 
-    const query = `UPDATE users SET ${setClause} WHERE id = $${fields.length + 1} RETURNING *`;
-    const result = await pool.query(query, values);
+    const result = await pool.query(
+      `UPDATE users SET ${setClause} WHERE id = $${safeFields.length + 1}
+       RETURNING id, name, username, email, role, school, profile_img`,
+      values,
+    );
 
     if (result.rows.length === 0) {
       return res.status(500).json({ message: "Error en base de datos" });

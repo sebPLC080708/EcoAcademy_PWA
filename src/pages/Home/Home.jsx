@@ -1,6 +1,7 @@
 import "./Home.css";
 import { Link } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
+import { Carousel } from "../../components/Carrousel/Carousel";
 
 function Home() {
   const { isAuthenticated } = useAuth();
@@ -117,38 +118,22 @@ function Home() {
       </section>
       <section className="examples-section">
         <div className="carrousel-layout">
-          <div className="carrousel-container">
-            <button className="carrousel-btn-prev">◀</button>
-            <div className="carrousel-window">
-              <div className="carrousel-track">
-                <div className="carrousel-slide">
-                  <img
-                    src="https://picsum.photos/200/300"
-                    alt="slide"
-                    className="slide"
-                  />
-                  <p>Placeholder</p>
-                </div>
-                <div className="carrousel-slide">
-                  <img
-                    src="https://picsum.photos/200/300"
-                    alt="slide"
-                    className="slide"
-                  />
-                  <p>Placeholder</p>
-                </div>
-                <div className="carrousel-slide">
-                  <img
-                    src="https://picsum.photos/200/300"
-                    alt="slide"
-                    className="slide"
-                  />
-                  <p>Placeholder</p>
-                </div>
-              </div>
-            </div>
-            <button className="carrousel-btn-next">▶</button>
-          </div>
+          <Carousel
+            slidesArray={[
+              {
+                placeholder: "Placeholder",
+                source: "https://picsum.photos/200/300",
+              },
+              {
+                placeholder: "Placeholder",
+                source: "https://picsum.photos/200/300",
+              },
+              {
+                placeholder: "Placeholder",
+                source: "https://picsum.photos/200/300",
+              },
+            ]}
+          />
         </div>
         <div className="example-container">
           En Tamaulipas, el 54.2% de los estudiantes de nivel medio superior

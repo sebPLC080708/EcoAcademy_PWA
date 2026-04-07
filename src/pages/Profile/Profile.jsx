@@ -3,48 +3,76 @@ import InfoField from "../../components/InfoField/InfoField";
 import { useLoaderData, useNavigate } from "react-router";
 import { useProfileForm } from "../../hooks/useProfileForm";
 import { updateUserProfile } from "../../api/user";
+import { useState } from "react";
 
 function Profile() {
-  const userInfo = useLoaderData(); //Carga datos del loader, un objeto MOCK por ahora
-  const { formData, errors, handleChange, validateAll, getChangedFields } =
-    useProfileForm(userInfo); //Llama a useProfileForm pasando el objeto MOCK
-  //Las 2 funciones vienen de useProfileForm
+  const userInfo = useLoaderData();
+  const {
+    formData,
+    errors,
+    handleChange,
+    validateAll,
+    getChangedFields,
+    handleImageChange,
+    profileImg,
+    fileInputRef,
+  } = useProfileForm(userInfo);
 
   const navigate = useNavigate();
-  async function handleSubmit(e) {
-    e.preventDefault(); //Previene que se recargue la pagina
+  const [submitError, setSubmitError] = useState(null);
 
-    if (!validateAll()) return; //Evalua el booleano regresado, si no hay errores, permite guardar cambios
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setSubmitError(null);
+    if (!validateAll()) return;
+
     const changes = getChangedFields(userInfo, formData);
     if (Object.keys(changes).length === 0) return;
-    await updateUserProfile(changes);
-    navigate(0);
+
+    try {
+      await updateUserProfile(changes);
+      navigate(0); // Refresh the page to reload updated data from the server
+    } catch (err) {
+      setSubmitError(err.message ?? "Error al guardar cambios");
+    }
   }
 
   return (
     <section className="profile-layout">
       <div className="picture-row">
-        <div className="pic-container">
+        <div
+          className="pic-container"
+          onClick={() => fileInputRef.current.click()}
+        >
           <img
-            src={userInfo.profileImg}
-            alt="profile Picture"
+            src={profileImg || userInfo.profile_img}
+            alt="Foto de perfil"
             className="profile-pic"
           />
         </div>
       </div>
       <div className="info-row">
-        <form onSubmit={handleSubmit} encType="multipart/form-data">
+        <form onSubmit={handleSubmit}>
+          <input
+            type="file"
+            accept="image/jpeg, image/png, image/webp"
+            onChange={handleImageChange}
+            ref={fileInputRef}
+            style={{ display: "none" }}
+            name="profile_img"
+            id="profilepic"
+          />
           <InfoField
-            label={"Full name"}
+            label={"Nombre completo"}
             inputType={"text"}
             name={"name"}
             id={"studentName"}
-            value={formData.name} //El valor inicial de cada input es el que venga en el objeto de info de usuario
-            onChange={handleChange} //Llama a handleChange cuando cambia
-            error={errors.name} //Si hay error (string) se renderiza, si no hay (null) no aparece
+            value={formData.name}
+            onChange={handleChange}
+            error={errors.name}
           />
           <InfoField
-            label={"Email address"}
+            label={"Correo electronico"}
             inputType={"text"}
             name={"email"}
             id={"studentEmail"}
@@ -53,7 +81,7 @@ function Profile() {
             error={errors.email}
           />
           <InfoField
-            label={"Current School"}
+            label={"Escuela actual"}
             inputType={"text"}
             name={"school"}
             id={"studentSchool"}
@@ -62,7 +90,7 @@ function Profile() {
             error={errors.school}
           />
           <InfoField
-            label={"Username"}
+            label={"Nombre de usuario"}
             inputType={"text"}
             name={"username"}
             id={"studentUsername"}
@@ -70,17 +98,9 @@ function Profile() {
             onChange={handleChange}
             error={errors.username}
           />
-          <InfoField
-            label={"Role"}
-            inputType={"text"}
-            name={"role"}
-            id={"userRole"}
-            value={formData.role}
-            onChange={handleChange}
-            error={errors.role}
-          />
+          {submitError && <p className="auth-error">{submitError}</p>}
           <button className="submit-profile-info" type="submit">
-            Salir y guardar cambios
+            Guardar cambios
           </button>
         </form>
       </div>

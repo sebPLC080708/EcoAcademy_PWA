@@ -1,0 +1,39 @@
+.carrousel-slide {
+  min-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide {
+  width: 400px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.carrousel-slide p {
+  color: white;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .carrousel-slide {
+    min-width: 320px;
+  }
+  .slide {
+    width: 320px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carrousel-slide {
+    min-width: 260px;
+  }
+  .slide {
+    width: 260px;
+    height: 180px;
+  }
+}
