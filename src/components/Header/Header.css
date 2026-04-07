@@ -1,15 +1,14 @@
 .header {
   background: linear-gradient(90deg, #2f6f3a, #3f8a4a);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* sutil línea */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding: 0.75rem 0;
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(6px);
 }
 
-/* Container */
+/* Contenedor principal — separa logo-area de nav */
 .header .container {
   display: flex;
   justify-content: space-between;
@@ -19,11 +18,18 @@
   padding: 0 1.5rem;
 }
 
-/* Logo */
+/* Agrupa logo + título de curso a la izquierda */
+.logo-area {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
 .logo {
   display: flex;
   align-items: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .logo-img {
@@ -37,14 +43,27 @@
   transform: scale(1.05);
 }
 
-/* Navigation */
+.course-title {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 380px;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.35);
+  padding-left: 1rem;
+  margin-left: 1rem;
+}
+
+/* Nav a la derecha */
 .nav {
   display: flex;
   gap: 1.25rem;
   align-items: center;
+  flex-shrink: 0;
 }
 
-/* Links */
 .nav-link {
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
@@ -61,13 +80,11 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* Greeting (más sutil que botón) */
 .nav-link:first-child {
   font-weight: 600;
   color: #e5f7ea;
 }
 
-/* Logout button (más destacado como acción) */
 button.nav-link {
   background: rgba(255, 255, 255, 0.15);
   border: none;
@@ -78,29 +95,9 @@ button.nav-link:hover {
   background: rgba(255, 255, 255, 0.25);
 }
 
-/* Course title (si lo usas luego) */
-.course-title {
-  color: #ffffff;
-  font-size: 1.05rem;
-  margin-left: 0.75rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 400px;
-  opacity: 0.9;
-}
-
-.course-title-logo-container {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
   .header .container {
     padding: 0 1rem;
-    gap: 0.5rem;
   }
 
   .logo-img {
@@ -117,21 +114,19 @@ button.nav-link:hover {
   }
 
   .course-title {
-    font-size: 0.9rem;
-    max-width: 200px;
+    font-size: 0.875rem;
+    max-width: 180px;
   }
 }
 
 @media (max-width: 480px) {
-  .nav-link:not(:last-child) {
+  .nav-link:not(button) {
     display: none;
   }
-
   .logo-img {
     height: 36px;
   }
-
   .course-title {
-    max-width: 140px;
+    max-width: 120px;
   }
 }

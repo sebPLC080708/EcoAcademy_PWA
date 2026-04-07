@@ -1,7 +1,7 @@
 import { CarouselSlide } from "./CarouselSlide/CarouselSlide";
 import { useState } from "react";
 import "./Carousel.css";
-import { useCarousel } from "../../utils/useCarousel";
+import { useCarousel } from "../../hooks/useCarousel.js";
 
 export function Carousel({ slidesArray }) {
   //slidesArray --> [{placeholder: 'X', source: 'Y'} ...]

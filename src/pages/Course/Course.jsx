@@ -1,5 +1,6 @@
 import "./Course.css";
 import { useLoaderData } from "react-router";
+import { useMatches } from "react-router";
 
 function Course() {
   const course = useLoaderData();

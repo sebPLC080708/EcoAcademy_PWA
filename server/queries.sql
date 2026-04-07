@@ -1,6 +1,3 @@
--- ─── Schema ──────────────────────────────────────────────────────────────────
--- Run these once to create the tables. IF NOT EXISTS means it's safe to re-run.
-
 CREATE TABLE IF NOT EXISTS users (
   id        SERIAL PRIMARY KEY,
   name      TEXT NOT NULL,
@@ -21,6 +18,15 @@ CREATE TABLE IF NOT EXISTS courses (
   author      TEXT,
   hours       INTEGER,
   created_at  TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE enrollments (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id), 
+  course_id INTEGER REFERENCES courses(id),
+  progress INTEGER DEFAULT 0,
+  completed BOOLEAN DEFAULT false,
+  enrolled_at TIMESTAMP DEFAULT NOW()
 );
 
 -- ─── Test Data ────────────────────────────────────────────────────────────────

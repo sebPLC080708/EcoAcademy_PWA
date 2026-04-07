@@ -46,6 +46,10 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
         loader: courseLoader,
+        handle: {
+          title: (data) => data.title,
+          logo: "course",
+        },
       },
     ],
   },

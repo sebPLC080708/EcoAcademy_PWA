@@ -1,16 +1,37 @@
 import "./Header.css";
-import { Link } from "react-router";
+import { Link, useMatches } from "react-router";
+import { useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
-import logo from "../../assets/images/logo_ind.png";
+import logo from "../../assets/images/logo_horizontal_blanco.svg";
+import logoCurso from "../../assets/images/logo_ind.png";
 
 function Header() {
+  const matches = useMatches();
+  const activeMatch = matches.findLast((match) => match.handle);
+
+  const isCourseView = activeMatch?.handle?.logo === "course";
+  const courseTitle = isCourseView
+    ? activeMatch.handle.title(activeMatch.data)
+    : null;
   const { isAuthenticated, user, logout } = useAuth();
+  useEffect(() => {
+    document.title = courseTitle
+      ? `EcoAcademy || ${courseTitle}`
+      : "EcoAcademy";
+  }, [courseTitle]);
   return (
     <header className="header">
       <div className="container">
-        <Link to="/" className="logo">
-          <img src={logo} alt="EcoAcademy" className="logo-img" />
-        </Link>
+        <div className="logo-area">
+          <Link to="/" className="logo">
+            <img
+              src={isCourseView ? logoCurso : logo}
+              alt="EcoAcademy"
+              className="logo-img"
+            />
+          </Link>
+          {courseTitle && <span className="course-title">{courseTitle}</span>}
+        </div>
         <nav className="nav">
           {isAuthenticated ? (
             <>

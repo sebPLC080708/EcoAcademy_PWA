@@ -7,7 +7,13 @@ const router = Router();
 // Fields a user is allowed to update on their own profile.
 // Anything NOT in this set is silently ignored — users cannot escalate their
 // own role, change their id, or overwrite their password through this endpoint.
-const ALLOWED_UPDATE_FIELDS = new Set(["name", "username", "school", "profile_img"]);
+const ALLOWED_UPDATE_FIELDS = new Set([
+  "name",
+  "username",
+  "school",
+  "profile_img",
+  "email",
+]);
 
 // GET /api/user/profile — requires valid JWT
 router.get("/profile", requireAuth, async (req, res) => {

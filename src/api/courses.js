@@ -1,8 +1,5 @@
 const BASE_URL = import.meta.env.VITE_API_BASE_URL; //http://localhost:3000/api
 
-// ─── Service functions ─────────
-// Loaders and components call these
-
 export async function getCourses() {
   const res = await fetch(`${BASE_URL}/courses`);
   if (!res.ok)
