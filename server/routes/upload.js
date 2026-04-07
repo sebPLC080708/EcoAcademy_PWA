@@ -1,13 +1,17 @@
 import multer from "multer";
 import path from "path";
+import { fileURLToPath } from "url";
 import { Router } from "express";
 import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
+const __filename = fileURLToPath(import.meta.url); // ruta absoluta a upload.js
+const __dirname = path.dirname(__filename);
+
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => {
-    cb(null, "uploads");
+    cb(null, path.join(__dirname, "../uploads"));
   },
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname);
