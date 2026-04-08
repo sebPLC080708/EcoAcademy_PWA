@@ -1,6 +1,8 @@
 import "./Course.css";
 import { useLoaderData } from "react-router";
 import { Sidebar } from "../../components/Sidebar/Sidebar";
+import { VideoLesson } from "../../components/VideoLesson/VideoLesson";
+import { QuizLesson } from "../../components/QuizLesson/QuizLesson";
 import { useState } from "react";
 
 function LessonContent({ lesson }) {
@@ -8,16 +10,11 @@ function LessonContent({ lesson }) {
   const content = lesson.lessonContent;
 
   if (category === "video") {
-    return (
-      <div className="lesson-video-wrapper">
-        <iframe
-          src={content.rawContent}
-          title={content.title}
-          allowFullScreen
-          className="lesson-video"
-        />
-      </div>
-    );
+    return <VideoLesson url={content.rawContent} title={content.title} />;
+  }
+
+  if (category === "quiz") {
+    return <QuizLesson questionsArray={content.rawContent} />;
   }
 
   // Default: lecture — plain text content

@@ -1,0 +1,41 @@
+/* ─── Quiz wrapper ─── */
+.lesson-quiz-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 680px;
+  width: 100%;
+}
+
+/* ─── Progress indicator ─── */
+.quiz-progress {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── Next button ─── */
+.next-check-btn {
+  align-self: flex-start;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.next-check-btn:hover {
+  background-color: var(--color-primary-dark, #245c2e);
+}
+
+.next-check-btn:active {
+  transform: scale(0.98);
+}

@@ -1,0 +1,71 @@
+.question {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* ─── Statement ─── */
+.question-statement {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.5;
+}
+
+/* ─── Options list ─── */
+.question-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ─── Single option ─── */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.option:hover {
+  border-color: var(--color-primary);
+  background-color: #f0f8f0;
+}
+
+/* ─── Hide default radio, style the label row ─── */
+.option input[type="radio"] {
+  accent-color: var(--color-primary);
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.option-label {
+  font-size: 0.95rem;
+  color: #374151;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+/* ─── Selected state — highlight whole row ─── */
+.option:has(input[type="radio"]:checked) {
+  border-color: var(--color-primary);
+  background-color: #e8f5e9;
+}
+
+.option:has(input[type="radio"]:checked) .option-label {
+  color: var(--color-primary);
+  font-weight: 600;
+}

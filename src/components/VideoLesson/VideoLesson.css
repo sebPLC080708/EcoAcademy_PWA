@@ -1,0 +1,16 @@
+/* ─── Video lesson ─── */
+.lesson-video-wrapper {
+  width: 100%;
+  max-width: 860px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.lesson-video {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
