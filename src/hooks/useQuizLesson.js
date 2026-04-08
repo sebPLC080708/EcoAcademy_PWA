@@ -20,5 +20,5 @@ export function useQuizLesson(totalQuestions) {
     }
   }
 
-  return { currentIndex, setSelectedOption, nextQuestion };
+  return { currentIndex, setSelectedOption, nextQuestion, selectedOption };
 }

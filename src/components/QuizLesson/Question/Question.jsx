@@ -1,13 +1,18 @@
 import "./Question.css";
-export function Question({ statement, options, onSelectOption }) {
+export function Question({
+  statement,
+  options,
+  onSelectOption,
+  selectedOption,
+}) {
   let optionsList = options.map((option, index) => (
-    <div key={index} className="option">
+    <div key={index} className="option" onClick={() => onSelectOption(option)}>
       <input
         type="radio"
         name="option"
         id={index}
         value={option.answer}
-        onChange={() => onSelectOption(option)}
+        checked={selectedOption === option}
       />
       <label htmlFor={index} className="option-label">
         {option.answer}
