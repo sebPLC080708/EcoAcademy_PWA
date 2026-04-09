@@ -37,7 +37,7 @@ router.get("/:id", async (req, res) => {
 router.get("/:id/lessons", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT id, course_id AS "rootCourseId", category, lesson_content AS "lessonContent", numeric_order AS "numericOrder" FROM lessons WHERE course_id = $1`,
+      `SELECT l.id, l.category, l.lesson_content AS "lessonContent", cl.numeric_order FROM lessons l JOIN course_lessons cl ON cl.lesson_id = l.id WHERE cl.course_id = $1 ORDER BY cl.numeric_order ASC`,
       [req.params.id],
     );
 

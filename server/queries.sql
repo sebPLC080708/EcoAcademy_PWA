@@ -8,10 +8,11 @@ CREATE TABLE IF NOT EXISTS users (
   username    TEXT UNIQUE NOT NULL,
   email       TEXT UNIQUE NOT NULL,
   password    TEXT NOT NULL,
-  role        TEXT NOT NULL DEFAULT 'alumno' CHECK (role IN ('alumno', 'docente', 'admin')),
+  role        TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'teacher', 'admin')),
   school      TEXT,
   profile_img TEXT,
-  created_at  TIMESTAMP DEFAULT NOW()
+  created_at  TIMESTAMP DEFAULT NOW(),
+  user_type VARCHAR(20) NOT NULL DEFAULT 'independent' --independent or organizational
 );
 
 CREATE TABLE IF NOT EXISTS courses (
@@ -31,6 +32,7 @@ CREATE TABLE IF NOT EXISTS enrollments (
   progress    INTEGER NOT NULL DEFAULT 0 CHECK (progress BETWEEN 0 AND 100),
   completed   BOOLEAN NOT NULL DEFAULT false,
   enrolled_at TIMESTAMP DEFAULT NOW(),
+  enrollment_type VARCHAR(20) DEFAULT 'self' --self or assigned // He enrolled at it or it was assigned by an admin
   UNIQUE (user_id, course_id)  -- a user can only enroll in a course once
 );
 
@@ -65,14 +67,60 @@ CREATE TABLE IF NOT EXISTS enrollments (
 --   Genially, PhET simulations, ArcGIS, Google Earth, etc.
 --   These are especially valuable for environmental education.
 
-CREATE TABLE IF NOT EXISTS lessons (
+CREATE TABLE lessons (
   id             SERIAL PRIMARY KEY,
-  course_id      INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
-  category       VARCHAR(50) NOT NULL
-                   CHECK (category IN ('lecture', 'video', 'quiz', 'resource', 'interactive')),
+  category       VARCHAR(50) NOT NULL CHECK (category IN ('lecture', 'video', 'quiz')),
   lesson_content JSONB NOT NULL,
-  numeric_order  INTEGER NOT NULL,
-  UNIQUE (course_id, numeric_order)  -- two lessons in the same course cannot share an order number
+  created_at     TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE course_lessons (
+  course_id     INTEGER REFERENCES courses(id) ON DELETE CASCADE,
+  lesson_id     INTEGER REFERENCES lessons(id) ON DELETE CASCADE,
+  numeric_order INTEGER NOT NULL,
+  PRIMARY KEY (course_id, lesson_id),
+  UNIQUE (course_id, numeric_order)
+);
+
+-- Organizaciones (escuelas/instituciones)
+CREATE TABLE organizations (
+  id          SERIAL PRIMARY KEY,
+  name        TEXT NOT NULL,
+  code        VARCHAR(20) UNIQUE NOT NULL, -- código para unirse (Hasheado)
+  created_at  TIMESTAMP DEFAULT NOW()
+);
+
+-- Membresía de usuarios a organizaciones
+CREATE TABLE organization_members (
+  user_id         INTEGER REFERENCES users(id),
+  organization_id INTEGER REFERENCES organizations(id),
+  role            VARCHAR(20) NOT NULL DEFAULT 'student', -- 'admin' | 'student'
+  joined_at       TIMESTAMP DEFAULT NOW(),
+  PRIMARY KEY (user_id, organization_id)
+);
+
+-- Grupos dentro de una organización
+CREATE TABLE groups (
+  id              SERIAL PRIMARY KEY,
+  name            TEXT NOT NULL,
+  organization_id INTEGER REFERENCES organizations(id),
+  created_by      INTEGER REFERENCES users(id), -- el admin que lo creó
+  created_at      TIMESTAMP DEFAULT NOW()
+);
+
+-- Alumnos en un grupo
+CREATE TABLE group_members (
+  group_id   INTEGER REFERENCES groups(id),
+  user_id    INTEGER REFERENCES users(id),
+  PRIMARY KEY (group_id, user_id)
+);
+
+-- Cursos asignados a un grupo
+CREATE TABLE group_courses (
+  group_id   INTEGER REFERENCES groups(id),
+  course_id  INTEGER REFERENCES courses(id),
+  assigned_at TIMESTAMP DEFAULT NOW(),
+  PRIMARY KEY (group_id, course_id)
 );
 
 -- ─── Test Data ────────────────────────────────────────────────────────────────

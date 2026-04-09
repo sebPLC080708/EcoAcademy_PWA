@@ -9,7 +9,7 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
   const { courseId } = req.params;
   try {
     const firstResult = await pool.query(
-      "SELECT COUNT(*) FROM lessons WHERE course_id = $1",
+      "SELECT COUNT(*) FROM course_lessons WHERE course_id = $1",
       [courseId],
     );
     const totalLessons = Number(firstResult.rows[0].count);
