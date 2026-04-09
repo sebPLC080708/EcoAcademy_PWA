@@ -61,6 +61,25 @@
   font-size: 1.1rem;
 }
 
+.c-submit-btn {
+  align-self: flex-start;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.c-submit-btn:hover {
+  background-color: var(--color-primary-dark, #245c2e);
+}
+
 /* ─── Tablet ─── */
 @media (max-width: 768px) {
   .main-course {

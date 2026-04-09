@@ -4,6 +4,7 @@ import AuthLayout from "./components/AuthLayout/AuthLayout.jsx";
 import ProtectedRoute from "./auth/ProtectedRoute.jsx";
 import Home from "./pages/Home/Home.jsx";
 import Dashboard from "./pages/Dashboard/Dashboard.jsx";
+import { CoursePresentation } from "./pages/CoursePresentation/CoursePresentation.jsx";
 import Profile from "./pages/Profile/Profile.jsx";
 import Course from "./pages/Course/Course.jsx";
 import ErrorPage from "./pages/Error/ErrorPage.jsx";
@@ -11,7 +12,7 @@ import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
-import { courseLessonsLoader } from "./loaders/courseLessonsLoader.js";
+import { courseLoader } from "./loaders/courseLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -45,11 +46,20 @@ const router = createBrowserRouter([
             <Course />
           </ProtectedRoute>
         ),
-        loader: courseLessonsLoader,
+        loader: courseLoader,
         handle: {
           title: (data) => data?.course?.title ?? "Curso",
           logo: "course",
         },
+      },
+      {
+        path: "courses/presentation/:id",
+        element: (
+          <ProtectedRoute>
+            <CoursePresentation />
+          </ProtectedRoute>
+        ),
+        loader: courseLoader,
       },
     ],
   },

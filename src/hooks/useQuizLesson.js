@@ -1,5 +1,5 @@
 import { useState } from "react";
-export function useQuizLesson(totalQuestions) {
+export function useQuizLesson(totalQuestions, onFinished) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
 
@@ -13,7 +13,7 @@ export function useQuizLesson(totalQuestions) {
         setCurrentIndex(currentIndex + 1);
         setSelectedOption(null);
       } else {
-        alert("Quiz terminado");
+        onFinished();
       }
     } else {
       alert("Respuesta incorrecta");

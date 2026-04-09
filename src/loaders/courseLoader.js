@@ -1,7 +1,7 @@
 import { getToken } from "../utils/getToken.js";
 import { getCourseById, getLessonsByCourseId } from "../api/courses.js";
 
-export async function courseLessonsLoader({ params }) {
+export async function courseLoader({ params }) {
   // No token → return null so ProtectedRoute can redirect with location state
   if (!getToken()) return null;
 

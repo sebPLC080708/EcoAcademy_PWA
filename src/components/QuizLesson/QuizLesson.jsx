@@ -1,11 +1,10 @@
 import "./QuizLesson.css";
-import { useState } from "react";
 import { useQuizLesson } from "../../hooks/useQuizLesson";
 import { Question } from "./Question/Question";
 
-export function QuizLesson({ questionsArray }) {
+export function QuizLesson({ questionsArray, onFinished }) {
   const { currentIndex, setSelectedOption, nextQuestion, selectedOption } =
-    useQuizLesson(questionsArray.length);
+    useQuizLesson(questionsArray.length, onFinished);
   const currentQuestion = questionsArray[currentIndex];
 
   return (
