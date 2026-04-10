@@ -33,4 +33,56 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
   }
 });
 
+router.post("/", requireAuth, async (req, res) => {
+  const userId = req.user.id;
+  const { courseId } = req.body;
+
+  if (!courseId) {
+    return res.status(400).json({ message: "courseId requerido" });
+  }
+
+  try {
+    const result = await pool.query(
+      `INSERT INTO enrollments (user_id, course_id, enrollment_type)
+       VALUES ($1, $2, 'self')
+       ON CONFLICT (user_id, course_id) DO NOTHING
+       RETURNING *`,
+      [userId, courseId],
+    );
+
+    // ON CONFLICT DO NOTHING → rows vacío si ya existía
+    if (result.rows.length === 0) {
+      return res
+        .status(200)
+        .json({ message: "Ya estás inscrito en este curso" });
+    }
+
+    res.status(201).json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error al inscribirse" });
+  }
+});
+
+router.get("/", requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT c.id, c.title, c.author, c.image_url, c.hours,
+              e.progress, e.completed, e.enrolled_at,
+              COUNT(cl.lesson_id)::integer AS total_lessons
+       FROM enrollments e
+       JOIN courses c ON c.id = e.course_id
+       LEFT JOIN course_lessons cl ON cl.course_id = c.id
+       WHERE e.user_id = $1
+       GROUP BY c.id, e.progress, e.completed, e.enrolled_at
+       ORDER BY c.id ASC`,
+      [req.user.id],
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error al cargar cursos inscritos" });
+  }
+});
+
 export default router;

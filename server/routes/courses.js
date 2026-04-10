@@ -5,10 +5,14 @@ import { requireAuth } from "../middleware/auth.js";
 const router = Router();
 
 // GET /api/courses — public, no auth required
-router.get("/", async (_req, res) => {
+router.get("/", async (req, res) => {
   try {
     const result = await pool.query(
-      "SELECT id, title, description, image_url AS img, author, hours FROM courses ORDER BY id",
+      `SELECT c.*, COUNT(cl.lesson_id)::integer AS total_lessons
+       FROM courses c
+       LEFT JOIN course_lessons cl ON cl.course_id = c.id
+       GROUP BY c.id
+       ORDER BY c.created_at DESC`,
     );
     res.json(result.rows);
   } catch (err) {

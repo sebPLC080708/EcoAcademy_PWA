@@ -10,9 +10,11 @@ import Course from "./pages/Course/Course.jsx";
 import ErrorPage from "./pages/Error/ErrorPage.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
+import { Catalog } from "./pages/Catalog/Catalog.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
 import { courseLoader } from "./loaders/courseLoader.js";
+import { catalogLoader } from "./loaders/catalogLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -60,6 +62,11 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
         loader: courseLoader,
+      },
+      {
+        path: "catalog",
+        element: <Catalog />,
+        loader: catalogLoader,
       },
     ],
   },

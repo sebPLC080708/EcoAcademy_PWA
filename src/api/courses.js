@@ -4,7 +4,7 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 export async function getCourses() {
   const res = await fetch(`${BASE_URL}/courses`);
   if (!res.ok)
-    throw new Response("Error al cargar cursos", { status: res.status });
+    throw new Response("Error al cargar catálogo", { status: res.status });
   return res.json();
 }
 

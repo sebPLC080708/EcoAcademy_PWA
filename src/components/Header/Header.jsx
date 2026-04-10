@@ -41,6 +41,9 @@ function Header() {
               <Link to="/dashboard" className="nav-link">
                 Dashboard
               </Link>
+              <Link to={"/catalog"} className="nav-link">
+                Explora nuevos cursos
+              </Link>
               <button onClick={logout} className="nav-link">
                 Salir
               </button>
