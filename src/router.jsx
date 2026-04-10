@@ -51,11 +51,12 @@ const router = createBrowserRouter([
         loader: courseLoader,
         handle: {
           title: (data) => data?.course?.title ?? "Curso",
+          cId: (data) => data?.course?.id ?? data.course.id,
           logo: "course",
         },
       },
       {
-        path: "courses/presentation/:id",
+        path: "courses/:id/presentation",
         element: (
           <ProtectedRoute>
             <CoursePresentation />

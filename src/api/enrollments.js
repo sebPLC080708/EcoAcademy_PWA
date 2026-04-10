@@ -33,6 +33,7 @@ export async function getEnrolledCourses() {
   const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/enrollments`, {
     headers: { Authorization: `Bearer ${getToken()}` },
   });
+
   if (!res.ok) throw new Response("Error", { status: res.status });
   return res.json();
 }
@@ -41,10 +42,7 @@ export async function getEnrolledInCourse(courseId) {
   const res = await fetch(
     `${import.meta.env.VITE_API_BASE_URL}/enrollments/check/${courseId}`,
     {
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${getToken()}`,
-      },
+      headers: { Authorization: `Bearer ${getToken()}` },
     },
   );
   if (!res.ok) throw new Response("Error", { status: res.status });

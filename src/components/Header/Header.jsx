@@ -13,6 +13,9 @@ function Header() {
   const courseTitle = isCourseView
     ? activeMatch.handle.title(activeMatch.data)
     : null;
+  const courseId = isCourseView
+    ? activeMatch.handle.cId(activeMatch.data)
+    : null;
   const { isAuthenticated, user, logout } = useAuth();
   useEffect(() => {
     document.title = courseTitle
@@ -30,7 +33,14 @@ function Header() {
               className="logo-img"
             />
           </Link>
-          {courseTitle && <span className="course-title">{courseTitle}</span>}
+          {courseTitle && (
+            <Link
+              to={`/courses/${courseId}/presentation`}
+              className="course-title"
+            >
+              {courseTitle}
+            </Link>
+          )}
         </div>
         <nav className="nav">
           {isAuthenticated ? (

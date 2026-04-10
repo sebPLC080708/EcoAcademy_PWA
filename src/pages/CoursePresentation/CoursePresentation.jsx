@@ -3,7 +3,7 @@ import { enrollInCourse } from "../../api/enrollments";
 import "./CoursePresentation.css";
 
 export function CoursePresentation() {
-  const { course } = useLoaderData();
+  const { course, enrolled } = useLoaderData();
   const navigate = useNavigate();
 
   async function handleEnroll() {
@@ -38,7 +38,9 @@ export function CoursePresentation() {
           </div>
           <div className="enroll-btn-container">
             <button className="enroll-btn" onClick={handleEnroll}>
-              Inscribirse al curso
+              {enrolled.enrollmentStatus
+                ? "Continuar el curso"
+                : "Inscribirse al curso"}
             </button>
             <p className="course-meta">
               Acceso completo • Certificado incluido

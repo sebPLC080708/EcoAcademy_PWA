@@ -23,7 +23,7 @@ export function Catalog() {
           <div className="course" key={index}>
             <CourseCard
               course={card}
-              url={`/courses/presentation/${card.id}`}
+              url={`/courses/${card.id}/presentation`}
             />
           </div>
         ))}

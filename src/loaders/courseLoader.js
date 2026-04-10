@@ -7,12 +7,11 @@ export async function courseLoader({ params }) {
 
   const id = Number(params.id);
 
-  console.log("Loader");
-  const [course, lessons] = await Promise.all([
+  const [course, lessons, enrolled] = await Promise.all([
     getCourseById(id),
     getLessonsByCourseId(id),
-    // getEnrolledInCourse(id),
+    getEnrolledInCourse(id),
   ]);
 
-  return { course, lessons };
+  return { course, lessons, enrolled };
 }

@@ -56,6 +56,7 @@
   border-left: 1px solid rgba(255, 255, 255, 0.35);
   padding-left: 0.75rem;
   margin-left: 0.75rem;
+  text-decoration: none;
 }
 
 /* Nav a la derecha */
