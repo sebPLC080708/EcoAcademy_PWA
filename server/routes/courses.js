@@ -25,7 +25,7 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const result = await pool.query(
-      "SELECT id, title, description, image_url AS img, author, hours FROM courses WHERE id = $1",
+      `SELECT id, title, description, image_url AS "imageUrl", author, hours FROM courses WHERE id = $1`,
       [req.params.id],
     );
     if (result.rows.length === 0) {

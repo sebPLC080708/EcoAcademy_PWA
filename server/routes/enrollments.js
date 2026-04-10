@@ -85,4 +85,23 @@ router.get("/", requireAuth, async (req, res) => {
   }
 });
 
+router.get("/check/:courseId", requireAuth, async (req, res) => {
+  const userId = req.user.id;
+  const { courseId } = req.params.courseId;
+  try {
+    const result = await pool.query(
+      `SELECT * FROM enrollments WHERE user_id = $1 AND course_id = $2`,
+      [userId, courseId],
+    );
+    if (result.rows.length === 0) {
+      return { status: false };
+    } else {
+      return { status: true };
+    }
+  } catch (err) {
+    console.error(500);
+    res.status(500).json({ message: "Error al cargar cursos inscritos" });
+  }
+});
+
 export default router;
