@@ -17,11 +17,13 @@ function CourseCard({ course, url }) {
           <div className="card-author">{course.author}</div>
           <div className="card-hours">{course.hours} hours</div>
           {course.progress !== undefined && (
-            <div className="progress-bar-container">
-              <div
-                className="progress-bar-fill"
-                style={{ width: `${course.progress}%` }}
-              />
+            <div className="progress-wrapper">
+              <div className="progress-bar-container">
+                <div
+                  className="progress-bar-fill"
+                  style={{ width: `${course.progress}%` }}
+                />
+              </div>
               <span className="progress-label">{course.progress}%</span>
             </div>
           )}
