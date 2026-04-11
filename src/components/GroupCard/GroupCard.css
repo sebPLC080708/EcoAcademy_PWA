@@ -1,0 +1,66 @@
+.group-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.group-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.group-card-header {
+  margin-bottom: 0.25rem;
+}
+
+.group-category-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2f6f3a;
+  background: #e8f5e9;
+  border-radius: 20px;
+  padding: 0.2rem 0.65rem;
+}
+
+.group-card-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.group-card-members {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0;
+  flex: 1;
+}
+
+.group-manage-btn {
+  margin-top: 0.75rem;
+  background: transparent;
+  color: #2f6f3a;
+  border: 1.5px solid #2f6f3a;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.group-manage-btn:hover {
+  background: #2f6f3a;
+  color: white;
+}

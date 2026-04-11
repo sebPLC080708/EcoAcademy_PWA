@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import Layout from "./components/Layout/Layout.jsx";
 import AuthLayout from "./components/AuthLayout/AuthLayout.jsx";
 import ProtectedRoute from "./auth/ProtectedRoute.jsx";
+import { RoleRoute } from "./auth/RoleRoute.jsx";
 import Home from "./pages/Home/Home.jsx";
 import Dashboard from "./pages/Dashboard/Dashboard.jsx";
 import { CoursePresentation } from "./pages/CoursePresentation/CoursePresentation.jsx";
@@ -11,10 +12,12 @@ import ErrorPage from "./pages/Error/ErrorPage.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
 import { Catalog } from "./pages/Catalog/Catalog.jsx";
+import { AdminPanel } from "./pages/AdminPanel/AdminPanel.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
 import { courseLoader } from "./loaders/courseLoader.js";
 import { catalogLoader } from "./loaders/catalogLoader.js";
+import { adminLoader } from "./loaders/adminLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -68,6 +71,15 @@ const router = createBrowserRouter([
         path: "catalog",
         element: <Catalog />,
         loader: catalogLoader,
+      },
+      {
+        path: "admin",
+        element: (
+          <RoleRoute allowedRoles={["admin"]}>
+            <AdminPanel />
+          </RoleRoute>
+        ),
+        loader: adminLoader,
       },
     ],
   },

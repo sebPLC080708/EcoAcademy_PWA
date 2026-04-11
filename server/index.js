@@ -6,6 +6,8 @@ import courseRoutes from "./routes/courses.js";
 import userRoutes from "./routes/users.js";
 import uploadRouter from "./routes/upload.js";
 import enrollmentsRouter from "./routes/enrollments.js";
+import organizationRouter from "./routes/organizations.js";
+import groupRouter from "./routes/groups.js";
 
 dotenv.config();
 
@@ -20,6 +22,8 @@ app.use("/api/courses", courseRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/upload", uploadRouter);
 app.use("/api/enrollments", enrollmentsRouter);
+app.use("/api/organizations", organizationRouter);
+app.use("/api/groups", groupRouter);
 app.use("/uploads", express.static("server/uploads"));
 
 app.listen(PORT, () => {

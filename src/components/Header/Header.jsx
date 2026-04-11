@@ -54,6 +54,11 @@ function Header() {
               <Link to={"/catalog"} className="nav-link">
                 Explora nuevos cursos
               </Link>
+              {user.role === "admin" && (
+                <Link to="/admin" className="nav-link">
+                  Panel de administración
+                </Link>
+              )}
               <button onClick={logout} className="nav-link">
                 Salir
               </button>

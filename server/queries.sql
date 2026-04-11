@@ -86,15 +86,17 @@ CREATE TABLE course_lessons (
 CREATE TABLE organizations (
   id          SERIAL PRIMARY KEY,
   name        TEXT NOT NULL,
-  code        VARCHAR(20) UNIQUE NOT NULL, -- código para unirse (Hasheado)
-  created_at  TIMESTAMP DEFAULT NOW()
+  address TEXT,
+  code        VARCHAR(20) UNIQUE NOT NULL,
+  admin_id    INTEGER NOT NULL REFERENCES users(id),
+  created_at  TIMESTAMP DEFAULT NOW(),
+  logo_url TEXT DEFAULT null
 );
 
 -- Membresía de usuarios a organizaciones
 CREATE TABLE organization_members (
   user_id         INTEGER REFERENCES users(id),
   organization_id INTEGER REFERENCES organizations(id),
-  role            VARCHAR(20) NOT NULL DEFAULT 'student', -- 'admin' | 'student'
   joined_at       TIMESTAMP DEFAULT NOW(),
   PRIMARY KEY (user_id, organization_id)
 );

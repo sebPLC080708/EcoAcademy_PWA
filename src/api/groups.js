@@ -1,0 +1,69 @@
+import { getToken } from "../utils/getToken.js";
+
+export async function createGroup(name, organizationId) {
+  const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name, organizationId }),
+    method: "POST",
+  });
+  if (!res.ok)
+    throw new Response("Error al crear grupo", {
+      status: res.status,
+    });
+  return res.json();
+}
+
+export async function getOrganizationGroups(organizationId) {
+  const res = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/groups/organization/${organizationId}`,
+    {
+      headers: { Authorization: `Bearer ${getToken()}` },
+    },
+  );
+  if (!res.ok)
+    throw new Response("Error al obtener grupos de la organizacion", {
+      status: res.status,
+    });
+  return res.json();
+}
+
+export async function joinUserToGroup(groupId, userId) {
+  const res = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/members`,
+    {
+      headers: {
+        Authorization: `Bearer ${getToken()}`,
+        "Content-Type": "application/json",
+      },
+      method: "POST",
+      body: JSON.stringify({ userId }),
+    },
+  );
+  if (!res.ok)
+    throw new Response("Error al unir usuario al grupo", {
+      status: res.status,
+    });
+  return res.json();
+}
+
+export async function assignCourseToGroup(groupId, courseId) {
+  const res = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/courses`,
+    {
+      headers: {
+        Authorization: `Bearer ${getToken()}`,
+        "Content-Type": "application/json",
+      },
+      method: "POST",
+      body: JSON.stringify({ courseId }),
+    },
+  );
+  if (!res.ok)
+    throw new Response("Error al asignar curso al grupo", {
+      status: res.status,
+    });
+  return res.json();
+}

@@ -1,0 +1,204 @@
+/* ─── Hero ─── */
+.admin-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 3rem 3.5rem 2.5rem;
+  background: linear-gradient(135deg, #1e4d2b 0%, #2f6f3a 60%, #3f8a4a 100%);
+  color: white;
+  gap: 2rem;
+}
+
+.admin-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.5rem;
+}
+
+.admin-org-name {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.admin-code-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-code-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.admin-code {
+  font-family: "Courier New", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 0.25rem 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* ─── Stats ─── */
+.admin-stats {
+  display: flex;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 1.25rem 1.75rem;
+  text-align: center;
+  min-width: 100px;
+  backdrop-filter: blur(4px);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ─── Groups section ─── */
+.admin-groups-section {
+  padding: 2.5rem 3.5rem;
+  background: #f5f7f5;
+  min-height: calc(100vh - 280px);
+}
+
+.admin-groups-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.admin-groups-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a3a22;
+}
+
+.admin-create-btn {
+  background: #2f6f3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.admin-create-btn:hover {
+  background: #245c2e;
+}
+
+.admin-create-btn:active {
+  transform: scale(0.98);
+}
+
+/* ─── Create group form ─── */
+.admin-group-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.admin-group-input {
+  flex: 1;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.admin-group-input:focus {
+  border-color: #2f6f3a;
+}
+
+.admin-form-submit {
+  background: #2f6f3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.admin-form-submit:hover {
+  background: #245c2e;
+}
+
+/* ─── Groups grid ─── */
+.admin-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ─── Empty state ─── */
+.admin-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 64px);
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .admin-hero {
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+  }
+
+  .admin-groups-section {
+    padding: 1.5rem;
+  }
+
+  .admin-group-form {
+    flex-direction: column;
+  }
+
+  .admin-groups-grid {
+    grid-template-columns: 1fr;
+  }
+}
