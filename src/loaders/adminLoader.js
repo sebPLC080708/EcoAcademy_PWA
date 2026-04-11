@@ -9,6 +9,6 @@ export async function adminLoader() {
     return null;
   }
   const myOrg = result[0];
-  const [groups] = await Promise.all([getOrganizationGroups(myOrg.id)]);
+  const groups = await getOrganizationGroups(myOrg.id);
   return { myOrg, groups };
 }

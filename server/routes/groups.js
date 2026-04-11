@@ -98,4 +98,44 @@ router.post(
   },
 );
 
+router.get(
+  "/:id/members",
+  requireAuth,
+  requireRole("admin"),
+  async (req, res) => {
+    const groupId = req.params.id;
+    try {
+      const result = await pool.query(
+        `SELECT u.id, u.name, u.email, u.username, u.profile_img FROM group_members gm JOIN users u ON u.id = gm.user_id WHERE gm.group_id = $1`,
+        [groupId],
+      );
+      if (result.rows.length === 0) {
+        return res
+          .status(404)
+          .json({ message: "No hay miembros en este grupo" });
+      }
+      res.json(result.rows);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al obtener los miembros" });
+    }
+  },
+);
+
+router.get("/:id", requireAuth, requireRole("admin"), async (req, res) => {
+  const groupdId = req.params.id;
+  try {
+    const result = await pool.query("SELECT * FROM groups WHERE id = $1", [
+      groupdId,
+    ]);
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "No se hallo el grupo" });
+    }
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error al obtener el grupo" });
+  }
+});
+
 export default router;

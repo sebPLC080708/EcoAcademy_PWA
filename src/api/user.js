@@ -35,3 +35,13 @@ export async function updateUserProfile(data) {
     throw new Response("Error al guardar datos", { status: res.status });
   return res.json();
 }
+
+export async function getUserByEmail(email) {
+  const res = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/user/by-email/${email}`,
+    { headers: { Authorization: `Bearer ${getToken()}` } },
+  );
+  if (!res.ok)
+    throw new Response("Usuario no encontrado", { status: res.status });
+  return res.json();
+}

@@ -67,3 +67,31 @@ export async function assignCourseToGroup(groupId, courseId) {
     });
   return res.json();
 }
+
+export async function getGroupMembers(groupId) {
+  const res = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/members`,
+    {
+      headers: { Authorization: `Bearer ${getToken()}` },
+    },
+  );
+  if (!res.ok)
+    throw new Response("Error al asignar curso al grupo", {
+      status: res.status,
+    });
+  return res.json();
+}
+
+export async function getGroupById(groupId) {
+  const res = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}`,
+    {
+      headers: { Authorization: `Bearer ${getToken()}` },
+    },
+  );
+  if (!res.ok)
+    throw new Response("Error al obtener grupo", {
+      status: res.status,
+    });
+  return res.json();
+}

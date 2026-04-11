@@ -1,6 +1,7 @@
 import { Router } from "express";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
+import { requireRole } from "../middleware/requireRole.js";
 
 const router = Router();
 
@@ -33,6 +34,26 @@ router.get("/profile", requireAuth, async (req, res) => {
     res.status(500).json({ message: "Error al cargar el perfil" });
   }
 });
+
+router.get(
+  "/by-email/:email",
+  requireAuth,
+  requireRole("admin"),
+  async (req, res) => {
+    try {
+      const result = await pool.query(
+        "SELECT id, name, username, email FROM users WHERE email = $1",
+        [req.params.email],
+      );
+      if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Usuario no encontrado" });
+      }
+      res.json(result.rows[0]);
+    } catch (err) {
+      res.status(500).json({ message: "Error" });
+    }
+  },
+);
 
 // PUT /api/user/profile — requires valid JWT
 router.put("/profile", requireAuth, async (req, res) => {

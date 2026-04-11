@@ -13,11 +13,13 @@ import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
 import { Catalog } from "./pages/Catalog/Catalog.jsx";
 import { AdminPanel } from "./pages/AdminPanel/AdminPanel.jsx";
+import { GroupControlPanel } from "./pages/GroupControlPanel/GroupControlPanel.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
 import { courseLoader } from "./loaders/courseLoader.js";
 import { catalogLoader } from "./loaders/catalogLoader.js";
 import { adminLoader } from "./loaders/adminLoader.js";
+import { groupLoader } from "./loaders/groupLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -75,11 +77,24 @@ const router = createBrowserRouter([
       {
         path: "admin",
         element: (
-          <RoleRoute allowedRoles={["admin"]}>
-            <AdminPanel />
-          </RoleRoute>
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["admin"]}>
+              <AdminPanel />
+            </RoleRoute>
+          </ProtectedRoute>
         ),
         loader: adminLoader,
+      },
+      {
+        path: "admin/groups/:id",
+        element: (
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["admin", "teacher"]}>
+              <GroupControlPanel />
+            </RoleRoute>
+          </ProtectedRoute>
+        ),
+        loader: groupLoader,
       },
     ],
   },
