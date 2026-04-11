@@ -50,7 +50,9 @@ export function GroupControlPanel() {
             </button>
             <button
               className="gcp-add-btn"
-              onClick={() => navigate("/dashboard")}
+              onClick={() =>
+                navigate(`/admin/groups/${group.id}/assign-course`)
+              }
             >
               + Asignar curso
             </button>

@@ -12,6 +12,7 @@ import ErrorPage from "./pages/Error/ErrorPage.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
 import { Catalog } from "./pages/Catalog/Catalog.jsx";
+import { GroupCatalog } from "./pages/GroupCatalog/GroupCatalog.jsx";
 import { AdminPanel } from "./pages/AdminPanel/AdminPanel.jsx";
 import { GroupControlPanel } from "./pages/GroupControlPanel/GroupControlPanel.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
@@ -20,6 +21,7 @@ import { courseLoader } from "./loaders/courseLoader.js";
 import { catalogLoader } from "./loaders/catalogLoader.js";
 import { adminLoader } from "./loaders/adminLoader.js";
 import { groupLoader } from "./loaders/groupLoader.js";
+import { groupCatalogLoader } from "./loaders/groupCatalogLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -95,6 +97,15 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
         loader: groupLoader,
+      },
+      {
+        path: "admin/groups/:id/assign-course",
+        element: (
+          <RoleRoute allowedRoles={["admin"]}>
+            <GroupCatalog />
+          </RoleRoute>
+        ),
+        loader: groupCatalogLoader,
       },
     ],
   },

@@ -138,4 +138,18 @@ router.get("/:id", requireAuth, requireRole("admin"), async (req, res) => {
   }
 });
 
+router.get("/:groupId/courses", requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT c.* FROM group_courses gc
+       JOIN courses c ON c.id = gc.course_id
+       WHERE gc.group_id = $1`,
+      [req.params.groupId],
+    );
+    res.json(result.rows);
+  } catch (err) {
+    res.status(500).json({ message: "Error" });
+  }
+});
+
 export default router;

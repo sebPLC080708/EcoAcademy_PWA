@@ -95,3 +95,12 @@ export async function getGroupById(groupId) {
     });
   return res.json();
 }
+
+export async function getGroupCourses(groupId) {
+  const res = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/courses`,
+    { headers: { Authorization: `Bearer ${getToken()}` } },
+  );
+  if (!res.ok) throw new Response("Error", { status: res.status });
+  return res.json();
+}
