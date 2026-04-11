@@ -7,6 +7,7 @@ const router = Router();
 
 router.post("/", requireAuth, requireRole("admin"), async (req, res) => {
   const { name, organizationId } = req.body;
+
   try {
     const result = await pool.query(
       "INSERT INTO groups (name, organization_id, created_by) VALUES ($1, $2, $3) RETURNING *",
