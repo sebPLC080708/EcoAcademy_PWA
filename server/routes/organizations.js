@@ -20,11 +20,19 @@ router.post("/", requireAuth, requireRole("admin"), async (req, res) => {
 
   try {
     const result = await pool.query(
-      `INSERT INTO organizations (name, code, admin_id)
-       VALUES ($1, $2, $3) RETURNING *`,
+      `INSERT INTO organizations (name, code, admin_id) VALUES ($1, $2, $3) RETURNING *`,
       [name, code.toUpperCase(), req.user.id],
     );
-    res.status(201).json(result.rows[0]);
+    const newOrg = result.rows[0];
+
+    await pool.query(
+      `INSERT INTO organization_members (user_id, organization_id, role)
+   VALUES ($1, $2, 'admin')
+   ON CONFLICT (user_id, organization_id) DO NOTHING`,
+      [req.user.id, newOrg.id],
+    );
+
+    res.status(201).json(newOrg);
   } catch (err) {
     if (err.code === "23505") {
       return res.status(409).json({ message: "Ese código ya está en uso" });
@@ -60,13 +68,25 @@ router.post("/join", requireAuth, async (req, res) => {
   }
 });
 
-router.get("/me", requireAuth, async (req, res) => {
+router.get("/me", requireAuth, requireRole("admin"), async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT * FROM organizations WHERE admin_id = $1`,
       [req.user.id],
     );
     res.json(result.rows);
+  } catch (err) {
+    res.status(500).json({ message: "Error" });
+  }
+});
+
+router.get("/members/individual", requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT * FROM organization_members WHERE user_id = $1`,
+      [req.user.id],
+    );
+    res.json(result.rows[0] ?? null);
   } catch (err) {
     res.status(500).json({ message: "Error" });
   }

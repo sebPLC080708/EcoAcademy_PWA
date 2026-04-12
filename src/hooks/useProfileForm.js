@@ -11,6 +11,8 @@ export function useProfileForm(initialData) {
     profile_img: initialData.profile_img,
   });
 
+  const [showOverlay, setShowOverlay] = useState(false);
+  const [orgCode, setOrgCode] = useState("");
   const [errors, setErrors] = useState({});
   const [profileImg, setProfileImg] = useState(initialData.profile_img);
   const fileInputRef = useRef(null);
@@ -82,5 +84,9 @@ export function useProfileForm(initialData) {
     handleImageChange,
     profileImg,
     fileInputRef,
+    showOverlay,
+    setShowOverlay,
+    orgCode,
+    setOrgCode,
   };
 }

@@ -4,9 +4,10 @@ import { useLoaderData, useNavigate } from "react-router";
 import { useProfileForm } from "../../hooks/useProfileForm";
 import { updateUserProfile } from "../../api/user";
 import { useState } from "react";
+import { joinUserToOrganization } from "../../api/organizations";
 
 function Profile() {
-  const userInfo = useLoaderData();
+  const { userInfo, userInOrg } = useLoaderData();
   const {
     formData,
     errors,
@@ -16,6 +17,10 @@ function Profile() {
     handleImageChange,
     profileImg,
     fileInputRef,
+    showOverlay,
+    setShowOverlay,
+    orgCode,
+    setOrgCode,
   } = useProfileForm(userInfo);
 
   const navigate = useNavigate();
@@ -31,7 +36,7 @@ function Profile() {
 
     try {
       await updateUserProfile(changes);
-      navigate(0); // Refresh the page to reload updated data from the server
+      navigate(0);
     } catch (err) {
       setSubmitError(err.message ?? "Error al guardar cambios");
     }
@@ -39,6 +44,38 @@ function Profile() {
 
   return (
     <section className="profile-layout">
+      {showOverlay && (
+        <div className="overlay-screen">
+          <div className="overlay-title-container">
+            <h3 className="overlay-title">Unirse a organizacion</h3>
+          </div>
+          <div className="join-org-form-container">
+            <form className="join-org-form">
+              <input
+                className="join-org-input"
+                type="text"
+                placeholder="Codigo de la organizacion"
+                value={orgCode}
+                onChange={(e) => setOrgCode(e.target.value)}
+              />
+              <button
+                className="join-org-form-submit"
+                type="submit"
+                onClick={() => joinUserToOrganization(orgCode)}
+              >
+                Unirse
+              </button>
+              <button
+                className="cancel-join-org-btn"
+                type="button"
+                onClick={() => setShowOverlay(!showOverlay)}
+              >
+                Cancelar
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
       <div className="picture-row">
         <div
           className="pic-container"
@@ -99,6 +136,17 @@ function Profile() {
             error={errors.username}
           />
           {submitError && <p className="auth-error">{submitError}</p>}
+          {userInOrg ? (
+            <p className="system-info">Ya estas en una organizacion</p>
+          ) : (
+            <button
+              className="join-org-btn"
+              type="button"
+              onClick={() => setShowOverlay(!showOverlay)}
+            >
+              Unirse a una organizacion
+            </button>
+          )}
           <button className="submit-profile-info" type="submit">
             Guardar cambios
           </button>
