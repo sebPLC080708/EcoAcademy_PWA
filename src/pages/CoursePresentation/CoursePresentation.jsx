@@ -7,7 +7,7 @@ export function CoursePresentation() {
   const navigate = useNavigate();
 
   async function handleEnroll() {
-    // await enrollInCourse(course.id);
+    await enrollInCourse(course.id);
     navigate(`/courses/${course.id}`);
   }
 
