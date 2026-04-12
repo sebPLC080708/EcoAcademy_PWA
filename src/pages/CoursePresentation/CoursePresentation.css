@@ -1,146 +1,179 @@
+/* CoursePresentation.css */
+
+:root {
+  --primary-green: #36783f;
+  --dark-bg: #111b27; /* Azul oscuro coherente con tus capturas */
+  --text-main: #ffffff;
+  --text-muted: #d1d5db;
+  --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
 .coursePresentaion-layout {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
-  gap: 2.5rem;
-  padding: 3rem 2rem;
-  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
-  color: white;
+  gap: 3rem;
+  padding: 4rem 8%; /* Más aire lateral para un look profesional */
+  background: linear-gradient(135deg, #1a2e35 0%, #0f172a 100%);
+  color: var(--text-main);
+  align-items: center;
 }
 
+/* Columna de Texto */
 .coursePresentation-Info-column {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
-  max-width: 720px;
+  gap: 1.5rem;
 }
 
 .coursePresentation-title {
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 3rem; /* Título más imponente */
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
 }
 
 .coursePresentation-description-container {
-  font-size: 1.05rem;
-  color: #d1d5db;
-  line-height: 1.6;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 90%;
 }
 
 .coursePresentation-author-container,
 .coursePresentation-hours-container {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #9ca3af;
+  display: flex;
+  align-items: center;
 }
 
+/* Columna de Imagen y Botón */
 .imgage-btn-column {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
 }
 
 .coursePresentation-image-container {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 10px;
+  border-radius: 16px 16px 0 0; /* Bordes redondeados arriba */
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .coursePresentation-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
+/* La tarjeta blanca inferior (Floating Card) */
 .enroll-btn-container {
   width: 100%;
-  background: #f9fafb;
-  padding: 1.25rem;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-  margin-top: -20px;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 0 0 16px 16px; /* Unión perfecta con la imagen */
+  box-sizing: border-box;
 }
 
 .enroll-btn {
   width: 100%;
-  padding: 0.9rem;
-  font-size: 1rem;
-  font-weight: 600;
-  background: linear-gradient(135deg, #36783f, #4ea35d);
+  padding: 1.1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--primary-green);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: none;
 }
 
 .enroll-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(54, 120, 63, 0.4);
+  background: #2d6334;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(54, 120, 63, 0.3);
 }
 
+.course-meta {
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+/* Sección Inferior */
 .learning-section {
-  background: #f9fafb;
-  padding: 3rem 2rem;
+  background: #f8fafc;
+  padding: 4rem 8%;
+  display: block; /* Cambiado de grid para manejar el título mejor */
 }
 
 .learning-section::before {
   content: "Lo que aprenderás";
   display: block;
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 1.5rem;
-  color: #111827;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: #0f172a;
+  position: relative;
 }
 
+/* Contenedor de items dentro de la sección */
 .learning-section {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem 3rem;
 }
 
+/* Estilo para los checks (asumiendo que hay divs dentro) */
 .learning-section div {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #374151;
-  font-size: 0.95rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1.4;
 }
 
 .learning-section div::before {
   content: "✓";
-  color: #36783f;
-  font-weight: bold;
+  color: var(--primary-green);
+  font-weight: 900;
+  background: rgba(54, 120, 63, 0.1);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-size: 0.8rem;
 }
 
-.course-meta {
-  font-size: 0.85rem;
-  color: #6b7280;
-  text-align: center;
-  margin-top: 0.75rem;
-}
-
+/* Responsivo */
 @media (max-width: 1024px) {
   .coursePresentaion-layout {
     grid-template-columns: 1fr;
+    padding: 3rem 5%;
+    text-align: center;
   }
 
-  .imgage-btn-column {
-    max-width: 500px;
-    margin: 0 auto;
-  }
-}
-
-@media (max-width: 768px) {
-  .coursePresentation-title {
-    font-size: 1.6rem;
+  .coursePresentation-Info-column {
+    align-items: center;
   }
 
   .coursePresentation-description-container {
-    font-size: 0.95rem;
+    max-width: 100%;
   }
 
-  .learning-section {
-    grid-template-columns: 1fr;
+  .imgage-btn-column {
+    max-width: 550px;
+    margin: 2rem auto 0;
   }
 }
