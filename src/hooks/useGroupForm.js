@@ -24,7 +24,7 @@ export function useGroupForm(groupId) {
       await joinUserToGroup(groupId, user.id);
       setNewEmail("");
       setShowUserForm(false);
-      onSuccess();
+      onSuccess(0);
     } catch (err) {
       setFormError("Usuario no encontrado o ya está en el grupo");
     } finally {

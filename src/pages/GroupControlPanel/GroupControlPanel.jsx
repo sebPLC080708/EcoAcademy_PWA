@@ -62,7 +62,7 @@ export function GroupControlPanel() {
         {showUserForm && (
           <form
             className="gcp-form"
-            onSubmit={() => handleAddUser(e, () => navigate(0))}
+            onSubmit={(e) => handleAddUser(e, navigate)}
           >
             <input
               className="gcp-form-input"
