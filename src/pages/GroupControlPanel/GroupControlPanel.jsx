@@ -73,7 +73,7 @@ export function GroupControlPanel() {
               onChange={(e) => setNewEmail(e.target.value)}
             />
             {formError && <p className="gcp-form-error">{formError}</p>}
-            <button type="submit" disabled={isLoading}>
+            <button type="submit" disabled={isLoading} className="gcp-add-btn">
               {isLoading ? "Agregando..." : "Agregar alumno"}
             </button>
           </form>
