@@ -109,11 +109,7 @@ router.get(
         `SELECT u.id, u.name, u.email, u.username, u.profile_img FROM group_members gm JOIN users u ON u.id = gm.user_id WHERE gm.group_id = $1`,
         [groupId],
       );
-      if (result.rows.length === 0) {
-        return res
-          .status(404)
-          .json({ message: "No hay miembros en este grupo" });
-      }
+
       res.json(result.rows);
     } catch (err) {
       console.error(err);
