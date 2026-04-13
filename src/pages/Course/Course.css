@@ -80,6 +80,15 @@
   background-color: var(--color-primary-dark, #245c2e);
 }
 
+.c-submit-btn--done {
+  background-color: #059669;
+  cursor: default;
+}
+
+.c-submit-btn--done:hover {
+  background-color: #059669;
+}
+
 /* ─── Tablet ─── */
 @media (max-width: 768px) {
   .main-course {

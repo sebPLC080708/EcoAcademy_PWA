@@ -1,5 +1,7 @@
 import { createContext, useState, useEffect } from "react";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 export const AuthContext = createContext(null);
 // Crea el objeto de contexto con un valor por defecto de null
 //esto devuelve algo asi {
@@ -21,7 +23,7 @@ export function AuthProvider({ children }) {
     }
 
     // Verify the token is still valid by calling the profile endpoint
-    fetch(`${import.meta.env.VITE_API_BASE_URL}/user/profile`, {
+    fetch(`${BASE_URL}/user/profile`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => (res.ok ? res.json() : Promise.reject()))
@@ -32,7 +34,7 @@ export function AuthProvider({ children }) {
 
   async function login(credentials) {
     //credentials = { email, password }
-    const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/auth/login`, {
+    const res = await fetch(`${BASE_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(credentials),
@@ -54,14 +56,11 @@ export function AuthProvider({ children }) {
   }
 
   async function signup(credentials) {
-    const res = await fetch(
-      `${import.meta.env.VITE_API_BASE_URL}/auth/signup`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(credentials),
-      },
-    );
+    const res = await fetch(`${BASE_URL}/auth/signup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(credentials),
+    });
     if (!res.ok) {
       const err = await res.json();
       throw new Error(err.message);

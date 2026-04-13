@@ -5,8 +5,10 @@ export async function groupLoader({ params }) {
   if (!getToken()) return null;
 
   const groupId = Number(params.id);
-  const members = await getGroupMembers(groupId);
-  const group = await getGroupById(groupId);
+  const [group, members] = await Promise.all([
+    getGroupById(groupId),
+    getGroupMembers(groupId),
+  ]);
 
   return { group, members };
 }

@@ -9,7 +9,7 @@ export async function getCourses() {
 }
 
 export async function getCourseById(id) {
-  const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/courses/${id}`);
+  const res = await fetch(`${BASE_URL}/courses/${id}`);
   if (!res.ok)
     throw new Response("Curso no encontrado", { status: res.status });
   return res.json();
@@ -17,7 +17,7 @@ export async function getCourseById(id) {
 
 export async function getLessonsByCourseId(id) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/courses/${id}/lessons`,
+    `${BASE_URL}/courses/${id}/lessons`,
     {
       headers: {
         Authorization: `Bearer ${getToken()}`,

@@ -5,16 +5,17 @@ export function Question({
   onSelectOption,
   selectedOption,
 }) {
-  let optionsList = options.map((option, index) => (
-    <div key={index} className="option" onClick={() => onSelectOption(option)}>
+  let optionsList = options.map((option) => (
+    <div key={option.answer} className="option" onClick={() => onSelectOption(option)}>
       <input
         type="radio"
         name="option"
-        id={index}
+        id={option.answer}
         value={option.answer}
         checked={selectedOption === option}
+        onChange={() => {}}
       />
-      <label htmlFor={index} className="option-label">
+      <label htmlFor={option.answer} className="option-label">
         {option.answer}
       </label>
     </div>

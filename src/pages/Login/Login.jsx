@@ -16,7 +16,7 @@ function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
     setAuthError(null);
-    if (!validateAll()) return;
+    if (!validateAll(["email", "password"])) return;
 
     try {
       await login({ email: formInfo.email, password: formInfo.password });

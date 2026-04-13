@@ -19,8 +19,8 @@ function Dashboard() {
         <hr />
       </div>
       <div className="course-layout">
-        {courses.map((card, index) => (
-          <div className="course" key={index}>
+        {courses.map((card) => (
+          <div className="course" key={card.id}>
             <CourseCard course={card} url={`/courses/${card.id}`} />
           </div>
         ))}

@@ -6,13 +6,11 @@ export async function profileLoader() {
   if (!getToken()) return null;
 
   try {
-    // return await getUserProfile();
-    const userInfo = await getUserProfile();
-    let userInOrg = await getUserInOrganization();
-    if (!userInOrg || userInOrg.length === 0) {
-      userInOrg = null;
-    }
-    return { userInfo, userInOrg };
+    const [userInfo, userInOrg] = await Promise.all([
+      getUserProfile(),
+      getUserInOrganization(),
+    ]);
+    return { userInfo, userInOrg: userInOrg || null };
   } catch (e) {
     if (e instanceof Response && e.status === 401) return null;
     throw e;

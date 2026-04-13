@@ -25,6 +25,19 @@ function Profile() {
 
   const navigate = useNavigate();
   const [submitError, setSubmitError] = useState(null);
+  const [orgError, setOrgError] = useState(null);
+
+  async function handleJoinOrg(e) {
+    e.preventDefault();
+    setOrgError(null);
+    try {
+      await joinUserToOrganization(orgCode);
+      setShowOverlay(false);
+      navigate(0);
+    } catch {
+      setOrgError("Código inválido o error al unirse a la organización");
+    }
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -50,7 +63,7 @@ function Profile() {
             <h3 className="overlay-title">Unirse a organizacion</h3>
           </div>
           <div className="join-org-form-container">
-            <form className="join-org-form">
+            <form className="join-org-form" onSubmit={handleJoinOrg}>
               <input
                 className="join-org-input"
                 type="text"
@@ -58,17 +71,14 @@ function Profile() {
                 value={orgCode}
                 onChange={(e) => setOrgCode(e.target.value)}
               />
-              <button
-                className="join-org-form-submit"
-                type="submit"
-                onClick={() => joinUserToOrganization(orgCode)}
-              >
+              {orgError && <p className="auth-error">{orgError}</p>}
+              <button className="join-org-form-submit" type="submit">
                 Unirse
               </button>
               <button
                 className="cancel-join-org-btn"
                 type="button"
-                onClick={() => setShowOverlay(!showOverlay)}
+                onClick={() => setShowOverlay(false)}
               >
                 Cancelar
               </button>
@@ -81,11 +91,17 @@ function Profile() {
           className="pic-container"
           onClick={() => fileInputRef.current.click()}
         >
-          <img
-            src={profileImg || userInfo.profile_img}
-            alt="Foto de perfil"
-            className="profile-pic"
-          />
+          {profileImg || userInfo.profile_img ? (
+            <img
+              src={profileImg || userInfo.profile_img}
+              alt="Foto de perfil"
+              className="profile-pic"
+            />
+          ) : (
+            <div className="profile-pic-placeholder">
+              {userInfo.name?.charAt(0).toUpperCase() ?? "?"}
+            </div>
+          )}
         </div>
       </div>
       <div className="info-row">

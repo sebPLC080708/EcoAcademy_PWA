@@ -25,13 +25,13 @@ export function useAuthForm() {
     });
   }
 
-  // Uses the hook's own formInfo state — no parameter needed.
-  // Returns true if all fields pass validation, false if any fail.
-  function validateAll() {
+  // Returns true if all required fields pass validation, false if any fail.
+  // requiredFields declares which fields must be validated on submit.
+  // This allows the same hook to work for Login (['email','password'])
+  // and Signup (['name','username','email','password']) without cross-contamination.
+  function validateAll(requiredFields) {
     const newErrors = {};
-    Object.keys(formInfo).forEach((field) => {
-      // Skip fields with empty string — they haven't been touched (e.g. Login doesn't use 'name')
-      if (formInfo[field] === "") return;
+    requiredFields.forEach((field) => {
       const error = validators[field]?.(formInfo[field]);
       if (error) newErrors[field] = error;
     });

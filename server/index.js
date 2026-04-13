@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import { fileURLToPath } from "url";
+import path from "path";
 import authRoutes from "./routes/auth.js";
 import courseRoutes from "./routes/courses.js";
 import userRoutes from "./routes/users.js";
@@ -11,11 +13,14 @@ import groupRouter from "./routes/groups.js";
 
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors({ origin: "http://localhost:5173" })); //Permite que React Router haga requests, si no, las bloquearia
-app.use(express.json()); //Pasa el body de requests GET / POST a req.body
+app.use(cors({ origin: "http://localhost:5173" }));
+app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/courses", courseRoutes);
@@ -24,7 +29,8 @@ app.use("/api/upload", uploadRouter);
 app.use("/api/enrollments", enrollmentsRouter);
 app.use("/api/organizations", organizationRouter);
 app.use("/api/groups", groupRouter);
-app.use("/uploads", express.static("server/uploads"));
+// Absolute path anchored to this file's directory — works regardless of CWD
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.listen(PORT, () => {
   console.log(`Server running on port http://localhost:${PORT}`);

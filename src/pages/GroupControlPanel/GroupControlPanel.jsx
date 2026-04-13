@@ -56,6 +56,12 @@ export function GroupControlPanel() {
             >
               + Asignar curso
             </button>
+            <button
+              className="gcp-add-btn"
+              onClick={() => navigate(`/teacher/groups/${group.id}`)}
+            >
+              Ver progreso
+            </button>
           </div>
         </div>
 

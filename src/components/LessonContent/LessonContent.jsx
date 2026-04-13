@@ -1,5 +1,6 @@
 import { QuizLesson } from "../QuizLesson/QuizLesson";
 import { VideoLesson } from "../VideoLesson/VideoLesson";
+import { LectureLesson } from "../LectureLesson/LectureLesson";
 
 export function LessonContent({ lesson, onQuizFinished }) {
   const { category } = lesson;
@@ -18,6 +19,6 @@ export function LessonContent({ lesson, onQuizFinished }) {
     );
   }
 
-  // Default: lecture — plain text content
-  return <p className="lesson-text">{content.rawContent}</p>;
+  // lecture — supports plain string (legacy) and array of content blocks
+  return <LectureLesson rawContent={content.rawContent} />;
 }

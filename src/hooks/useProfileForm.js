@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import validators from "../utils/validators";
 import { uploadProfileImage } from "../api/upload";
+import { updateUserProfile } from "../api/user";
 
 export function useProfileForm(initialData) {
   const [formData, setFormData] = useState({
@@ -60,17 +61,18 @@ export function useProfileForm(initialData) {
     const file = e.target.files[0];
     if (!file) return;
 
-    // Show a local preview immediately — no need to wait for the server
-    setProfileImg(URL.createObjectURL(file));
+    // Show a local blob preview immediately while upload happens
+    const blobUrl = URL.createObjectURL(file);
+    setProfileImg(blobUrl);
 
     try {
       const url = await uploadProfileImage(file);
-      // Replace local blob URL with the real server URL
+      // Auto-save the new URL to the DB — no need to click "Guardar cambios"
+      await updateUserProfile({ profile_img: url });
       setProfileImg(url);
       setFormData((prev) => ({ ...prev, profile_img: url }));
     } catch (err) {
       console.error("Error al subir imagen:", err.message);
-      // Revert preview to the original image if upload fails
       setProfileImg(initialData.profile_img);
     }
   }

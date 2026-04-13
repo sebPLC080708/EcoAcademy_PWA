@@ -49,7 +49,7 @@ router.post("/join", requireAuth, async (req, res) => {
       code,
     ]);
 
-    if (org.rows.length == 0) {
+    if (org.rows.length === 0) {
       return res.status(404).json({ message: "Codigo Invalido" });
     }
     const organization = org.rows[0];

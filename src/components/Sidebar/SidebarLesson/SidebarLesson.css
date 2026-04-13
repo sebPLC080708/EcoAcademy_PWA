@@ -45,3 +45,29 @@
   background: rgba(54, 120, 63, 0.15);
   color: var(--color-accent);
 }
+
+.sidebar-lesson-title {
+  flex: 1;
+}
+
+/* Completed state */
+.sidebarLesson.completed {
+  color: #6b7280;
+}
+
+.sidebarLesson.completed .lesson-category-badge {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.sidebar-checkmark {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #059669;
+  margin-left: auto;
+}
+
+.sidebarLesson.completed.active {
+  color: var(--color-accent);
+}

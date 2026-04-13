@@ -1,8 +1,10 @@
 import { getToken } from "../utils/getToken.js";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 export async function getMyOrganization() {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/organizations/me`,
+    `${BASE_URL}/organizations/me`,
     {
       headers: {
         Authorization: `Bearer ${getToken()}`,
@@ -19,7 +21,7 @@ export async function getMyOrganization() {
 
 export async function createOrganization(name, code) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/organizations`,
+    `${BASE_URL}/organizations`,
     {
       headers: {
         Authorization: `Bearer ${getToken()}`,
@@ -38,7 +40,7 @@ export async function createOrganization(name, code) {
 
 export async function joinUserToOrganization(code) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/organizations/join`,
+    `${BASE_URL}/organizations/join`,
     {
       headers: {
         Authorization: `Bearer ${getToken()}`,
@@ -49,7 +51,7 @@ export async function joinUserToOrganization(code) {
     },
   );
   if (!res.ok)
-    throw new Response("Error al uniser a la organizacion", {
+    throw new Response("Error al unirse a la organizacion", {
       status: res.status,
     });
   return res.json();
@@ -57,7 +59,7 @@ export async function joinUserToOrganization(code) {
 
 export async function getUserInOrganization() {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/organizations/members/individual`,
+    `${BASE_URL}/organizations/members/individual`,
     {
       headers: {
         Authorization: `Bearer ${getToken()}`,
@@ -65,7 +67,7 @@ export async function getUserInOrganization() {
     },
   );
   if (!res.ok)
-    throw new Response("Error al uniser a la organizacion", {
+    throw new Response("Error al unirse a la organizacion", {
       status: res.status,
     });
   return res.json();

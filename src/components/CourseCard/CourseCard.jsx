@@ -7,7 +7,7 @@ function CourseCard({ course, url }) {
       <div className="card">
         <div className="course-container">
           <img
-            src={course.image_url}
+            src={course.imageUrl}
             alt="course-picture"
             className="course-pic"
           />
@@ -15,7 +15,7 @@ function CourseCard({ course, url }) {
         <div className="info-container">
           <div className="card-title">{course.title}</div>
           <div className="card-author">{course.author}</div>
-          <div className="card-hours">{course.hours} hours</div>
+          <div className="card-hours">{course.hours} horas</div>
           {course.progress !== undefined && (
             <div className="progress-wrapper">
               <div className="progress-bar-container">

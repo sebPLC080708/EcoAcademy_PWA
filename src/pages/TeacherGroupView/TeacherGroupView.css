@@ -1,0 +1,243 @@
+/* ─── Hero ─── */
+.tgv-hero {
+  background: linear-gradient(135deg, #1e5266, #256980);
+  color: white;
+  padding: 3rem 2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.tgv-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tgv-back-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.tgv-back-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.tgv-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.tgv-group-name {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+}
+
+/* ─── Stats ─── */
+.tgv-stats {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.tgv-stat-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  min-width: 80px;
+}
+
+.tgv-stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tgv-stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.25rem;
+}
+
+/* ─── Content ─── */
+.tgv-content {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tgv-empty {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* ─── Table ─── */
+.tgv-table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: white;
+}
+
+.tgv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tgv-th {
+  background: #f8fafc;
+  color: #374151;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.tgv-th--student {
+  min-width: 220px;
+}
+
+.tgv-th--course {
+  min-width: 160px;
+}
+
+.tgv-row {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s;
+}
+
+.tgv-row:last-child {
+  border-bottom: none;
+}
+
+.tgv-row:hover {
+  background: #f8fafc;
+}
+
+.tgv-td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+/* ─── Student cell ─── */
+.tgv-student-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tgv-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tgv-avatar-placeholder {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #256980, #1e5266);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.tgv-student-name {
+  font-weight: 600;
+  color: #1a2e1d;
+}
+
+.tgv-student-email {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+/* ─── Progress cell ─── */
+.tgv-progress-bar-container {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.tgv-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2f6f3a, #3f8a4a);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.tgv-progress-labels {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tgv-progress-pct {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tgv-badge-complete {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .tgv-hero {
+    flex-direction: column;
+    padding: 2rem 1.25rem 1.75rem;
+  }
+
+  .tgv-group-name {
+    font-size: 1.6rem;
+  }
+
+  .tgv-content {
+    padding: 1.25rem 1rem;
+  }
+
+  .tgv-th, .tgv-td {
+    padding: 0.75rem 0.75rem;
+  }
+}

@@ -38,7 +38,7 @@ export async function updateUserProfile(data) {
 
 export async function getUserByEmail(email) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/user/by-email/${email}`,
+    `${BASE_URL}/user/by-email/${email}`,
     { headers: { Authorization: `Bearer ${getToken()}` } },
   );
   if (!res.ok)

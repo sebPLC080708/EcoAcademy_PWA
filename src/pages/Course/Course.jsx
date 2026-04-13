@@ -6,9 +6,14 @@ import { useState } from "react";
 import { updateCourseProgress } from "../../api/enrollments.js";
 
 function Course() {
-  const { lessons, course } = useLoaderData();
+  const { lessons, course, completedLessons } = useLoaderData();
   const [activeLesson, setActiveLesson] = useState(lessons?.[0] ?? null);
   const [quizFinished, setQuizFinished] = useState(false);
+
+  // Local Set of completed lesson IDs — starts from DB state, updates on click
+  const [completedSet, setCompletedSet] = useState(
+    () => new Set(completedLessons ?? []),
+  );
 
   if (!lessons || lessons.length === 0) {
     return (
@@ -18,8 +23,16 @@ function Course() {
     );
   }
 
-  function handleLessonCompleted() {
-    //updateCourseProgress(course.id); NOT FOR NOW, DONT DELETE
+  async function handleLessonCompleted() {
+    try {
+      await updateCourseProgress(course.id, activeLesson.id);
+    } catch {
+      // Progress update failure is non-critical — continue navigation
+    }
+
+    // Update local state so Sidebar reflects the change immediately
+    setCompletedSet((prev) => new Set([...prev, activeLesson.id]));
+
     const currentIndex = lessons.findIndex((l) => l.id === activeLesson.id);
     const nextLesson = lessons[currentIndex + 1];
     if (nextLesson) {
@@ -35,6 +48,7 @@ function Course() {
           onSelectLesson={setActiveLesson}
           lessons={lessons}
           activeLesson={activeLesson}
+          completedSet={completedSet}
         />
       </aside>
       <section className="lesson-layout">
@@ -50,8 +64,13 @@ function Course() {
           <p>Selecciona una lección del menú lateral.</p>
         )}
         {(activeLesson.category !== "quiz" || quizFinished) && (
-          <button className="c-submit-btn" onClick={handleLessonCompleted}>
-            Marcar como completada
+          <button
+            className={`c-submit-btn${completedSet.has(activeLesson.id) ? " c-submit-btn--done" : ""}`}
+            onClick={handleLessonCompleted}
+          >
+            {completedSet.has(activeLesson.id)
+              ? "✓ Completada"
+              : "Marcar como completada"}
           </button>
         )}
       </section>

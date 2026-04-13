@@ -5,6 +5,7 @@ import { requireRole } from "../middleware/requireRole.js";
 
 const router = Router();
 
+// POST / — create a group (admin only)
 router.post("/", requireAuth, requireRole("admin"), async (req, res) => {
   const { name, organizationId } = req.body;
 
@@ -16,22 +17,66 @@ router.post("/", requireAuth, requireRole("admin"), async (req, res) => {
     res.status(201).json(result.rows[0]);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Erro al crear grupo" });
+    res.status(500).json({ message: "Error al crear grupo" });
   }
 });
 
+// GET /organization/:orgId — all groups in an org (admin only)
 router.get("/organization/:orgId", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT g.*, COUNT(gm.user_id)::integer AS total_members FROM groups g LEFT JOIN group_members gm ON gm.group_id = g.id WHERE g.organization_id = $1 GROUP BY g.id ORDER BY g.created_at DESC`,
+      `SELECT g.*, COUNT(gm.user_id)::integer AS total_members
+       FROM groups g
+       LEFT JOIN group_members gm ON gm.group_id = g.id
+       WHERE g.organization_id = $1
+       GROUP BY g.id
+       ORDER BY g.created_at DESC`,
       [req.params.orgId],
     );
     res.json(result.rows);
   } catch (err) {
+    console.error(err);
     res.status(500).json({ message: "Error" });
   }
 });
 
+// GET /my-teacher-groups — groups in the teacher's organization
+router.get(
+  "/my-teacher-groups",
+  requireAuth,
+  requireRole("teacher"),
+  async (req, res) => {
+    try {
+      // Find which organization this teacher belongs to
+      const orgResult = await pool.query(
+        `SELECT organization_id FROM organization_members WHERE user_id = $1 LIMIT 1`,
+        [req.user.id],
+      );
+
+      if (orgResult.rows.length === 0) {
+        return res.json([]);
+      }
+
+      const orgId = orgResult.rows[0].organization_id;
+
+      const result = await pool.query(
+        `SELECT g.*, COUNT(gm.user_id)::integer AS total_members
+         FROM groups g
+         LEFT JOIN group_members gm ON gm.group_id = g.id
+         WHERE g.organization_id = $1
+         GROUP BY g.id
+         ORDER BY g.created_at DESC`,
+        [orgId],
+      );
+      res.json(result.rows);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al obtener grupos" });
+    }
+  },
+);
+
+// POST /:groupId/members — add a student to a group (admin only)
 router.post(
   "/:groupId/members",
   requireAuth,
@@ -51,18 +96,20 @@ router.post(
       for (const { course_id } of courses.rows) {
         await pool.query(
           `INSERT INTO enrollments (user_id, course_id, enrollment_type)
-         VALUES ($1, $2, 'assigned')
-         ON CONFLICT (user_id, course_id) DO NOTHING`,
+           VALUES ($1, $2, 'assigned')
+           ON CONFLICT (user_id, course_id) DO NOTHING`,
           [userId, course_id],
         );
       }
       res.status(201).json({ message: "Alumno agregado y cursos asignados" });
     } catch (err) {
+      console.error(err);
       res.status(500).json({ message: "Error al agregar alumno" });
     }
   },
 );
 
+// POST /:groupId/courses — assign a course to a group (admin only)
 router.post(
   "/:groupId/courses",
   requireAuth,
@@ -72,11 +119,10 @@ router.post(
     try {
       await pool.query(
         `INSERT INTO group_courses (group_id, course_id)
-       VALUES ($1, $2) ON CONFLICT DO NOTHING`,
+         VALUES ($1, $2) ON CONFLICT DO NOTHING`,
         [req.params.groupId, courseId],
       );
 
-      // Inscribir automáticamente a todos los miembros del grupo en el curso
       const members = await pool.query(
         "SELECT user_id FROM group_members WHERE group_id = $1",
         [req.params.groupId],
@@ -85,31 +131,34 @@ router.post(
       for (const { user_id } of members.rows) {
         await pool.query(
           `INSERT INTO enrollments (user_id, course_id, enrollment_type)
-         VALUES ($1, $2, 'assigned')
-         ON CONFLICT (user_id, course_id) DO NOTHING`,
+           VALUES ($1, $2, 'assigned')
+           ON CONFLICT (user_id, course_id) DO NOTHING`,
           [user_id, courseId],
         );
       }
 
       res.status(201).json({ message: "Curso asignado y alumnos inscritos" });
     } catch (err) {
+      console.error(err);
       res.status(500).json({ message: "Error al asignar curso" });
     }
   },
 );
 
+// GET /:id/members — list members (admin and teacher)
 router.get(
   "/:id/members",
   requireAuth,
-  requireRole("admin"),
+  requireRole("admin", "teacher"),
   async (req, res) => {
-    const groupId = req.params.id;
     try {
       const result = await pool.query(
-        `SELECT u.id, u.name, u.email, u.username, u.profile_img FROM group_members gm JOIN users u ON u.id = gm.user_id WHERE gm.group_id = $1`,
-        [groupId],
+        `SELECT u.id, u.name, u.email, u.username, u.profile_img
+         FROM group_members gm
+         JOIN users u ON u.id = gm.user_id
+         WHERE gm.group_id = $1`,
+        [req.params.id],
       );
-
       res.json(result.rows);
     } catch (err) {
       console.error(err);
@@ -118,14 +167,54 @@ router.get(
   },
 );
 
-router.get("/:id", requireAuth, requireRole("admin"), async (req, res) => {
-  const groupdId = req.params.id;
+// GET /:id/progress — student progress for all group courses (admin and teacher)
+router.get(
+  "/:id/progress",
+  requireAuth,
+  requireRole("admin", "teacher"),
+  async (req, res) => {
+    try {
+      const result = await pool.query(
+        `SELECT
+           u.id,
+           u.name,
+           u.email,
+           u.profile_img,
+           json_agg(
+             json_build_object(
+               'courseId',    c.id,
+               'courseTitle', c.title,
+               'progress',    COALESCE(e.progress, 0),
+               'completed',   COALESCE(e.completed, false)
+             ) ORDER BY c.id
+           ) AS enrollments
+         FROM group_members gm
+         JOIN users u ON u.id = gm.user_id
+         CROSS JOIN group_courses gc
+         JOIN courses c ON c.id = gc.course_id
+         LEFT JOIN enrollments e
+           ON e.user_id = u.id AND e.course_id = c.id
+         WHERE gm.group_id = $1 AND gc.group_id = $1
+         GROUP BY u.id, u.name, u.email, u.profile_img
+         ORDER BY u.name`,
+        [req.params.id],
+      );
+      res.json(result.rows);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al obtener el progreso" });
+    }
+  },
+);
+
+// GET /:id — get a single group (admin and teacher)
+router.get("/:id", requireAuth, requireRole("admin", "teacher"), async (req, res) => {
   try {
     const result = await pool.query("SELECT * FROM groups WHERE id = $1", [
-      groupdId,
+      req.params.id,
     ]);
     if (result.rows.length === 0) {
-      return res.status(404).json({ message: "No se hallo el grupo" });
+      return res.status(404).json({ message: "No se halló el grupo" });
     }
     res.json(result.rows[0]);
   } catch (err) {
@@ -134,6 +223,7 @@ router.get("/:id", requireAuth, requireRole("admin"), async (req, res) => {
   }
 });
 
+// GET /:groupId/courses — courses assigned to a group
 router.get("/:groupId/courses", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
@@ -144,6 +234,7 @@ router.get("/:groupId/courses", requireAuth, async (req, res) => {
     );
     res.json(result.rows);
   } catch (err) {
+    console.error(err);
     res.status(500).json({ message: "Error" });
   }
 });

@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+CLAUDE.md
+CHANGELOG.md
 
 # Editor directories and files
 .vscode/*

@@ -1,7 +1,9 @@
 import { getToken } from "../utils/getToken.js";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 export async function createGroup(name, organizationId) {
-  const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/groups`, {
+  const res = await fetch(`${BASE_URL}/groups`, {
     headers: {
       Authorization: `Bearer ${getToken()}`,
       "Content-Type": "application/json",
@@ -18,7 +20,7 @@ export async function createGroup(name, organizationId) {
 
 export async function getOrganizationGroups(organizationId) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/groups/organization/${organizationId}`,
+    `${BASE_URL}/groups/organization/${organizationId}`,
     {
       headers: { Authorization: `Bearer ${getToken()}` },
     },
@@ -32,7 +34,7 @@ export async function getOrganizationGroups(organizationId) {
 
 export async function joinUserToGroup(groupId, userId) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/members`,
+    `${BASE_URL}/groups/${groupId}/members`,
     {
       headers: {
         Authorization: `Bearer ${getToken()}`,
@@ -51,7 +53,7 @@ export async function joinUserToGroup(groupId, userId) {
 
 export async function assignCourseToGroup(groupId, courseId) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/courses`,
+    `${BASE_URL}/groups/${groupId}/courses`,
     {
       headers: {
         Authorization: `Bearer ${getToken()}`,
@@ -70,7 +72,7 @@ export async function assignCourseToGroup(groupId, courseId) {
 
 export async function getGroupMembers(groupId) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/members`,
+    `${BASE_URL}/groups/${groupId}/members`,
     {
       headers: { Authorization: `Bearer ${getToken()}` },
     },
@@ -84,7 +86,7 @@ export async function getGroupMembers(groupId) {
 
 export async function getGroupById(groupId) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}`,
+    `${BASE_URL}/groups/${groupId}`,
     {
       headers: { Authorization: `Bearer ${getToken()}` },
     },
@@ -98,9 +100,25 @@ export async function getGroupById(groupId) {
 
 export async function getGroupCourses(groupId) {
   const res = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/courses`,
+    `${BASE_URL}/groups/${groupId}/courses`,
     { headers: { Authorization: `Bearer ${getToken()}` } },
   );
   if (!res.ok) throw new Response("Error", { status: res.status });
+  return res.json();
+}
+
+export async function getTeacherGroups() {
+  const res = await fetch(`${BASE_URL}/groups/my-teacher-groups`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) throw new Response("Error al obtener grupos", { status: res.status });
+  return res.json();
+}
+
+export async function getGroupProgress(groupId) {
+  const res = await fetch(`${BASE_URL}/groups/${groupId}/progress`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) throw new Response("Error al obtener progreso", { status: res.status });
   return res.json();
 }

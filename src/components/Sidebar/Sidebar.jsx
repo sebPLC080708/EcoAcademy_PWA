@@ -1,7 +1,7 @@
 import "./Sidebar.css";
 import { SidebarLesson } from "./SidebarLesson/SidebarLesson";
 
-export function Sidebar({ onSelectLesson, lessons, activeLesson }) {
+export function Sidebar({ onSelectLesson, lessons, activeLesson, completedSet }) {
   return (
     <div className="sidebar">
       <div className="sidebar-header">Lecciones</div>
@@ -12,6 +12,7 @@ export function Sidebar({ onSelectLesson, lessons, activeLesson }) {
             lesson={lesson}
             onSelect={onSelectLesson}
             isActive={lesson.id === activeLesson?.id}
+            isCompleted={completedSet?.has(lesson.id) ?? false}
           />
         ))}
       </div>

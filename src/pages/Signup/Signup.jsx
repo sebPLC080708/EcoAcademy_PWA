@@ -16,7 +16,7 @@ function Signup() {
   async function handleSubmit(e) {
     e.preventDefault();
     setAuthError(null);
-    if (!validateAll()) return;
+    if (!validateAll(["name", "username", "email", "password"])) return;
 
     try {
       await signup({

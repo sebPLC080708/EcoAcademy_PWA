@@ -1,0 +1,165 @@
+/* ─── Hero ─── */
+.teacher-hero {
+  background: linear-gradient(135deg, #1e5266, #256980);
+  color: white;
+  padding: 3rem 2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.teacher-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.teacher-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.teacher-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+}
+
+/* ─── Stats ─── */
+.teacher-stats {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.teacher-stat-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  min-width: 80px;
+}
+
+.teacher-stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.teacher-stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.25rem;
+}
+
+/* ─── Groups section ─── */
+.teacher-groups-section {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.teacher-groups-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a2e1d;
+  margin-bottom: 1.5rem;
+}
+
+.teacher-no-groups {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.teacher-groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ─── Group card ─── */
+.teacher-group-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.15s ease,
+    border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.teacher-group-card:hover {
+  box-shadow: 0 6px 20px rgba(30, 82, 102, 0.12);
+  transform: translateY(-2px);
+  border-color: #256980;
+}
+
+.teacher-group-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a2e1d;
+}
+
+.teacher-group-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.teacher-group-count {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.teacher-group-action {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #256980;
+}
+
+/* ─── Empty state ─── */
+.teacher-empty {
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .teacher-hero {
+    flex-direction: column;
+    padding: 2rem 1.25rem 1.75rem;
+  }
+
+  .teacher-title {
+    font-size: 1.6rem;
+  }
+
+  .teacher-groups-section {
+    padding: 1.5rem 1rem;
+  }
+
+  .teacher-groups-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .teacher-stats {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

@@ -4,13 +4,16 @@ import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
-// GET /api/courses — public, no auth required
-router.get("/", async (req, res) => {
+// GET /api/courses — public, no auth required — only published courses
+router.get("/", async (_req, res) => {
   try {
     const result = await pool.query(
-      `SELECT c.*, COUNT(cl.lesson_id)::integer AS total_lessons
+      `SELECT c.id, c.title, c.description, c.image_url AS "imageUrl",
+              c.author, c.hours, c.level, c.category,
+              COUNT(cl.lesson_id)::integer AS total_lessons
        FROM courses c
        LEFT JOIN course_lessons cl ON cl.course_id = c.id
+       WHERE c.is_published = true
        GROUP BY c.id
        ORDER BY c.created_at DESC`,
     );
@@ -25,7 +28,9 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT id, title, description, image_url AS "imageUrl", author, hours FROM courses WHERE id = $1`,
+      `SELECT id, title, description, image_url AS "imageUrl", author, hours, level, category
+       FROM courses
+       WHERE id = $1 AND is_published = true`,
       [req.params.id],
     );
     if (result.rows.length === 0) {
@@ -45,9 +50,6 @@ router.get("/:id/lessons", requireAuth, async (req, res) => {
       [req.params.id],
     );
 
-    if (result.rows.length === 0) {
-      return res.status(404).json({ message: "Lecciones no encontradas" });
-    }
     res.json(result.rows);
   } catch (err) {
     console.error(err);
