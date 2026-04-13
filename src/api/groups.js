@@ -19,12 +19,9 @@ export async function createGroup(name, organizationId) {
 }
 
 export async function getOrganizationGroups(organizationId) {
-  const res = await fetch(
-    `${BASE_URL}/groups/organization/${organizationId}`,
-    {
-      headers: { Authorization: `Bearer ${getToken()}` },
-    },
-  );
+  const res = await fetch(`${BASE_URL}/groups/organization/${organizationId}`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
   if (!res.ok)
     throw new Response("Error al obtener grupos de la organizacion", {
       status: res.status,
@@ -33,17 +30,14 @@ export async function getOrganizationGroups(organizationId) {
 }
 
 export async function joinUserToGroup(groupId, userId) {
-  const res = await fetch(
-    `${BASE_URL}/groups/${groupId}/members`,
-    {
-      headers: {
-        Authorization: `Bearer ${getToken()}`,
-        "Content-Type": "application/json",
-      },
-      method: "POST",
-      body: JSON.stringify({ userId }),
+  const res = await fetch(`${BASE_URL}/groups/${groupId}/members`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
     },
-  );
+    method: "POST",
+    body: JSON.stringify({ userId }),
+  });
   if (!res.ok)
     throw new Response("Error al unir usuario al grupo", {
       status: res.status,
@@ -52,17 +46,14 @@ export async function joinUserToGroup(groupId, userId) {
 }
 
 export async function assignCourseToGroup(groupId, courseId) {
-  const res = await fetch(
-    `${BASE_URL}/groups/${groupId}/courses`,
-    {
-      headers: {
-        Authorization: `Bearer ${getToken()}`,
-        "Content-Type": "application/json",
-      },
-      method: "POST",
-      body: JSON.stringify({ courseId }),
+  const res = await fetch(`${BASE_URL}/groups/${groupId}/courses`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
     },
-  );
+    method: "POST",
+    body: JSON.stringify({ courseId }),
+  });
   if (!res.ok)
     throw new Response("Error al asignar curso al grupo", {
       status: res.status,
@@ -71,12 +62,9 @@ export async function assignCourseToGroup(groupId, courseId) {
 }
 
 export async function getGroupMembers(groupId) {
-  const res = await fetch(
-    `${BASE_URL}/groups/${groupId}/members`,
-    {
-      headers: { Authorization: `Bearer ${getToken()}` },
-    },
-  );
+  const res = await fetch(`${BASE_URL}/groups/${groupId}/members`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
   if (!res.ok)
     throw new Response("Error al asignar curso al grupo", {
       status: res.status,
@@ -85,12 +73,9 @@ export async function getGroupMembers(groupId) {
 }
 
 export async function getGroupById(groupId) {
-  const res = await fetch(
-    `${BASE_URL}/groups/${groupId}`,
-    {
-      headers: { Authorization: `Bearer ${getToken()}` },
-    },
-  );
+  const res = await fetch(`${BASE_URL}/groups/${groupId}`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
   if (!res.ok)
     throw new Response("Error al obtener grupo", {
       status: res.status,
@@ -99,10 +84,9 @@ export async function getGroupById(groupId) {
 }
 
 export async function getGroupCourses(groupId) {
-  const res = await fetch(
-    `${BASE_URL}/groups/${groupId}/courses`,
-    { headers: { Authorization: `Bearer ${getToken()}` } },
-  );
+  const res = await fetch(`${BASE_URL}/groups/${groupId}/courses`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
   if (!res.ok) throw new Response("Error", { status: res.status });
   return res.json();
 }
@@ -111,7 +95,8 @@ export async function getTeacherGroups() {
   const res = await fetch(`${BASE_URL}/groups/my-teacher-groups`, {
     headers: { Authorization: `Bearer ${getToken()}` },
   });
-  if (!res.ok) throw new Response("Error al obtener grupos", { status: res.status });
+  if (!res.ok)
+    throw new Response("Error al obtener grupos", { status: res.status });
   return res.json();
 }
 
@@ -119,6 +104,24 @@ export async function getGroupProgress(groupId) {
   const res = await fetch(`${BASE_URL}/groups/${groupId}/progress`, {
     headers: { Authorization: `Bearer ${getToken()}` },
   });
-  if (!res.ok) throw new Response("Error al obtener progreso", { status: res.status });
+  if (!res.ok)
+    throw new Response("Error al obtener progreso", { status: res.status });
+  return res.json();
+}
+
+export async function kickUserFromGroup(groupId, userId) {
+  console.log("About to fetch");
+  const res = await fetch(`${BASE_URL}/groups/${groupId}/members`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+    method: "DELETE",
+    body: JSON.stringify({ userId }),
+  });
+  if (!res.ok)
+    throw new Response("Error al explusar usuario del grupo", {
+      status: res.status,
+    });
   return res.json();
 }

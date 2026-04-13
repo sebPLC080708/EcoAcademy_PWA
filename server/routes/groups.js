@@ -109,6 +109,23 @@ router.post(
   },
 );
 
+router.delete(
+  "/:groupId/members",
+  requireAuth,
+  requireRole("admin"),
+  async (req, res) => {
+    const { userId } = req.body;
+    try {
+      const deletedUser = await pool.query(
+        "DELETE FROM group_members WHERE user_id = $1 AND group_id = $2 RETURNING *",
+        [userId, req.params.groupId],
+      );
+
+      res.json(deletedUser.rows);
+    } catch (err) {}
+  },
+);
+
 // POST /:groupId/courses — assign a course to a group (admin only)
 router.post(
   "/:groupId/courses",
@@ -208,20 +225,25 @@ router.get(
 );
 
 // GET /:id — get a single group (admin and teacher)
-router.get("/:id", requireAuth, requireRole("admin", "teacher"), async (req, res) => {
-  try {
-    const result = await pool.query("SELECT * FROM groups WHERE id = $1", [
-      req.params.id,
-    ]);
-    if (result.rows.length === 0) {
-      return res.status(404).json({ message: "No se halló el grupo" });
+router.get(
+  "/:id",
+  requireAuth,
+  requireRole("admin", "teacher"),
+  async (req, res) => {
+    try {
+      const result = await pool.query("SELECT * FROM groups WHERE id = $1", [
+        req.params.id,
+      ]);
+      if (result.rows.length === 0) {
+        return res.status(404).json({ message: "No se halló el grupo" });
+      }
+      res.json(result.rows[0]);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al obtener el grupo" });
     }
-    res.json(result.rows[0]);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error al obtener el grupo" });
-  }
-});
+  },
+);
 
 // GET /:groupId/courses — courses assigned to a group
 router.get("/:groupId/courses", requireAuth, async (req, res) => {

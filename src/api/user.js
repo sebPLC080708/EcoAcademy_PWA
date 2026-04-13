@@ -1,8 +1,6 @@
 import { getToken } from "../utils/getToken";
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-// ─── Service functions ────────────────────────────────────────────────────────
-
 export async function getUserProfile() {
   const token = getToken();
   if (!token) {
@@ -37,10 +35,9 @@ export async function updateUserProfile(data) {
 }
 
 export async function getUserByEmail(email) {
-  const res = await fetch(
-    `${BASE_URL}/user/by-email/${email}`,
-    { headers: { Authorization: `Bearer ${getToken()}` } },
-  );
+  const res = await fetch(`${BASE_URL}/user/by-email/${email}`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
   if (!res.ok)
     throw new Response("Usuario no encontrado", { status: res.status });
   return res.json();

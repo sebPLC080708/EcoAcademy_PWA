@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { joinUserToGroup } from "../api/groups.js";
+import { joinUserToGroup, kickUserFromGroup } from "../api/groups.js";
 import { getUserByEmail } from "../api/user.js";
 import validators from "../utils/validators";
 
@@ -32,6 +32,18 @@ export function useGroupForm(groupId) {
     }
   }
 
+  async function handleKickUser(onSuccess, groupId, userId) {
+    setIsLoading(true);
+    try {
+      await kickUserFromGroup(groupId, userId);
+      onSuccess();
+    } catch (err) {
+      alert("Error expulsando usuario");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   return {
     showUserForm,
     setShowUserForm,
@@ -40,5 +52,6 @@ export function useGroupForm(groupId) {
     handleAddUser,
     formError,
     isLoading,
+    handleKickUser,
   };
 }

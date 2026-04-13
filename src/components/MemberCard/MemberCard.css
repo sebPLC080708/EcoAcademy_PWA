@@ -16,6 +16,29 @@
   transform: translateY(-2px);
 }
 
+.member-kick-btn {
+  background: white;
+  color: #b11f1f;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.member-kick-btn:hover {
+  background: #b11f1f;
+  color: white;
+}
+
+.member-kick-btn:active {
+  transform: scale(0.98);
+}
+
 /* ─── Avatar ─── */
 .member-avatar {
   width: 48px;
@@ -48,6 +71,7 @@
   flex-direction: column;
   gap: 0.15rem;
   min-width: 0;
+  text-align: center;
 }
 
 .member-name {

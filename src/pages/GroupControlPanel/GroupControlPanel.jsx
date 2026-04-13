@@ -13,6 +13,7 @@ export function GroupControlPanel() {
     handleAddUser,
     formError,
     isLoading,
+    handleKickUser,
   } = useGroupForm(group.id);
   const navigate = useNavigate();
 
@@ -88,7 +89,13 @@ export function GroupControlPanel() {
         {members.length !== 0 && (
           <div className="gcp-members-grid">
             {members.map((member) => (
-              <MemberCard member={member} key={member.id} />
+              <MemberCard
+                member={member}
+                key={member.id}
+                onClick={() =>
+                  handleKickUser(() => navigate(0), group.id, member.id)
+                }
+              />
             ))}
           </div>
         )}

@@ -1,6 +1,6 @@
 import "./MemberCard.css";
 
-export function MemberCard({ member }) {
+export function MemberCard({ member, onClick }) {
   const initials = member.name
     .split(" ")
     .slice(0, 2)
@@ -25,6 +25,11 @@ export function MemberCard({ member }) {
         <p className="member-name">{member.name}</p>
         <p className="member-username">@{member.username}</p>
         <p className="member-email">{member.email}</p>
+      </div>
+      <div className="btn-container">
+        <button className="member-kick-btn" onClick={() => onClick()}>
+          Expulsar usuario
+        </button>
       </div>
     </div>
   );
