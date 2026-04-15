@@ -95,7 +95,7 @@ const router = createBrowserRouter([
         path: "admin/groups/:id",
         element: (
           <ProtectedRoute>
-            <RoleRoute allowedRoles={["admin", "teacher"]}>
+            <RoleRoute allowedRoles={["admin"]}>
               <GroupControlPanel />
             </RoleRoute>
           </ProtectedRoute>
@@ -105,9 +105,11 @@ const router = createBrowserRouter([
       {
         path: "admin/groups/:id/assign-course",
         element: (
-          <RoleRoute allowedRoles={["admin"]}>
-            <GroupCatalog />
-          </RoleRoute>
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["admin"]}>
+              <GroupCatalog />
+            </RoleRoute>
+          </ProtectedRoute>
         ),
         loader: groupCatalogLoader,
       },

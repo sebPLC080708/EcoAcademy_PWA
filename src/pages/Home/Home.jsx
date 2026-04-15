@@ -2,6 +2,12 @@ import "./Home.css";
 import { Link } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
 import { Carousel } from "../../components/Carrousel/Carousel";
+import elementoBirrete from "../../assets/images/elemento_birrete.svg";
+import elementoHoja from "../../assets/images/elemento_hoja.svg";
+import elementoIdea from "../../assets/images/elemento_idea.svg";
+import elementoLibro from "../../assets/images/elemento_libro.svg";
+import elementoPersonas from "../../assets/images/elemento_personas.svg";
+import elementoRed from "../../assets/images/elemento_red.svg";
 
 function Home() {
   const { isAuthenticated } = useAuth();
@@ -23,11 +29,7 @@ function Home() {
       <section className="benefits-section">
         <div className="benefit">
           <div className="benefit-img-container">
-            <img
-              src="https://picsum.photos/200/300"
-              alt="benefit"
-              className="benefit-img"
-            />
+            <img src={elementoBirrete} alt="benefit" className="benefit-img" />
           </div>
           <div className="benefit-text">
             EcoAcademy integra contenidos de educación ambiental alineados al
@@ -38,11 +40,7 @@ function Home() {
         </div>
         <div className="benefit">
           <div className="benefit-img-container">
-            <img
-              src="https://picsum.photos/200/300"
-              alt="benefit"
-              className="benefit-img"
-            />
+            <img src={elementoHoja} alt="benefit" className="benefit-img" />
           </div>
           <div className="benefit-text">
             Obtén certificaciones digitales verificables al completar cada
@@ -54,11 +52,7 @@ function Home() {
         </div>
         <div className="benefit">
           <div className="benefit-img-container">
-            <img
-              src="https://picsum.photos/200/300"
-              alt="benefit"
-              className="benefit-img"
-            />
+            <img src={elementoIdea} alt="benefit" className="benefit-img" />
           </div>
           <div className="benefit-text">
             Cada reto semanal impulsa proyectos ecológicos verificables en tu
@@ -69,11 +63,7 @@ function Home() {
         </div>
         <div className="benefit">
           <div className="benefit-img-container">
-            <img
-              src="https://picsum.photos/200/300"
-              alt="benefit"
-              className="benefit-img"
-            />
+            <img src={elementoLibro} alt="benefit" className="benefit-img" />
           </div>
           <div className="benefit-text">
             Nuestra plataforma integra gamificación, flipped learning y
@@ -85,11 +75,7 @@ function Home() {
         </div>
         <div className="benefit">
           <div className="benefit-img-container">
-            <img
-              src="https://picsum.photos/200/300"
-              alt="benefit"
-              className="benefit-img"
-            />
+            <img src={elementoPersonas} alt="benefit" className="benefit-img" />
           </div>
           <div className="benefit-text">
             Docentes, estudiantes e instituciones tienen su propio espacio en
@@ -101,11 +87,7 @@ function Home() {
         </div>
         <div className="benefit">
           <div className="benefit-img-container">
-            <img
-              src="https://picsum.photos/200/300"
-              alt="benefit"
-              className="benefit-img"
-            />
+            <img src={elementoRed} alt="benefit" className="benefit-img" />
           </div>
           <div className="benefit-text">
             EcoAcademy es una aplicación web progresiva (PWA) con arquitectura
@@ -122,15 +104,15 @@ function Home() {
             slidesArray={[
               {
                 placeholder: "Placeholder",
-                source: "https://picsum.photos/200/300",
+                source: "../../assets/images/carousel_1.jpg",
               },
               {
                 placeholder: "Placeholder",
-                source: "https://picsum.photos/200/300",
+                source: "",
               },
               {
                 placeholder: "Placeholder",
-                source: "https://picsum.photos/200/300",
+                source: "",
               },
             ]}
           />
