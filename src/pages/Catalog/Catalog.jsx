@@ -17,55 +17,71 @@ export function Catalog() {
   } = useSearchCourses(unfilteredCourses);
   const categories = [...new Set(unfilteredCourses.map((c) => c.category))];
 
-  if (courses.length === 0) {
-    return (
-      <div className="no-results-container">
-        <p>No se encontraron resultados para tu búsqueda.</p>
-        <SearchBar onChange={handleChange} />
-        <button className="category-filter-clearer" onClick={clearFilters}>
-          Restablecer búsqueda
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <section className="main">
-      <div className="course-counter">
-        <div className="catalog-header-row">
-          <h2>Explora nuestro catalogo de cursos !</h2>
+    <section className="catalog-page">
+      <header className="catalog-header">
+        <div className="catalog-header-content">
+          <h1>Explora nuestro catálogo de cursos</h1>
+          <p>
+            Adquiere nuevas competencias en sostenibilidad y medio ambiente con
+            expertos de la industria.
+          </p>
+          <SearchBar onChange={handleChange} value={query} />
         </div>
-        <hr />
-      </div>
-      <SearchBar onChange={handleChange} />
-      <div className="category-filter-container">
-        <h3>Filtra por categorías:</h3>
-        <div className="category-buttons-scroll">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              className={`category-filter ${currentCategory === cat ? "active" : ""}`}
-              onClick={() => handleClick(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-          {isFiltered && (
-            <button className="category-filter-clearer" onClick={clearFilters}>
-              Ver todos los cursos
-            </button>
-          )}
-        </div>
-      </div>
-      <div className="course-layout">
-        {courses.map((card) => (
-          <div className="course" key={card.id}>
-            <CourseCard
-              course={card}
-              url={`/courses/${card.id}/presentation`}
-            />
+      </header>
+
+      <div className="catalog-container">
+        <aside className="catalog-filters">
+          <h3>Filtra por categorías</h3>
+          <div className="category-list">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                className={`category-pill ${currentCategory === cat ? "active" : ""}`}
+                onClick={() => handleClick(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+            {isFiltered && (
+              <button className="category-clear" onClick={clearFilters}>
+                Limpiar filtros
+              </button>
+            )}
           </div>
-        ))}
+        </aside>
+
+        <main className="catalog-content">
+          {courses.length > 0 ? (
+            <>
+              <div className="results-info">
+                <span>Mostrando {courses.length} cursos disponibles</span>
+              </div>
+              <div className="catalog-grid">
+                {courses.map((card) => (
+                  <CourseCard
+                    key={card.id}
+                    course={card}
+                    url={`/courses/${card.id}/presentation`}
+                  />
+                ))}
+              </div>
+            </>
+          ) : (
+            /* Estado vacío profesional */
+            <div className="no-results-state">
+              <div className="no-results-icon">🔍</div>
+              <h2>No encontramos lo que buscas</h2>
+              <p>
+                No hay cursos que coincidan con tu búsqueda o categoría actual.
+                Prueba ajustando los filtros o revisa la ortografía.
+              </p>
+              <button className="btn-reset-catalog" onClick={clearFilters}>
+                Ver todos los cursos
+              </button>
+            </div>
+          )}
+        </main>
       </div>
     </section>
   );

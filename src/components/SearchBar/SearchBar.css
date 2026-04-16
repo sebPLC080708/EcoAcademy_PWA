@@ -1,0 +1,27 @@
+.searchbar-container {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+}
+
+.searchbar {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.searchbar:focus {
+  border-color: #4ea35d; /* Tu verde */
+  box-shadow: 0 0 0 4px rgba(78, 163, 93, 0.2);
+  background: #0f172a;
+}
+
+.searchbar::placeholder {
+  color: #64748b;
+}
