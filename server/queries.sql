@@ -42,7 +42,7 @@ CREATE TABLE courses (
   author       TEXT,
   hours        INTEGER,
   level        VARCHAR(20) NOT NULL DEFAULT 'beginner'
-                 CHECK (level IN ('beginner', 'intermediate', 'advanced')),
+                 CHECK (level IN ('basico', 'intermedio', 'avanzado')),
   category     VARCHAR(50),                           -- 'biodiversidad', 'clima', etc.
   is_published BOOLEAN     NOT NULL DEFAULT false,    -- draft workflow
   updated_at   TIMESTAMP   NOT NULL DEFAULT NOW(),

@@ -119,7 +119,7 @@ router.post("/", requireAuth, async (req, res) => {
 router.get("/", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT c.id, c.title, c.author, c.image_url AS "imageUrl", c.hours,
+      `SELECT c.id, c.title, c.level, c.category, c.author, c.image_url AS "imageUrl", c.hours,
               e.progress, e.completed, e.enrolled_at,
               COUNT(cl.lesson_id)::integer AS total_lessons
        FROM enrollments e

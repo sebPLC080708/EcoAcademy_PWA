@@ -15,7 +15,12 @@ function CourseCard({ course, url }) {
         <div className="info-container">
           <div className="card-title">{course.title}</div>
           <div className="card-author">{course.author}</div>
-          <div className="card-hours">{course.hours} horas</div>
+          <div className="bottom-info">
+            <div className="card-hours">{course.hours} horas</div>
+            <div className="card-category">{course.category}</div>
+            <div className="card-level">{course.level}</div>
+          </div>
+
           {course.progress !== undefined && (
             <div className="progress-wrapper">
               <div className="progress-bar-container">

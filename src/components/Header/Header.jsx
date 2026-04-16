@@ -26,12 +26,10 @@ function Header() {
       : "EcoAcademy";
   }, [courseTitle]);
 
-  // Close menu when route changes
   useEffect(() => {
     setMenuOpen(false);
   }, [matches]);
 
-  // Close menu on Escape key
   useEffect(() => {
     function handleKeyDown(e) {
       if (e.key === "Escape") setMenuOpen(false);
@@ -61,7 +59,6 @@ function Header() {
           )}
         </div>
 
-        {/* Desktop nav */}
         <nav className="nav">
           {isAuthenticated ? (
             <>
@@ -95,7 +92,6 @@ function Header() {
           )}
         </nav>
 
-        {/* Hamburger button — visible on mobile only */}
         <button
           className={`hamburger${menuOpen ? " hamburger--open" : ""}`}
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -107,13 +103,9 @@ function Header() {
         </button>
       </div>
 
-      {/* Mobile drawer */}
       {menuOpen && (
         <>
-          <div
-            className="nav-overlay"
-            onClick={() => setMenuOpen(false)}
-          />
+          <div className="nav-overlay" onClick={() => setMenuOpen(false)} />
           <nav className="nav-mobile">
             {isAuthenticated ? (
               <>
@@ -137,7 +129,10 @@ function Header() {
                   </Link>
                 )}
                 <button
-                  onClick={() => { logout(); setMenuOpen(false); }}
+                  onClick={() => {
+                    logout();
+                    setMenuOpen(false);
+                  }}
                   className="nav-mobile-link nav-mobile-logout"
                 >
                   Salir

@@ -104,15 +104,15 @@ function Home() {
             slidesArray={[
               {
                 placeholder: "Placeholder",
-                source: "../../assets/images/carousel_1.jpg",
+                source: "/images/carousel_1.jpg",
               },
               {
                 placeholder: "Placeholder",
-                source: "",
+                source: "/images/carousel_2.jpg",
               },
               {
                 placeholder: "Placeholder",
-                source: "",
+                source: "/images/carousel_3.jpg",
               },
             ]}
           />
