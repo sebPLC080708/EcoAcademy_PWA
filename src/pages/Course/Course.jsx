@@ -27,7 +27,7 @@ function Course() {
     try {
       await updateCourseProgress(course.id, activeLesson.id);
     } catch {
-      // Progress update failure is non-critical — continue navigation
+      //continue navigation
     }
 
     // Update local state so Sidebar reflects the change immediately
@@ -63,7 +63,9 @@ function Course() {
         ) : (
           <p>Selecciona una lección del menú lateral.</p>
         )}
-        {(activeLesson.category !== "quiz" || quizFinished) && (
+        {(activeLesson.category !== "quiz" ||
+          quizFinished ||
+          completedSet.has(activeLesson.id)) && (
           <button
             className={`c-submit-btn${completedSet.has(activeLesson.id) ? " c-submit-btn--done" : ""}`}
             onClick={handleLessonCompleted}

@@ -41,8 +41,8 @@ export function AuthProvider({ children }) {
     });
 
     if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.message);
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message ?? "Error al iniciar sesión");
     }
 
     const { token, user } = await res.json();
@@ -62,8 +62,8 @@ export function AuthProvider({ children }) {
       body: JSON.stringify(credentials),
     });
     if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.message);
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message ?? "Error al crear la cuenta");
     }
 
     const { token, user } = await res.json();

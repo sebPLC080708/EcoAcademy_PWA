@@ -4,7 +4,7 @@ import { useAuth } from "../hooks/useAuth";
 export function RoleRoute({ children, allowedRoles }) {
   const { isAuthenticated, user, isLoading } = useAuth();
 
-  if (isLoading) return null;
+  if (isLoading) return <p className="spinner">Cargando...</p>;
   if (!isAuthenticated) return <Navigate to="/auth/login" />;
   if (!allowedRoles.includes(user.role)) return <Navigate to="/dashboard" />;
 

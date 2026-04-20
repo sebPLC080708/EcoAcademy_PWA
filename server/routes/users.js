@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { json, Router } from "express";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
 import { requireRole } from "../middleware/requireRole.js";
@@ -20,7 +20,7 @@ const ALLOWED_UPDATE_FIELDS = new Set([
 router.get("/profile", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
-      "SELECT id, name, username, email, role, school, profile_img FROM users WHERE id = $1",
+      "SELECT id, name, username, email, role, school, profile_img, has_taken_diagnostic FROM users WHERE id = $1",
       [req.user.id],
     );
 
@@ -88,7 +88,27 @@ router.put("/profile", requireAuth, async (req, res) => {
     return res.json(result.rows[0]);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Error al actualizar perfil" });
+    return res.status(500).json({ message: "Error al actualizar perfil" });
+  }
+});
+
+router.get("/diagnostic", requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT has_taken_diagnostic FROM users WHERE id = $1`,
+      [req.user.id],
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+    return res.json({
+      has_taken_diagnostic: result.rows[0].has_taken_diagnostic,
+    });
+  } catch (err) {
+    console.error(err);
+    return res
+      .status(500)
+      .json({ message: "Error al revisar estado del diagnostico" });
   }
 });
 

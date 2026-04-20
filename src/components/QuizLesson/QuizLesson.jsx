@@ -3,8 +3,13 @@ import { useQuizLesson } from "../../hooks/useQuizLesson";
 import { Question } from "./Question/Question";
 
 export function QuizLesson({ questionsArray, onFinished }) {
-  const { currentIndex, setSelectedOption, nextQuestion, selectedOption, quizError } =
-    useQuizLesson(questionsArray.length, onFinished);
+  const {
+    currentIndex,
+    setSelectedOption,
+    nextQuestion,
+    selectedOption,
+    quizError,
+  } = useQuizLesson(questionsArray.length, onFinished);
   const currentQuestion = questionsArray[currentIndex];
 
   return (
@@ -20,7 +25,9 @@ export function QuizLesson({ questionsArray, onFinished }) {
       />
       {quizError && <p className="quiz-error">{quizError}</p>}
       <button className="next-check-btn" onClick={nextQuestion}>
-        {currentIndex < questionsArray.length - 1 ? "Siguiente pregunta" : "Finalizar quiz"}
+        {currentIndex < questionsArray.length - 1
+          ? "Siguiente pregunta"
+          : "Finalizar quiz"}
       </button>
     </div>
   );

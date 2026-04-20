@@ -19,3 +19,18 @@
     transform-origin: left;
   }
 }
+
+/* Layout.css
+   Only #root needs flex-column. Applying it to body too creates a double-flex
+   wrapper where #root becomes a flex-item of body without flex:1, so it only
+   grows as tall as its content — defeating the sticky-footer pattern.
+*/
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* stretches to fill the space between header and footer */
+}

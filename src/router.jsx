@@ -11,6 +11,7 @@ import Course from "./pages/Course/Course.jsx";
 import ErrorPage from "./pages/Error/ErrorPage.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
+import { Diagnostic } from "./pages/Diagnostic/Diagnostic.jsx";
 import { Catalog } from "./pages/Catalog/Catalog.jsx";
 import { GroupCatalog } from "./pages/GroupCatalog/GroupCatalog.jsx";
 import { AdminPanel } from "./pages/AdminPanel/AdminPanel.jsx";
@@ -26,6 +27,7 @@ import { groupLoader } from "./loaders/groupLoader.js";
 import { groupCatalogLoader } from "./loaders/groupCatalogLoader.js";
 import { teacherLoader } from "./loaders/teacherLoader.js";
 import { teacherGroupLoader } from "./loaders/teacherGroupLoader.js";
+import { diagnosticLoader } from "./loaders/diagnosticLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -64,6 +66,7 @@ const router = createBrowserRouter([
           title: (data) => data?.course?.title ?? "Curso",
           cId: (data) => data?.course?.id,
           logo: "course",
+          hideFooter: true, // focused learning UI — no footer needed
         },
       },
       {
@@ -151,6 +154,15 @@ const router = createBrowserRouter([
         element: <Signup />,
       },
     ],
+  },
+  {
+    path: "/diagnostic",
+    element: (
+      <ProtectedRoute>
+        <Diagnostic />
+      </ProtectedRoute>
+    ),
+    loader: diagnosticLoader,
   },
 ]);
 

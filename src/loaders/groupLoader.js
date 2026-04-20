@@ -6,7 +6,7 @@ import { getToken } from "../utils/getToken.js";
 export async function groupLoader({ params }) {
   if (!getToken()) return null;
 
-  if (!getTokenPayload().role != "admin") return redirect("/dashboard");
+  if (getTokenPayload().role !== "admin") return redirect("/dashboard");
   const groupId = Number(params.id);
   const [group, members] = await Promise.all([
     getGroupById(groupId),

@@ -1,0 +1,192 @@
+/* ─── Wrapper ─────────────────────────────────────────────────────────────── */
+.fql-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 800px;
+  width: 100%;
+}
+
+/* ─── Result banner ───────────────────────────────────────────────────────── */
+.fql-result-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  animation: fql-fade-in 0.3s ease;
+}
+
+.fql-result-banner--passed {
+  background-color: #d1fae5;
+  border: 1.5px solid #059669;
+}
+
+.fql-result-banner--failed {
+  background-color: #fef2f2;
+  border: 1.5px solid #dc2626;
+}
+
+.fql-result-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.fql-result-banner--passed .fql-result-icon { color: #059669; }
+.fql-result-banner--failed .fql-result-icon { color: #dc2626; }
+
+.fql-result-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.fql-result-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.fql-result-banner--passed .fql-result-title { color: #065f46; }
+.fql-result-banner--failed .fql-result-title { color: #991b1b; }
+
+.fql-result-detail {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.fql-result-banner--passed .fql-result-detail { color: #047857; }
+.fql-result-banner--failed .fql-result-detail { color: #b91c1c; }
+
+.fql-result-hint {
+  font-size: 0.85rem;
+  color: #991b1b;
+  margin-top: 0.15rem;
+}
+
+/* ─── Progress counter ─────────────────────────────────────────────────────── */
+.fql-progress {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ─── Questions list ──────────────────────────────────────────────────────── */
+.fql-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Each question row: number badge + card */
+.fql-question-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Circular number badge */
+.fql-question-number {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--color-primary, #144668);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.65rem; /* vertically aligns with the statement text inside the card */
+}
+
+.fql-question-body {
+  flex: 1;
+  min-width: 0; /* prevents flex child from overflowing */
+}
+
+/* ─── Footer: error + buttons ─────────────────────────────────────────────── */
+.fql-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid #e5e7eb;
+}
+
+/* Validation error — shown when user tries to evaluate with unanswered questions */
+.fql-validation-error {
+  color: #dc2626;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+}
+
+/* Base button */
+.fql-btn {
+  align-self: flex-start;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.fql-btn:active {
+  transform: scale(0.98);
+}
+
+/* Evaluate — primary blue */
+.fql-btn--evaluate {
+  background-color: var(--color-primary, #144668);
+  color: #ffffff;
+}
+
+.fql-btn--evaluate:hover {
+  background-color: #0f3554;
+}
+
+/* Retry — amber, visually distinct from the evaluate and "marcar completada" buttons */
+.fql-btn--retry {
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.fql-btn--retry:hover {
+  background-color: #b45309;
+}
+
+/* ─── Entrance animation ──────────────────────────────────────────────────── */
+@keyframes fql-fade-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .fql-question-item {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .fql-question-number {
+    margin-top: 0;
+    /* In column layout the number goes above the card */
+  }
+
+  .fql-btn {
+    width: 100%;
+    text-align: center;
+    align-self: stretch;
+  }
+}

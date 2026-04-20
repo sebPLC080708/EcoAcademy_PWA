@@ -11,6 +11,7 @@ function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [authError, setAuthError] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
 
   async function handleSubmit(e) {
@@ -55,16 +56,28 @@ function Login() {
               value={formInfo.email}
               onChange={handleChange}
             />
-            <InfoField
-              label={"Contraseña"}
-              inputType={"password"}
-              name={"password"}
-              id={"userPassword"}
-              value={formInfo.password}
-              onChange={handleChange}
-            />
+            <div className="password-wrapper">
+              <InfoField
+                label={"Contraseña"}
+                inputType={showPassword ? "text" : "password"}
+                name={"password"}
+                id={"userPassword"}
+                value={formInfo.password}
+                onChange={handleChange}
+              />
+              <button
+                type="button"
+                className="toggle-password-btn"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+              >
+                {showPassword ? "🙈 Ocultar contraseña" : "👁 Mostrar contraseña"}
+              </button>
+            </div>
             {authError && <p className="auth-error">{authError}</p>}
-            <button className="form-button">Iniciar Sesion</button>
+            <button className="form-button" type="submit">
+              Iniciar Sesion
+            </button>
             <div className="link-container">
               <Link to="/auth/signup" className="link">
                 No tienes una cuenta ? Crea una

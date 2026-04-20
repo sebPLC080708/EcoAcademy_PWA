@@ -1,5 +1,6 @@
 import "./CourseCard.css";
 import { Link } from "react-router";
+import { capitalizeFirstLetter } from "../../utils/capitalizeFirstLetter";
 
 function CourseCard({ course, url }) {
   return (
@@ -17,7 +18,9 @@ function CourseCard({ course, url }) {
           <div className="card-author">{course.author}</div>
           <div className="bottom-info">
             <div className="card-hours">{course.hours} horas</div>
-            <div className="card-category">{course.category}</div>
+            <div className="card-category">
+              {capitalizeFirstLetter(course.category)}
+            </div>
             <div className="card-level">{course.level}</div>
           </div>
 

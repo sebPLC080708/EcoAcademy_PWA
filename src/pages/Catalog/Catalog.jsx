@@ -3,6 +3,7 @@ import { useSearchCourses } from "../../hooks/useSearchCourses";
 import { SearchBar } from "../../components/SearchBar/SearchBar";
 import "./Catalog.css";
 import CourseCard from "../../components/CourseCard/CourseCard";
+import { capitalizeFirstLetter } from "../../utils/capitalizeFirstLetter";
 
 export function Catalog() {
   const unfilteredCourses = useLoaderData();
@@ -15,7 +16,9 @@ export function Catalog() {
     clearFilters,
     isFiltered,
   } = useSearchCourses(unfilteredCourses);
-  const categories = [...new Set(unfilteredCourses.map((c) => c.category))];
+  const categories = [
+    ...new Set(unfilteredCourses.map((c) => capitalizeFirstLetter(c.category))),
+  ];
 
   return (
     <section className="catalog-page">

@@ -9,6 +9,7 @@ function InfoField({
   onBlur,
   error,
   onChange,
+  ref,
 }) {
   return (
     <div className="field-container">
@@ -21,6 +22,7 @@ function InfoField({
         onBlur={onBlur}
         required={true}
         onChange={onChange}
+        ref={ref ? ref : null}
       />
       {error && <p className="error">{error}</p>}
     </div>

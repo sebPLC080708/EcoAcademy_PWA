@@ -69,3 +69,50 @@
   color: var(--color-primary);
   font-weight: 600;
 }
+
+/* ─── Review mode — disabled interaction ─── */
+.option--disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Selected + correct */
+.option--correct {
+  border-color: #059669;
+  background-color: #d1fae5;
+}
+.option--correct .option-label {
+  color: #065f46;
+  font-weight: 600;
+}
+
+/* Selected + wrong */
+.option--wrong {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+.option--wrong .option-label {
+  color: #991b1b;
+  font-weight: 600;
+}
+
+/* The correct answer the user did NOT select */
+.option--missed-correct {
+  border-color: #059669;
+  border-style: dashed;
+  background-color: #f0fdf4;
+}
+.option--missed-correct .option-label {
+  color: #065f46;
+}
+
+/* ─── Review icons (✓ / ✗) ─── */
+.option-review-icon {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.option-review-icon--ok   { color: #059669; }
+.option-review-icon--fail { color: #dc2626; }
+.option-review-icon--hint { color: #059669; opacity: 0.6; }

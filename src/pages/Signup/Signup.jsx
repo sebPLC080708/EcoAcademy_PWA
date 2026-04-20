@@ -12,6 +12,7 @@ function Signup() {
     useAuthForm();
   const navigate = useNavigate();
   const [authError, setAuthError] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -25,7 +26,7 @@ function Signup() {
         name: formInfo.name,
         username: formInfo.username,
       });
-      navigate("/dashboard");
+      navigate("/diagnostic");
     } catch (err) {
       setAuthError(err.message);
     }
@@ -75,18 +76,34 @@ function Signup() {
               error={errors.email}
               onBlur={handleBlur}
             />
-            <InfoField
-              label={"Contraseña"}
-              inputType={"password"}
-              name={"password"}
-              id={"userPassword"}
-              value={formInfo.password}
-              onChange={handleChange}
-              error={errors.password}
-              onBlur={handleBlur}
-            />
+            <div className="password-wrapper">
+              <InfoField
+                label={"Contraseña"}
+                inputType={showPassword ? "text" : "password"}
+                name={"password"}
+                id={"userPassword"}
+                value={formInfo.password}
+                onChange={handleChange}
+                error={errors.password}
+                onBlur={handleBlur}
+              />
+              <button
+                type="button"
+                className="toggle-password-btn"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={
+                  showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+                }
+              >
+                {showPassword
+                  ? "🙈 Ocultar contraseña"
+                  : "👁 Mostrar contraseña"}
+              </button>
+            </div>
             {authError && <p className="auth-error">{authError}</p>}
-            <button className="form-button">Crear cuenta nueva</button>
+            <button className="form-button" type="submit">
+              Crear cuenta nueva
+            </button>
             <div className="link-container">
               <Link to="/auth/login" className="link">
                 Ya tienes una cuenta ? Inicia sesion

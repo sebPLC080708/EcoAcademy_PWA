@@ -10,6 +10,7 @@ import uploadRouter from "./routes/upload.js";
 import enrollmentsRouter from "./routes/enrollments.js";
 import organizationRouter from "./routes/organizations.js";
 import groupRouter from "./routes/groups.js";
+import diagnosticRouter from "./routes/diagnostic.js";
 
 dotenv.config();
 
@@ -29,6 +30,7 @@ app.use("/api/upload", uploadRouter);
 app.use("/api/enrollments", enrollmentsRouter);
 app.use("/api/organizations", organizationRouter);
 app.use("/api/groups", groupRouter);
+app.use("/api/diagnostic", diagnosticRouter);
 // Absolute path anchored to this file's directory — works regardless of CWD
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 

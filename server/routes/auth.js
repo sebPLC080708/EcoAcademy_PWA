@@ -9,13 +9,15 @@ router.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
-    return res.status(400).json({ message: "Email y contraseña son requeridos" });
+    return res
+      .status(400)
+      .json({ message: "Email y contraseña son requeridos" });
   }
 
   try {
     // Find user by email — $1 is a parameterized query placeholder (prevents SQL injection)
     const result = await pool.query(
-      "SELECT id, name, username, email, password, role, school, profile_img FROM users WHERE email = $1",
+      "SELECT id, name, username, email, password, role, school, profile_img, has_taken_diagnostic FROM users WHERE email = $1",
       [email],
     );
 
@@ -67,7 +69,9 @@ router.post("/signup", async (req, res) => {
       [username],
     );
     if (usernameCheck.rows.length > 0) {
-      return res.status(409).json({ message: "El nombre de usuario ya está en uso" });
+      return res
+        .status(409)
+        .json({ message: "El nombre de usuario ya está en uso" });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -76,7 +80,7 @@ router.post("/signup", async (req, res) => {
     const result = await pool.query(
       `INSERT INTO users (name, username, email, password, role, school, profile_img)
        VALUES ($1, $2, $3, $4, 'student', '', NULL)
-       RETURNING id, name, username, email, role, school, profile_img`,
+       RETURNING id, name, username, email, role, school, profile_img, has_taken_diagnostic`,
       [name, username, email, hashedPassword],
     );
 

@@ -42,3 +42,14 @@ export async function getUserByEmail(email) {
     throw new Response("Usuario no encontrado", { status: res.status });
   return res.json();
 }
+
+export async function checkUserDiagnostic() {
+  const res = await fetch(`${BASE_URL}/user/diagnostic`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok)
+    throw new Response("Estado del diagnostico no encontrado", {
+      status: res.status,
+    });
+  return res.json();
+}

@@ -2,7 +2,6 @@
   background-color: #0f172a;
   color: #ffffff;
   padding: 4rem 8% 2rem;
-  margin-top: auto;
 }
 
 .footer-container {
@@ -22,11 +21,23 @@
 .footer-logo {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 12px;
+  margin-bottom: 0.5rem;
+  text-decoration: none;
 }
 
 .logo-icon {
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 50px;
+}
+
+.footer-logo-image {
+  height: 45px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .footer-project-name {
@@ -42,7 +53,8 @@
   color: #94a3b8;
   line-height: 1.6;
   font-size: 0.95rem;
-  max-width: 320px;
+  max-width: 300px;
+  margin-top: 10px;
 }
 
 .footer-nav-section h4,
@@ -119,34 +131,4 @@
     flex-direction: column;
     gap: 1.5rem;
   }
-}
-
-.footer-logo-image {
-  height: 45px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.logo-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 50px;
-}
-
-.footer-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 0.5rem;
-  text-decoration: none;
-}
-
-.footer-description {
-  margin-top: 10px;
-  max-width: 300px;
-  line-height: 1.5;
-  color: #94a3b8;
-  font-size: 0.9rem;
 }
