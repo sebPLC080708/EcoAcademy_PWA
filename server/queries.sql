@@ -47,7 +47,8 @@ CREATE TABLE courses (
   category     VARCHAR(50),                           -- 'biodiversidad', 'clima', etc.
   is_published BOOLEAN     NOT NULL DEFAULT false,    -- draft workflow
   updated_at   TIMESTAMP   NOT NULL DEFAULT NOW(),
-  created_at   TIMESTAMP   NOT NULL DEFAULT NOW()
+  created_at   TIMESTAMP   NOT NULL DEFAULT NOW(),
+  created_by INTEGER REFERENCES users(id)
 );
 
 CREATE INDEX idx_courses_published ON courses (is_published);
