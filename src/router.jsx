@@ -13,22 +13,20 @@ import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
 import { Diagnostic } from "./pages/Diagnostic/Diagnostic.jsx";
 import { Catalog } from "./pages/Catalog/Catalog.jsx";
+import { GroupManager } from "./pages/GroupManager/GroupManager.jsx";
 import { GroupCatalog } from "./pages/GroupCatalog/GroupCatalog.jsx";
 import { AdminPanel } from "./pages/AdminPanel/AdminPanel.jsx";
-import { GroupControlPanel } from "./pages/GroupControlPanel/GroupControlPanel.jsx";
 import { TeacherPanel } from "./pages/TeacherPanel/TeacherPanel.jsx";
-import { TeacherGroupView } from "./pages/TeacherGroupView/TeacherGroupView.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
 import { courseLoader } from "./loaders/courseLoader.js";
 import { catalogLoader } from "./loaders/catalogLoader.js";
 import { adminLoader } from "./loaders/adminLoader.js";
-import { groupLoader } from "./loaders/groupLoader.js";
 import { groupCatalogLoader } from "./loaders/groupCatalogLoader.js";
 import { teacherLoader } from "./loaders/teacherLoader.js";
-import { teacherGroupLoader } from "./loaders/teacherGroupLoader.js";
 import { teacherGroupCatalogLoader } from "./loaders/teacherGroupCatalogLoader.js";
 import { diagnosticLoader } from "./loaders/diagnosticLoader.js";
+import { groupManagerLoader } from "./loaders/groupManagerLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -67,7 +65,7 @@ const router = createBrowserRouter([
           title: (data) => data?.course?.title ?? "Curso",
           cId: (data) => data?.course?.id,
           logo: "course",
-          hideFooter: true, // focused learning UI — no footer needed
+          hideFooter: true,
         },
       },
       {
@@ -96,28 +94,6 @@ const router = createBrowserRouter([
         loader: adminLoader,
       },
       {
-        path: "admin/groups/:id",
-        element: (
-          <ProtectedRoute>
-            <RoleRoute allowedRoles={["admin"]}>
-              <GroupControlPanel />
-            </RoleRoute>
-          </ProtectedRoute>
-        ),
-        loader: groupLoader,
-      },
-      {
-        path: "admin/groups/:id/assign-course",
-        element: (
-          <ProtectedRoute>
-            <RoleRoute allowedRoles={["admin"]}>
-              <GroupCatalog />
-            </RoleRoute>
-          </ProtectedRoute>
-        ),
-        loader: groupCatalogLoader,
-      },
-      {
         path: "teacher",
         element: (
           <ProtectedRoute>
@@ -129,26 +105,26 @@ const router = createBrowserRouter([
         loader: teacherLoader,
       },
       {
-        path: "teacher/groups/:id",
+        path: "groups/:id",
         element: (
           <ProtectedRoute>
-            <RoleRoute allowedRoles={["teacher"]}>
-              <TeacherGroupView />
+            <RoleRoute allowedRoles={["teacher", "admin"]}>
+              <GroupManager />
             </RoleRoute>
           </ProtectedRoute>
         ),
-        loader: teacherGroupLoader,
+        loader: groupManagerLoader,
       },
       {
-        path: "teacher/groups/:id/assign-course",
+        path: "groups/:id/assign-course",
         element: (
           <ProtectedRoute>
-            <RoleRoute allowedRoles={["teacher"]}>
+            <RoleRoute allowedRoles={["teacher", " admin"]}>
               <GroupCatalog />
             </RoleRoute>
           </ProtectedRoute>
         ),
-        loader: teacherGroupCatalogLoader,
+        loader: groupCatalogLoader,
       },
     ],
   },

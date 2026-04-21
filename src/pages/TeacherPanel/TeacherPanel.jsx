@@ -75,7 +75,7 @@ export function TeacherPanel() {
               <div
                 key={group.id}
                 className="tp-group-card"
-                onClick={() => navigate(`/teacher/groups/${group.id}`)}
+                onClick={() => navigate(`/groups/${group.id}`)}
               >
                 <div className="tp-group-name">{group.name}</div>
                 <div className="tp-group-meta">

@@ -1,18 +1,21 @@
-import "./TeacherGroupView.css";
+import "./GroupManager.css";
 import { useLoaderData, useNavigate } from "react-router";
 import { useGroupForm } from "../../hooks/useGroupForm";
 import { MemberCard } from "../../components/MemberCard/MemberCard";
+import { useAuth } from "../../hooks/useAuth";
 
 function ProgressBar({ progress }) {
   return (
-    <div className="tgv-progress-track">
-      <div className="tgv-progress-fill" style={{ width: `${progress}%` }} />
+    <div className="gm-progress-track">
+      <div className="gm-progress-fill" style={{ width: `${progress}%` }} />
     </div>
   );
 }
 
-export function TeacherGroupView() {
-  const { group, students, members } = useLoaderData();
+export function GroupManager() {
+  const { group, members, students } = useLoaderData();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const {
     showUserForm,
     setShowUserForm,
@@ -23,7 +26,8 @@ export function TeacherGroupView() {
     formError,
     isLoading,
   } = useGroupForm(group.id);
-  const navigate = useNavigate();
+
+  const backPath = user?.role === "admin" ? "/admin" : "/teacher";
 
   const courseNames =
     students.length > 0
@@ -33,46 +37,44 @@ export function TeacherGroupView() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section className="tgv-hero">
-        <div className="tgv-hero-text">
-          <button className="tgv-back-btn" onClick={() => navigate("/teacher")}>
-            ← Volver a mis grupos
+      <section className="gm-hero">
+        <div className="gm-hero-text">
+          <button className="gm-back-btn" onClick={() => navigate(backPath)}>
+            ← Volver al panel
           </button>
-          <span className="tgv-label">Administración del grupo</span>
-          <h1 className="tgv-group-name">{group.name}</h1>
+          <span className="gm-label">Administración del grupo</span>
+          <h1 className="gm-group-name">{group.name}</h1>
         </div>
-        <div className="tgv-stats">
-          <div className="tgv-stat-card">
-            <span className="tgv-stat-number">{members.length}</span>
-            <span className="tgv-stat-label">Alumnos</span>
+        <div className="gm-stats">
+          <div className="gm-stat-card">
+            <span className="gm-stat-number">{members.length}</span>
+            <span className="gm-stat-label">Alumnos</span>
           </div>
-          <div className="tgv-stat-card">
-            <span className="tgv-stat-number">{courseNames.length}</span>
-            <span className="tgv-stat-label">Cursos</span>
+          <div className="gm-stat-card">
+            <span className="gm-stat-number">{courseNames.length}</span>
+            <span className="gm-stat-label">Cursos</span>
           </div>
         </div>
       </section>
 
       {/* ── Member management ────────────────────────────────────── */}
-      <section className="tgv-management-section">
-        <div className="tgv-section-header">
-          <h2 className="tgv-section-title">
+      <section className="gm-management-section">
+        <div className="gm-section-header">
+          <h2 className="gm-section-title">
             {members.length > 0
               ? `${members.length} alumno${members.length !== 1 ? "s" : ""} en el grupo`
               : "Sin alumnos aún"}
           </h2>
-          <div className="tgv-action-btns">
+          <div className="gm-action-btns">
             <button
-              className="tgv-btn tgv-btn--primary"
+              className="gm-btn gm-btn--primary"
               onClick={() => setShowUserForm(!showUserForm)}
             >
               {showUserForm ? "Cancelar" : "+ Agregar alumno"}
             </button>
             <button
-              className="tgv-btn tgv-btn--secondary"
-              onClick={() =>
-                navigate(`/teacher/groups/${group.id}/assign-course`)
-              }
+              className="gm-btn gm-btn--secondary"
+              onClick={() => navigate(`/groups/${group.id}/assign-course`)}
             >
               + Asignar curso
             </button>
@@ -81,22 +83,22 @@ export function TeacherGroupView() {
 
         {showUserForm && (
           <form
-            className="tgv-form"
+            className="gm-form"
             onSubmit={(e) => handleAddUser(e, () => navigate(0))}
           >
             <input
-              className="tgv-form-input"
+              className="gm-form-input"
               type="text"
               placeholder="Correo electrónico del alumno"
               value={newEmail}
               name="email"
               onChange={(e) => setNewEmail(e.target.value)}
             />
-            {formError && <p className="tgv-form-error">{formError}</p>}
+            {formError && <p className="gm-form-error">{formError}</p>}
             <button
               type="submit"
               disabled={isLoading}
-              className="tgv-btn tgv-btn--primary"
+              className="gm-btn gm-btn--primary"
             >
               {isLoading ? "Agregando..." : "Agregar alumno"}
             </button>
@@ -104,7 +106,7 @@ export function TeacherGroupView() {
         )}
 
         {members.length > 0 ? (
-          <div className="tgv-members-grid">
+          <div className="gm-members-grid">
             {members.map((member) => (
               <MemberCard
                 key={member.id}
@@ -116,32 +118,30 @@ export function TeacherGroupView() {
             ))}
           </div>
         ) : (
-          <div className="tgv-members-empty">
+          <div className="gm-members-empty">
             <p>Agrega alumnos para comenzar.</p>
           </div>
         )}
       </section>
 
       {/* ── Progress table ────────────────────────────────────────── */}
-      <section className="tgv-progress-section">
-        <h2 className="tgv-section-title">Progreso del grupo</h2>
+      <section className="gm-progress-section">
+        <h2 className="gm-section-title">Progreso del grupo</h2>
 
         {students.length === 0 ? (
-          <p className="tgv-empty-text">
-            No hay alumnos en este grupo todavía.
-          </p>
+          <p className="gm-empty-text">No hay alumnos en este grupo todavía.</p>
         ) : courseNames.length === 0 ? (
-          <p className="tgv-empty-text">
+          <p className="gm-empty-text">
             No hay cursos asignados a este grupo todavía.
           </p>
         ) : (
-          <div className="tgv-table-wrapper">
-            <table className="tgv-table">
+          <div className="gm-table-wrapper">
+            <table className="gm-table">
               <thead>
                 <tr>
-                  <th className="tgv-th tgv-th--student">Alumno</th>
+                  <th className="gm-th gm-th--student">Alumno</th>
                   {courseNames.map((name) => (
-                    <th key={name} className="tgv-th tgv-th--course">
+                    <th key={name} className="gm-th gm-th--course">
                       {name}
                     </th>
                   ))}
@@ -149,23 +149,23 @@ export function TeacherGroupView() {
               </thead>
               <tbody>
                 {students.map((student) => (
-                  <tr key={student.id} className="tgv-row">
-                    <td className="tgv-td tgv-td--student">
-                      <div className="tgv-student-info">
+                  <tr key={student.id} className="gm-row">
+                    <td className="gm-td gm-td--student">
+                      <div className="gm-student-info">
                         {student.profile_img ? (
                           <img
                             src={student.profile_img}
                             alt={student.name}
-                            className="tgv-avatar"
+                            className="gm-avatar"
                           />
                         ) : (
-                          <div className="tgv-avatar-placeholder">
+                          <div className="gm-avatar-placeholder">
                             {student.name.charAt(0).toUpperCase()}
                           </div>
                         )}
                         <div>
-                          <div className="tgv-student-name">{student.name}</div>
-                          <div className="tgv-student-email">
+                          <div className="gm-student-name">{student.name}</div>
+                          <div className="gm-student-email">
                             {student.email}
                           </div>
                         </div>
@@ -174,15 +174,15 @@ export function TeacherGroupView() {
                     {student.enrollments.map((enrollment) => (
                       <td
                         key={enrollment.courseId}
-                        className="tgv-td tgv-td--progress"
+                        className="gm-td gm-td--progress"
                       >
                         <ProgressBar progress={enrollment.progress} />
-                        <div className="tgv-progress-labels">
-                          <span className="tgv-progress-pct">
+                        <div className="gm-progress-labels">
+                          <span className="gm-progress-pct">
                             {enrollment.progress}%
                           </span>
                           {enrollment.completed && (
-                            <span className="tgv-badge-complete">
+                            <span className="gm-badge-complete">
                               Completado
                             </span>
                           )}

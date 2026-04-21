@@ -77,7 +77,7 @@ export function AdminPanel() {
             <GroupCard
               key={group.id}
               group={group}
-              onManage={() => navigate(`/admin/groups/${group.id}`)}
+              onManage={() => navigate(`/groups/${group.id}`)}
             />
           ))}
         </div>

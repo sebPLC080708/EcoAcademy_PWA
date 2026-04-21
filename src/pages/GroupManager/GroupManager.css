@@ -1,10 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════
-   TeacherGroupView — palette: teal (#1e5266 / #256980)
+   GroupManager — shared by admin and teacher
+   Hero palette: teal (#1e5266 / #256980) matching teacher pages
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Hero ──────────────────────────────────────────────────────── */
 
-.tgv-hero {
+.gm-hero {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -14,13 +15,13 @@
   gap: 2rem;
 }
 
-.tgv-hero-text {
+.gm-hero-text {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
 }
 
-.tgv-back-btn {
+.gm-back-btn {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.8);
@@ -35,12 +36,12 @@
   transition: background 0.2s, color 0.2s;
 }
 
-.tgv-back-btn:hover {
+.gm-back-btn:hover {
   background: rgba(255, 255, 255, 0.2);
   color: white;
 }
 
-.tgv-label {
+.gm-label {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -48,7 +49,7 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
-.tgv-group-name {
+.gm-group-name {
   font-size: 2rem;
   font-weight: 800;
   margin: 0;
@@ -58,13 +59,13 @@
 
 /* ── Stats ─────────────────────────────────────────────────────── */
 
-.tgv-stats {
+.gm-stats {
   display: flex;
   gap: 1.25rem;
   flex-shrink: 0;
 }
 
-.tgv-stat-card {
+.gm-stat-card {
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
@@ -74,7 +75,7 @@
   backdrop-filter: blur(4px);
 }
 
-.tgv-stat-number {
+.gm-stat-number {
   display: block;
   font-size: 2rem;
   font-weight: 800;
@@ -82,7 +83,7 @@
   margin-bottom: 0.35rem;
 }
 
-.tgv-stat-label {
+.gm-stat-label {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -91,7 +92,7 @@
 
 /* ── Shared section title ──────────────────────────────────────── */
 
-.tgv-section-title {
+.gm-section-title {
   font-size: 1.2rem;
   font-weight: 700;
   color: #1a2e1d;
@@ -102,13 +103,13 @@
    Member management section
    ═══════════════════════════════════════════════════════════════ */
 
-.tgv-management-section {
+.gm-management-section {
   padding: 2.5rem 3.5rem;
   background: #f5f7f5;
   border-bottom: 1px solid #e5e7eb;
 }
 
-.tgv-section-header {
+.gm-section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -119,13 +120,13 @@
 
 /* ── Action buttons ────────────────────────────────────────────── */
 
-.tgv-action-btns {
+.gm-action-btns {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
 }
 
-.tgv-btn {
+.gm-btn {
   border: none;
   border-radius: 8px;
   padding: 0.6rem 1.25rem;
@@ -139,38 +140,38 @@
     transform 0.1s;
 }
 
-.tgv-btn:active {
+.gm-btn:active {
   transform: scale(0.98);
 }
 
-.tgv-btn--primary {
+.gm-btn--primary {
   background: #1e5266;
   color: white;
 }
 
-.tgv-btn--primary:hover {
+.gm-btn--primary:hover {
   background: #174055;
 }
 
-.tgv-btn--primary:disabled {
+.gm-btn--primary:disabled {
   background: #93b4bf;
   cursor: not-allowed;
   transform: none;
 }
 
-.tgv-btn--secondary {
+.gm-btn--secondary {
   background: white;
   color: #1e5266;
   border: 1.5px solid #1e5266;
 }
 
-.tgv-btn--secondary:hover {
+.gm-btn--secondary:hover {
   background: #f0f7fa;
 }
 
 /* ── Add member form ───────────────────────────────────────────── */
 
-.tgv-form {
+.gm-form {
   display: flex;
   gap: 0.75rem;
   margin-bottom: 2rem;
@@ -180,7 +181,7 @@
   padding: 1.25rem;
 }
 
-.tgv-form-input {
+.gm-form-input {
   flex: 1;
   border: 1.5px solid #e5e7eb;
   border-radius: 8px;
@@ -192,11 +193,11 @@
   transition: border-color 0.2s;
 }
 
-.tgv-form-input:focus {
+.gm-form-input:focus {
   border-color: #1e5266;
 }
 
-.tgv-form-error {
+.gm-form-error {
   color: #dc2626;
   font-size: 0.82rem;
   margin: 0;
@@ -205,13 +206,13 @@
 
 /* ── Members grid ──────────────────────────────────────────────── */
 
-.tgv-members-grid {
+.gm-members-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.25rem;
 }
 
-.tgv-members-empty {
+.gm-members-empty {
   padding: 2rem 0;
   color: #6b7280;
   font-size: 0.95rem;
@@ -221,16 +222,16 @@
    Progress section
    ═══════════════════════════════════════════════════════════════ */
 
-.tgv-progress-section {
+.gm-progress-section {
   padding: 2.5rem 3.5rem;
   background: #f5f7f5;
 }
 
-.tgv-progress-section .tgv-section-title {
+.gm-progress-section .gm-section-title {
   margin-bottom: 1.5rem;
 }
 
-.tgv-empty-text {
+.gm-empty-text {
   color: #6b7280;
   font-size: 0.95rem;
   margin: 0;
@@ -238,20 +239,20 @@
 
 /* ── Table ─────────────────────────────────────────────────────── */
 
-.tgv-table-wrapper {
+.gm-table-wrapper {
   overflow-x: auto;
   border-radius: 12px;
   border: 1px solid #e5e7eb;
   background: white;
 }
 
-.tgv-table {
+.gm-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-.tgv-th {
+.gm-th {
   background: #f8fafc;
   color: #374151;
   font-weight: 700;
@@ -264,31 +265,31 @@
   white-space: nowrap;
 }
 
-.tgv-th--student { min-width: 220px; }
-.tgv-th--course  { min-width: 160px; }
+.gm-th--student { min-width: 220px; }
+.gm-th--course  { min-width: 160px; }
 
-.tgv-row {
+.gm-row {
   border-bottom: 1px solid #f1f5f9;
   transition: background 0.15s;
 }
 
-.tgv-row:last-child { border-bottom: none; }
-.tgv-row:hover      { background: #f8fafc; }
+.gm-row:last-child { border-bottom: none; }
+.gm-row:hover      { background: #f8fafc; }
 
-.tgv-td {
+.gm-td {
   padding: 0.85rem 1rem;
   vertical-align: middle;
 }
 
 /* ── Student cell ──────────────────────────────────────────────── */
 
-.tgv-student-info {
+.gm-student-info {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.tgv-avatar {
+.gm-avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -296,7 +297,7 @@
   flex-shrink: 0;
 }
 
-.tgv-avatar-placeholder {
+.gm-avatar-placeholder {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -310,19 +311,12 @@
   flex-shrink: 0;
 }
 
-.tgv-student-name {
-  font-weight: 600;
-  color: #1a2e1d;
-}
-
-.tgv-student-email {
-  font-size: 0.78rem;
-  color: #6b7280;
-}
+.gm-student-name  { font-weight: 600; color: #1a2e1d; }
+.gm-student-email { font-size: 0.78rem; color: #6b7280; }
 
 /* ── Progress cell ─────────────────────────────────────────────── */
 
-.tgv-progress-track {
+.gm-progress-track {
   height: 8px;
   background: #e5e7eb;
   border-radius: 4px;
@@ -330,26 +324,26 @@
   margin-bottom: 0.35rem;
 }
 
-.tgv-progress-fill {
+.gm-progress-fill {
   height: 100%;
   background: linear-gradient(90deg, #2f6f3a, #3f8a4a);
   border-radius: 4px;
   transition: width 0.3s ease;
 }
 
-.tgv-progress-labels {
+.gm-progress-labels {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.tgv-progress-pct {
+.gm-progress-pct {
   font-size: 0.8rem;
   font-weight: 600;
   color: #374151;
 }
 
-.tgv-badge-complete {
+.gm-badge-complete {
   font-size: 0.7rem;
   font-weight: 700;
   background: #dcfce7;
@@ -363,50 +357,50 @@
    ═══════════════════════════════════════════════════════════════ */
 
 @media (max-width: 768px) {
-  .tgv-hero {
+  .gm-hero {
     flex-direction: column;
     padding: 2rem 1.5rem;
   }
 
-  .tgv-group-name {
+  .gm-group-name {
     font-size: 1.6rem;
   }
 
-  .tgv-management-section,
-  .tgv-progress-section {
+  .gm-management-section,
+  .gm-progress-section {
     padding: 1.5rem;
   }
 
-  .tgv-section-header {
+  .gm-section-header {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .tgv-form {
+  .gm-form {
     flex-direction: column;
   }
 
-  .tgv-members-grid {
+  .gm-members-grid {
     grid-template-columns: 1fr;
   }
 
-  .tgv-th,
-  .tgv-td {
+  .gm-th,
+  .gm-td {
     padding: 0.75rem;
   }
 }
 
 @media (max-width: 480px) {
-  .tgv-stats {
+  .gm-stats {
     width: 100%;
     justify-content: flex-start;
   }
 
-  .tgv-action-btns {
+  .gm-action-btns {
     width: 100%;
   }
 
-  .tgv-btn {
+  .gm-btn {
     flex: 1;
     text-align: center;
   }
