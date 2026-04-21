@@ -6,7 +6,8 @@ import { getTokenPayload } from "../utils/getTokenPayload.js";
 
 export async function groupCatalogLoader({ params }) {
   if (!getToken()) return null;
-  if (!getTokenPayload().role != "admin") return redirect("/dashboard");
+  const role = getTokenPayload().role;
+  if (role !== "admin" && role !== "teacher") return redirect("/dashboard");
 
   const groupId = Number(params.id);
   const [allCourses, groupCourses] = await Promise.all([

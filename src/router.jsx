@@ -27,6 +27,7 @@ import { groupLoader } from "./loaders/groupLoader.js";
 import { groupCatalogLoader } from "./loaders/groupCatalogLoader.js";
 import { teacherLoader } from "./loaders/teacherLoader.js";
 import { teacherGroupLoader } from "./loaders/teacherGroupLoader.js";
+import { teacherGroupCatalogLoader } from "./loaders/teacherGroupCatalogLoader.js";
 import { diagnosticLoader } from "./loaders/diagnosticLoader.js";
 
 const router = createBrowserRouter([
@@ -131,12 +132,23 @@ const router = createBrowserRouter([
         path: "teacher/groups/:id",
         element: (
           <ProtectedRoute>
-            <RoleRoute allowedRoles={["teacher", "admin"]}>
+            <RoleRoute allowedRoles={["teacher"]}>
               <TeacherGroupView />
             </RoleRoute>
           </ProtectedRoute>
         ),
         loader: teacherGroupLoader,
+      },
+      {
+        path: "teacher/groups/:id/assign-course",
+        element: (
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["teacher"]}>
+              <GroupCatalog />
+            </RoleRoute>
+          </ProtectedRoute>
+        ),
+        loader: teacherGroupCatalogLoader,
       },
     ],
   },

@@ -38,7 +38,7 @@ router.get("/profile", requireAuth, async (req, res) => {
 router.get(
   "/by-email/:email",
   requireAuth,
-  requireRole("admin"),
+  requireRole("admin", "teacher"),
   async (req, res) => {
     try {
       const result = await pool.query(

@@ -5,14 +5,46 @@ import { requireRole } from "../middleware/requireRole.js";
 
 const router = Router();
 
-// POST / — create a group (admin only)
-router.post("/", requireAuth, requireRole("admin"), async (req, res) => {
+// Returns true if the user owns the group OR is an admin.
+// Teachers can only modify groups they created.
+async function verifyGroupOwnership(groupId, userId, role) {
+  if (role === "admin") return true;
+  const result = await pool.query(
+    "SELECT id FROM groups WHERE id = $1 AND created_by = $2",
+    [groupId, userId],
+  );
+  return result.rows.length > 0;
+}
+
+// POST / — create a group (admin or teacher)
+// Admin must send organizationId in the body.
+// Teacher's org is resolved server-side from their membership.
+router.post("/", requireAuth, requireRole("admin", "teacher"), async (req, res) => {
   const { name, organizationId } = req.body;
 
   try {
+    let orgId = organizationId;
+
+    if (req.user.role === "teacher") {
+      const orgResult = await pool.query(
+        `SELECT organization_id FROM organization_members WHERE user_id = $1 LIMIT 1`,
+        [req.user.id],
+      );
+      if (orgResult.rows.length === 0) {
+        return res
+          .status(400)
+          .json({ message: "No perteneces a ninguna organización" });
+      }
+      orgId = orgResult.rows[0].organization_id;
+    }
+
+    if (!orgId) {
+      return res.status(400).json({ message: "organizationId requerido" });
+    }
+
     const result = await pool.query(
       "INSERT INTO groups (name, organization_id, created_by) VALUES ($1, $2, $3) RETURNING *",
-      [name, organizationId, req.user.id],
+      [name, orgId, req.user.id],
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
@@ -40,14 +72,13 @@ router.get("/organization/:orgId", requireAuth, async (req, res) => {
   }
 });
 
-// GET /my-teacher-groups — groups in the teacher's organization
+// GET /my-teacher-groups — only groups this teacher created
 router.get(
   "/my-teacher-groups",
   requireAuth,
   requireRole("teacher"),
   async (req, res) => {
     try {
-      // Find which organization this teacher belongs to
       const orgResult = await pool.query(
         `SELECT organization_id FROM organization_members WHERE user_id = $1 LIMIT 1`,
         [req.user.id],
@@ -63,10 +94,10 @@ router.get(
         `SELECT g.*, COUNT(gm.user_id)::integer AS total_members
          FROM groups g
          LEFT JOIN group_members gm ON gm.group_id = g.id
-         WHERE g.organization_id = $1
+         WHERE g.organization_id = $1 AND g.created_by = $2
          GROUP BY g.id
          ORDER BY g.created_at DESC`,
-        [orgId],
+        [orgId, req.user.id],
       );
       res.json(result.rows);
     } catch (err) {
@@ -76,21 +107,28 @@ router.get(
   },
 );
 
-// POST /:groupId/members — add a student to a group (admin only)
+// POST /:groupId/members — add a student (admin or group owner)
 router.post(
   "/:groupId/members",
   requireAuth,
-  requireRole("admin"),
+  requireRole("admin", "teacher"),
   async (req, res) => {
     const { userId } = req.body;
+    const groupId = req.params.groupId;
+
     try {
+      const owns = await verifyGroupOwnership(groupId, req.user.id, req.user.role);
+      if (!owns) {
+        return res.status(403).json({ message: "No tienes permiso para modificar este grupo" });
+      }
+
       await pool.query(
         "INSERT INTO group_members (group_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING",
-        [req.params.groupId, userId],
+        [groupId, userId],
       );
       const courses = await pool.query(
         "SELECT course_id FROM group_courses WHERE group_id = $1",
-        [req.params.groupId],
+        [groupId],
       );
 
       for (const { course_id } of courses.rows) {
@@ -109,40 +147,57 @@ router.post(
   },
 );
 
+// DELETE /:groupId/members — remove a student (admin or group owner)
 router.delete(
   "/:groupId/members",
   requireAuth,
-  requireRole("admin"),
+  requireRole("admin", "teacher"),
   async (req, res) => {
     const { userId } = req.body;
+    const groupId = req.params.groupId;
+
     try {
+      const owns = await verifyGroupOwnership(groupId, req.user.id, req.user.role);
+      if (!owns) {
+        return res.status(403).json({ message: "No tienes permiso para modificar este grupo" });
+      }
+
       const deletedUser = await pool.query(
         "DELETE FROM group_members WHERE user_id = $1 AND group_id = $2 RETURNING *",
-        [userId, req.params.groupId],
+        [userId, groupId],
       );
-
       res.json(deletedUser.rows);
-    } catch (err) {}
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al expulsar alumno" });
+    }
   },
 );
 
-// POST /:groupId/courses — assign a course to a group (admin only)
+// POST /:groupId/courses — assign a course (admin or group owner)
 router.post(
   "/:groupId/courses",
   requireAuth,
-  requireRole("admin"),
+  requireRole("admin", "teacher"),
   async (req, res) => {
     const { courseId } = req.body;
+    const groupId = req.params.groupId;
+
     try {
+      const owns = await verifyGroupOwnership(groupId, req.user.id, req.user.role);
+      if (!owns) {
+        return res.status(403).json({ message: "No tienes permiso para modificar este grupo" });
+      }
+
       await pool.query(
         `INSERT INTO group_courses (group_id, course_id)
          VALUES ($1, $2) ON CONFLICT DO NOTHING`,
-        [req.params.groupId, courseId],
+        [groupId, courseId],
       );
 
       const members = await pool.query(
         "SELECT user_id FROM group_members WHERE group_id = $1",
-        [req.params.groupId],
+        [groupId],
       );
 
       for (const { user_id } of members.rows) {

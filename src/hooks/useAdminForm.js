@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { createGroup } from "../api/groups";
-export function useAdminForm(orgId) {
+export function useAdminForm(orgId = null) {
   const [showForm, setShowForm] = useState(false);
   const [groupName, setGroupName] = useState("");
   const navigate = useNavigate();

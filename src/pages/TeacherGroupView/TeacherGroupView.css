@@ -1,11 +1,16 @@
-/* ─── Hero ─── */
+/* ═══════════════════════════════════════════════════════════════
+   TeacherGroupView — palette: teal (#1e5266 / #256980)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Hero ──────────────────────────────────────────────────────── */
+
 .tgv-hero {
-  background: linear-gradient(135deg, #1e5266, #256980);
-  color: white;
-  padding: 3rem 2rem 2.5rem;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  padding: 2.5rem 3.5rem;
+  background: linear-gradient(135deg, #1a3a4a 0%, #1e5266 60%, #256980 100%);
+  color: white;
   gap: 2rem;
 }
 
@@ -16,84 +21,223 @@
 }
 
 .tgv-back-btn {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
+  color: rgba(255, 255, 255, 0.8);
   font-size: 0.85rem;
   font-weight: 600;
+  font-family: inherit;
   padding: 0.4rem 0.9rem;
   border-radius: 6px;
   cursor: pointer;
-  font-family: inherit;
-  transition: background 0.2s;
   align-self: flex-start;
   margin-bottom: 0.5rem;
+  transition: background 0.2s, color 0.2s;
 }
 
 .tgv-back-btn:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
 }
 
 .tgv-label {
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .tgv-group-name {
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 800;
   margin: 0;
-  color: white;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-/* ─── Stats ─── */
+/* ── Stats ─────────────────────────────────────────────────────── */
+
 .tgv-stats {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   flex-shrink: 0;
 }
 
 .tgv-stat-card {
   background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
-  padding: 1rem 1.5rem;
+  padding: 1.25rem 1.75rem;
   text-align: center;
-  min-width: 80px;
+  min-width: 100px;
+  backdrop-filter: blur(4px);
 }
 
 .tgv-stat-number {
   display: block;
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
+  margin-bottom: 0.35rem;
 }
 
 .tgv-stat-label {
-  display: block;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.7);
-  margin-top: 0.25rem;
 }
 
-/* ─── Content ─── */
-.tgv-content {
-  padding: 2rem;
-  max-width: 1100px;
-  margin: 0 auto;
+/* ── Shared section title ──────────────────────────────────────── */
+
+.tgv-section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a2e1d;
+  margin: 0;
 }
 
-.tgv-empty {
+/* ═══════════════════════════════════════════════════════════════
+   Member management section
+   ═══════════════════════════════════════════════════════════════ */
+
+.tgv-management-section {
+  padding: 2.5rem 3.5rem;
+  background: #f5f7f5;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tgv-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── Action buttons ────────────────────────────────────────────── */
+
+.tgv-action-btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tgv-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+.tgv-btn:active {
+  transform: scale(0.98);
+}
+
+.tgv-btn--primary {
+  background: #1e5266;
+  color: white;
+}
+
+.tgv-btn--primary:hover {
+  background: #174055;
+}
+
+.tgv-btn--primary:disabled {
+  background: #93b4bf;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.tgv-btn--secondary {
+  background: white;
+  color: #1e5266;
+  border: 1.5px solid #1e5266;
+}
+
+.tgv-btn--secondary:hover {
+  background: #f0f7fa;
+}
+
+/* ── Add member form ───────────────────────────────────────────── */
+
+.tgv-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.tgv-form-input {
+  flex: 1;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.tgv-form-input:focus {
+  border-color: #1e5266;
+}
+
+.tgv-form-error {
+  color: #dc2626;
+  font-size: 0.82rem;
+  margin: 0;
+  align-self: center;
+}
+
+/* ── Members grid ──────────────────────────────────────────────── */
+
+.tgv-members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.tgv-members-empty {
+  padding: 2rem 0;
   color: #6b7280;
   font-size: 0.95rem;
-  margin-top: 2rem;
-  text-align: center;
 }
 
-/* ─── Table ─── */
+/* ═══════════════════════════════════════════════════════════════
+   Progress section
+   ═══════════════════════════════════════════════════════════════ */
+
+.tgv-progress-section {
+  padding: 2.5rem 3.5rem;
+  background: #f5f7f5;
+}
+
+.tgv-progress-section .tgv-section-title {
+  margin-bottom: 1.5rem;
+}
+
+.tgv-empty-text {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ── Table ─────────────────────────────────────────────────────── */
+
 .tgv-table-wrapper {
   overflow-x: auto;
   border-radius: 12px;
@@ -120,33 +264,24 @@
   white-space: nowrap;
 }
 
-.tgv-th--student {
-  min-width: 220px;
-}
-
-.tgv-th--course {
-  min-width: 160px;
-}
+.tgv-th--student { min-width: 220px; }
+.tgv-th--course  { min-width: 160px; }
 
 .tgv-row {
   border-bottom: 1px solid #f1f5f9;
   transition: background 0.15s;
 }
 
-.tgv-row:last-child {
-  border-bottom: none;
-}
-
-.tgv-row:hover {
-  background: #f8fafc;
-}
+.tgv-row:last-child { border-bottom: none; }
+.tgv-row:hover      { background: #f8fafc; }
 
 .tgv-td {
   padding: 0.85rem 1rem;
   vertical-align: middle;
 }
 
-/* ─── Student cell ─── */
+/* ── Student cell ──────────────────────────────────────────────── */
+
 .tgv-student-info {
   display: flex;
   align-items: center;
@@ -185,8 +320,9 @@
   color: #6b7280;
 }
 
-/* ─── Progress cell ─── */
-.tgv-progress-bar-container {
+/* ── Progress cell ─────────────────────────────────────────────── */
+
+.tgv-progress-track {
   height: 8px;
   background: #e5e7eb;
   border-radius: 4px;
@@ -194,7 +330,7 @@
   margin-bottom: 0.35rem;
 }
 
-.tgv-progress-bar-fill {
+.tgv-progress-fill {
   height: 100%;
   background: linear-gradient(90deg, #2f6f3a, #3f8a4a);
   border-radius: 4px;
@@ -222,22 +358,56 @@
   border-radius: 999px;
 }
 
-/* ─── Responsive ─── */
+/* ═══════════════════════════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════════════════════════ */
+
 @media (max-width: 768px) {
   .tgv-hero {
     flex-direction: column;
-    padding: 2rem 1.25rem 1.75rem;
+    padding: 2rem 1.5rem;
   }
 
   .tgv-group-name {
     font-size: 1.6rem;
   }
 
-  .tgv-content {
-    padding: 1.25rem 1rem;
+  .tgv-management-section,
+  .tgv-progress-section {
+    padding: 1.5rem;
   }
 
-  .tgv-th, .tgv-td {
-    padding: 0.75rem 0.75rem;
+  .tgv-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tgv-form {
+    flex-direction: column;
+  }
+
+  .tgv-members-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tgv-th,
+  .tgv-td {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tgv-stats {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .tgv-action-btns {
+    width: 100%;
+  }
+
+  .tgv-btn {
+    flex: 1;
+    text-align: center;
   }
 }

@@ -1,22 +1,30 @@
 import "./TeacherGroupView.css";
 import { useLoaderData, useNavigate } from "react-router";
+import { useGroupForm } from "../../hooks/useGroupForm";
+import { MemberCard } from "../../components/MemberCard/MemberCard";
 
 function ProgressBar({ progress }) {
   return (
-    <div className="tgv-progress-bar-container">
-      <div
-        className="tgv-progress-bar-fill"
-        style={{ width: `${progress}%` }}
-      />
+    <div className="tgv-progress-track">
+      <div className="tgv-progress-fill" style={{ width: `${progress}%` }} />
     </div>
   );
 }
 
 export function TeacherGroupView() {
-  const { group, students } = useLoaderData();
+  const { group, students, members } = useLoaderData();
+  const {
+    showUserForm,
+    setShowUserForm,
+    handleAddUser,
+    handleKickUser,
+    newEmail,
+    setNewEmail,
+    formError,
+    isLoading,
+  } = useGroupForm(group.id);
   const navigate = useNavigate();
 
-  // Collect unique course names from the first student (all students share the same courses)
   const courseNames =
     students.length > 0
       ? students[0].enrollments.map((e) => e.courseTitle)
@@ -24,17 +32,18 @@ export function TeacherGroupView() {
 
   return (
     <>
+      {/* ── Hero ─────────────────────────────────────────────────── */}
       <section className="tgv-hero">
         <div className="tgv-hero-text">
           <button className="tgv-back-btn" onClick={() => navigate("/teacher")}>
             ← Volver a mis grupos
           </button>
-          <span className="tgv-label">Seguimiento de alumnos</span>
+          <span className="tgv-label">Administración del grupo</span>
           <h1 className="tgv-group-name">{group.name}</h1>
         </div>
         <div className="tgv-stats">
           <div className="tgv-stat-card">
-            <span className="tgv-stat-number">{students.length}</span>
+            <span className="tgv-stat-number">{members.length}</span>
             <span className="tgv-stat-label">Alumnos</span>
           </div>
           <div className="tgv-stat-card">
@@ -44,13 +53,85 @@ export function TeacherGroupView() {
         </div>
       </section>
 
-      <section className="tgv-content">
+      {/* ── Member management ────────────────────────────────────── */}
+      <section className="tgv-management-section">
+        <div className="tgv-section-header">
+          <h2 className="tgv-section-title">
+            {members.length > 0
+              ? `${members.length} alumno${members.length !== 1 ? "s" : ""} en el grupo`
+              : "Sin alumnos aún"}
+          </h2>
+          <div className="tgv-action-btns">
+            <button
+              className="tgv-btn tgv-btn--primary"
+              onClick={() => setShowUserForm(!showUserForm)}
+            >
+              {showUserForm ? "Cancelar" : "+ Agregar alumno"}
+            </button>
+            <button
+              className="tgv-btn tgv-btn--secondary"
+              onClick={() =>
+                navigate(`/teacher/groups/${group.id}/assign-course`)
+              }
+            >
+              + Asignar curso
+            </button>
+          </div>
+        </div>
+
+        {showUserForm && (
+          <form
+            className="tgv-form"
+            onSubmit={(e) => handleAddUser(e, () => navigate(0))}
+          >
+            <input
+              className="tgv-form-input"
+              type="text"
+              placeholder="Correo electrónico del alumno"
+              value={newEmail}
+              name="email"
+              onChange={(e) => setNewEmail(e.target.value)}
+            />
+            {formError && <p className="tgv-form-error">{formError}</p>}
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="tgv-btn tgv-btn--primary"
+            >
+              {isLoading ? "Agregando..." : "Agregar alumno"}
+            </button>
+          </form>
+        )}
+
+        {members.length > 0 ? (
+          <div className="tgv-members-grid">
+            {members.map((member) => (
+              <MemberCard
+                key={member.id}
+                member={member}
+                onClick={() =>
+                  handleKickUser(() => navigate(0), group.id, member.id)
+                }
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="tgv-members-empty">
+            <p>Agrega alumnos para comenzar.</p>
+          </div>
+        )}
+      </section>
+
+      {/* ── Progress table ────────────────────────────────────────── */}
+      <section className="tgv-progress-section">
+        <h2 className="tgv-section-title">Progreso del grupo</h2>
+
         {students.length === 0 ? (
-          <p className="tgv-empty">
+          <p className="tgv-empty-text">
             No hay alumnos en este grupo todavía.
           </p>
         ) : courseNames.length === 0 ? (
-          <p className="tgv-empty">
+          <p className="tgv-empty-text">
             No hay cursos asignados a este grupo todavía.
           </p>
         ) : (
@@ -84,12 +165,17 @@ export function TeacherGroupView() {
                         )}
                         <div>
                           <div className="tgv-student-name">{student.name}</div>
-                          <div className="tgv-student-email">{student.email}</div>
+                          <div className="tgv-student-email">
+                            {student.email}
+                          </div>
                         </div>
                       </div>
                     </td>
                     {student.enrollments.map((enrollment) => (
-                      <td key={enrollment.courseId} className="tgv-td tgv-td--progress">
+                      <td
+                        key={enrollment.courseId}
+                        className="tgv-td tgv-td--progress"
+                      >
                         <ProgressBar progress={enrollment.progress} />
                         <div className="tgv-progress-labels">
                           <span className="tgv-progress-pct">

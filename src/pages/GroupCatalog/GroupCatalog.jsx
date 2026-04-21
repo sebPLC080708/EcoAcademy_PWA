@@ -26,7 +26,7 @@ export function GroupCatalog() {
           return (
             <div key={course.id} className="group-catalog-card">
               <img
-                src={course.image_url}
+                src={course.imageUrl}
                 alt={course.title}
                 className="group-catalog-img"
               />

@@ -21,6 +21,7 @@ export function useGroupForm(groupId) {
     setFormError(null);
     try {
       const user = await getUserByEmail(newEmail);
+      console.log(user);
       await joinUserToGroup(groupId, user.id);
       setNewEmail("");
       setShowUserForm(false);
