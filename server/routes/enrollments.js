@@ -125,7 +125,7 @@ router.get("/", requireAuth, async (req, res) => {
        FROM enrollments e
        JOIN courses c ON c.id = e.course_id
        LEFT JOIN course_lessons cl ON cl.course_id = c.id
-       WHERE e.user_id = $1
+       WHERE e.user_id = $1 AND c.is_published = true
        GROUP BY c.id, e.progress, e.completed, e.enrolled_at
        ORDER BY c.id ASC`,
       [req.user.id],

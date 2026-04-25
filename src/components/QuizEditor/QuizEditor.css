@@ -1,0 +1,173 @@
+.QuizEditor-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tarjeta de pregunta */
+.QuizEditor-quesiton-card {
+  background: #f8fafc;
+  border: 1px solid var(--color-light);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Input del enunciado */
+.question-card-text-area input {
+  width: 100%;
+  font-size: 0.9375rem;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  color: #1f2937;
+  border: none;
+  border-bottom: 2px solid var(--color-light);
+  background: transparent;
+  outline: none;
+  padding: 4px 0;
+  transition: border-color 0.15s;
+}
+
+.question-card-text-area input:focus {
+  border-bottom-color: var(--color-secondary);
+}
+
+.question-card-text-area input::placeholder {
+  color: var(--color-light-gray);
+  font-weight: 400;
+}
+
+/* Lista de opciones */
+.question-card-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Fila de una opción: radio + input + botón borrar */
+.question-card-radio-btn-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.question-card-radio-btn-container input[type="radio"] {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.question-card-radio-btn-container input[type="text"] {
+  flex: 1;
+  font-size: 0.875rem;
+  font-family: var(--font-primary);
+  color: #374151;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  background: transparent;
+  outline: none;
+  padding: 2px 0;
+  transition: border-color 0.15s;
+}
+
+.question-card-radio-btn-container input[type="text"]:focus {
+  border-bottom-color: var(--color-secondary);
+}
+
+.question-card-btn-delete-option {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.question-card-btn-delete-option:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* Botones al pie de cada tarjeta */
+.question-card-btn-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.question-card-btn-add-option {
+  font-size: 0.8rem;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  color: var(--color-secondary);
+  background: none;
+  border: 1px solid var(--color-secondary);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.question-card-btn-add-option:hover {
+  background: var(--color-secondary);
+  color: #fff;
+}
+
+.question-card-btn-delete-question {
+  font-size: 0.8rem;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  color: #dc2626;
+  background: none;
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.question-card-btn-delete-question:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+/* "Agregar pregunta" — empuja hacia la derecha */
+.question-card-btn-add-question {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-accent);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.question-card-btn-add-question:hover {
+  background: #2a5e32;
+}
+
+@media (max-width: 480px) {
+  .question-card-btn-container {
+    gap: 6px;
+  }
+
+  .question-card-btn-add-question {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+}

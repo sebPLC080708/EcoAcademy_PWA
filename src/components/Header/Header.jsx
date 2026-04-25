@@ -1,6 +1,6 @@
 import "./Header.css";
 import { Link, useMatches } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import logo from "../../assets/images/logo_horizontal_blanco.svg";
 import logoCurso from "../../assets/images/logo_ind.png";
@@ -19,6 +19,8 @@ function Header() {
 
   const { isAuthenticated, user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [roleMenuOpen, setRoleMenuOpen] = useState(false);
+  const roleMenuRef = useRef(null);
 
   useEffect(() => {
     document.title = courseTitle
@@ -28,15 +30,35 @@ function Header() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setRoleMenuOpen(false);
   }, [matches]);
 
   useEffect(() => {
     function handleKeyDown(e) {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setRoleMenuOpen(false);
+      }
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!roleMenuOpen) return;
+    function handleClickOutside(e) {
+      if (roleMenuRef.current && !roleMenuRef.current.contains(e.target)) {
+        setRoleMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [roleMenuOpen]);
+
+  const isPrivileged = user?.role === "admin" || user?.role === "teacher";
+  const panelLabel =
+    user?.role === "admin" ? "Panel de administrador" : "Mis grupos";
+  const panelPath = user?.role === "admin" ? "/admin" : "/teacher";
 
   return (
     <header className="header">
@@ -71,15 +93,54 @@ function Header() {
               <Link to="/catalog" className="nav-link">
                 Catálogo
               </Link>
-              {user.role === "admin" && (
-                <Link to="/admin" className="nav-link">
-                  Panel admin
-                </Link>
-              )}
-              {user.role === "teacher" && (
-                <Link to="/teacher" className="nav-link">
-                  Mis grupos
-                </Link>
+              {isPrivileged && (
+                <div className="nav-role-wrapper" ref={roleMenuRef}>
+                  <button
+                    className="nav-link nav-role-btn"
+                    onClick={() => setRoleMenuOpen((prev) => !prev)}
+                    aria-expanded={roleMenuOpen}
+                  >
+                    {panelLabel}
+                    <span
+                      className={`nav-role-arrow${roleMenuOpen ? " nav-role-arrow--open" : ""}`}
+                    >
+                      ▾
+                    </span>
+                  </button>
+                  {roleMenuOpen && (
+                    <div className="nav-role-dropdown">
+                      <Link
+                        to={panelPath}
+                        className="nav-role-item"
+                        onClick={() => setRoleMenuOpen(false)}
+                      >
+                        {panelLabel}
+                      </Link>
+                      <div className="nav-role-divider" />
+                      <Link
+                        to="/lessons/new"
+                        className="nav-role-item"
+                        onClick={() => setRoleMenuOpen(false)}
+                      >
+                        Nueva lección
+                      </Link>
+                      <Link
+                        to="/courses/new"
+                        className="nav-role-item"
+                        onClick={() => setRoleMenuOpen(false)}
+                      >
+                        Nuevo curso
+                      </Link>
+                      <Link
+                        to="/my-content"
+                        className="nav-role-item"
+                        onClick={() => setRoleMenuOpen(false)}
+                      >
+                        Mis contenidos
+                      </Link>
+                    </div>
+                  )}
+                </div>
               )}
               <button onClick={logout} className="nav-link">
                 Salir
@@ -109,7 +170,10 @@ function Header() {
           <nav className="nav-mobile">
             {isAuthenticated ? (
               <>
-                <Link to="/profile" className="nav-mobile-link">
+                <Link
+                  to="/profile"
+                  className="nav-mobile-link nav-mobile-link--name"
+                >
                   Hola {user.name}
                 </Link>
                 <Link to="/dashboard" className="nav-mobile-link">
@@ -118,15 +182,28 @@ function Header() {
                 <Link to="/catalog" className="nav-mobile-link">
                   Catálogo
                 </Link>
-                {user.role === "admin" && (
-                  <Link to="/admin" className="nav-mobile-link">
-                    Panel de administración
-                  </Link>
-                )}
-                {user.role === "teacher" && (
-                  <Link to="/teacher" className="nav-mobile-link">
-                    Mis grupos
-                  </Link>
+                {isPrivileged && (
+                  <>
+                    <div className="nav-mobile-section">{panelLabel}</div>
+                    <Link
+                      to={panelPath}
+                      className="nav-mobile-link nav-mobile-link--sub"
+                    >
+                      {panelLabel}
+                    </Link>
+                    <Link
+                      to="/lessons/new"
+                      className="nav-mobile-link nav-mobile-link--sub"
+                    >
+                      Nueva lección
+                    </Link>
+                    <Link
+                      to="/courses/new"
+                      className="nav-mobile-link nav-mobile-link--sub"
+                    >
+                      Nuevo curso
+                    </Link>
+                  </>
                 )}
                 <button
                   onClick={() => {

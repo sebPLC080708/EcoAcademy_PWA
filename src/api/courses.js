@@ -16,15 +16,93 @@ export async function getCourseById(id) {
 }
 
 export async function getLessonsByCourseId(id) {
+  const res = await fetch(`${BASE_URL}/courses/${id}/lessons`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+    },
+  });
+  if (!res.ok)
+    throw new Response("Curso no encontrado", { status: res.status });
+  return res.json();
+}
+
+// Devuelve cursos propios
+export async function getMyCourses() {
+  const res = await fetch(`${BASE_URL}/courses/my`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok)
+    throw new Response("Error al cargar cursos", { status: res.status });
+  return res.json();
+}
+
+// Crear curso nuevo (devuelve el curso con su id)
+export async function createCourse(data) {
+  const res = await fetch(`${BASE_URL}/courses`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok)
+    throw new Response("Error al crear curso", { status: res.status });
+  return res.json();
+}
+
+// Toggle publicación
+export async function togglePublishCourse(id) {
+  const res = await fetch(`${BASE_URL}/courses/${id}/publish`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) throw new Response("Error al publicar", { status: res.status });
+  return res.json();
+}
+
+// Asignar lección al curso
+export async function addLessonToCourse(courseId, lessonId, numericOrder) {
+  const res = await fetch(`${BASE_URL}/courses/${courseId}/lessons`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ lessonId, numericOrder }),
+  });
+  if (!res.ok)
+    throw new Response("Error al agregar lección", { status: res.status });
+  return res.json();
+}
+
+// Quitar lección del curso
+export async function removeLessonFromCourse(courseId, lessonId) {
   const res = await fetch(
-    `${BASE_URL}/courses/${id}/lessons`,
+    `${BASE_URL}/courses/${courseId}/lessons/${lessonId}`,
     {
-      headers: {
-        Authorization: `Bearer ${getToken()}`,
-      },
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${getToken()}` },
     },
   );
   if (!res.ok)
-    throw new Response("Curso no encontrado", { status: res.status });
+    throw new Response("Error al quitar lección", { status: res.status });
+  return res.json();
+}
+
+// Reordenar lección
+export async function reorderLesson(courseId, lessonId, numericOrder) {
+  const res = await fetch(
+    `${BASE_URL}/courses/${courseId}/lessons/${lessonId}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${getToken()}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ numericOrder }),
+    },
+  );
+  if (!res.ok) throw new Response("Error al reordenar", { status: res.status });
   return res.json();
 }

@@ -1,0 +1,408 @@
+/* ═══════════════════════════════════════════
+   LAYOUT — dos columnas que llenan la pantalla
+   ═══════════════════════════════════════════ */
+
+.cb-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 64px); /* 64px = altura del Header */
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR IZQUIERDO — formulario del curso
+   ═══════════════════════════════════════════ */
+
+.cb-sidebar {
+  width: 360px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid var(--color-light);
+  /* Queda fija mientras se scrollea la biblioteca */
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-light) transparent;
+}
+
+.cb-sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Cabecera del sidebar */
+.cb-sidebar-header {
+  padding: 2rem 2rem 1.25rem;
+  background: linear-gradient(135deg, #1e5266 0%, #256980 100%);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cb-sidebar-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.35rem;
+}
+
+.cb-sidebar-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+/* Formulario */
+.cb-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 2rem;
+  overflow-y: auto;
+}
+
+/* InfoField ya tiene su propio CSS (border-bottom, padding 1rem 0).
+   Solo necesitamos que el form los organice bien. */
+
+/* Footer del formulario: hint + error + botón */
+.cb-form-footer {
+  padding: 1.25rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.cb-hint {
+  font-size: 0.8rem;
+  color: var(--color-light-gray);
+  line-height: 1.4;
+}
+
+.cb-form-error {
+  font-size: 0.82rem;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.cb-submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 0.9375rem;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+
+.cb-submit-btn:hover:not(:disabled) {
+  background: #2a5e32;
+}
+
+.cb-submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════
+   CONTENIDO DERECHO — curriculum + biblioteca
+   ═══════════════════════════════════════════ */
+
+.cb-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7f8;
+  min-width: 0;
+}
+
+/* Cabecera compartida de paneles */
+.cb-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-light);
+  background: #fff;
+}
+
+.cb-panel-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cb-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-light-gray);
+  background: #f0f4f5;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* Estado vacío */
+.cb-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--color-light-gray);
+}
+
+.cb-empty-icon {
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+.cb-empty p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.cb-empty a {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════════
+   ESTILO ESPECÍFICO PARA EL SELECT DE NIVEL
+   ═══════════════════════════════════════════ */
+
+/* Etiqueta para mantener consistencia con InfoField */
+.cb-field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-light-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.cb-select {
+  width: 100%;
+  padding: 0.75rem 0;
+  font-family: var(--font-primary);
+  font-size: 0.9375rem;
+  color: var(--color-secondary);
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-light);
+  border-radius: 0;
+  cursor: pointer;
+  appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  transition: border-color 0.2s ease;
+}
+
+.cb-select:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent);
+}
+
+.cb-select:hover {
+  border-bottom-color: var(--color-secondary);
+}
+
+.cb-select option {
+  background-color: #fff;
+  color: var(--color-secondary);
+  padding: 0.5rem;
+}
+
+/*  CURRICULUM */
+
+.cb-curriculum {
+  background: #fff;
+  border-bottom: 2px solid var(--color-light);
+}
+
+.cb-curriculum-list {
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Fila del curriculum: [número] [LessonItem flex-1] [↑↓✕] */
+.cb-curriculum-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Badge numérico de orden */
+.cb-curriculum-order {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* El LessonItem ocupa el espacio restante */
+.cb-curriculum-item {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Hace que el LessonItem dentro del curriculum no tenga hover/shadow */
+.cb-curriculum-item .lessonItem {
+  border-color: #e5e7eb;
+  box-shadow: none;
+  padding: 8px 12px;
+}
+
+.cb-curriculum-item .lessonItem:hover {
+  border-color: #e5e7eb;
+  box-shadow: none;
+}
+
+/* Controles ↑ ↓ ✕ */
+.cb-curriculum-controls {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cb-ctrl-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--color-light);
+  background: #fff;
+  color: var(--color-secondary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.cb-ctrl-btn:hover:not(:disabled) {
+  background: var(--color-secondary);
+  color: #fff;
+  border-color: var(--color-secondary);
+}
+
+.cb-ctrl-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cb-ctrl-btn--delete {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.cb-ctrl-btn--delete:hover:not(:disabled) {
+  background: #dc2626;
+  color: #fff;
+  border-color: #dc2626;
+}
+
+/* ═══════════════════════════════════════════
+   BIBLIOTECA
+   ═══════════════════════════════════════════ */
+
+.cb-library {
+  flex: 1;
+}
+
+.cb-library-list {
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .cb-sidebar {
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cb-layout {
+    flex-direction: column;
+    min-height: unset;
+  }
+
+  .cb-sidebar {
+    width: 100%;
+    position: static;
+    height: auto;
+    overflow-y: visible;
+    border-right: none;
+    border-bottom: 2px solid var(--color-light);
+  }
+
+  .cb-sidebar-inner {
+    height: auto;
+  }
+
+  .cb-content {
+    min-height: 60vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .cb-sidebar-header {
+    padding: 1.5rem 1.25rem 1rem;
+  }
+
+  .cb-form {
+    padding: 0 1.25rem;
+  }
+
+  .cb-curriculum-list,
+  .cb-library-list {
+    padding: 0.5rem 1rem;
+  }
+
+  .cb-curriculum-row {
+    gap: 6px;
+  }
+
+  .cb-ctrl-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+  }
+}

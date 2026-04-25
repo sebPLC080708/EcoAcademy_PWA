@@ -11,11 +11,14 @@ import Course from "./pages/Course/Course.jsx";
 import ErrorPage from "./pages/Error/ErrorPage.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
+import { MyContent } from "./pages/MyContent/MyContent.jsx";
 import { Diagnostic } from "./pages/Diagnostic/Diagnostic.jsx";
 import { Catalog } from "./pages/Catalog/Catalog.jsx";
 import { GroupManager } from "./pages/GroupManager/GroupManager.jsx";
 import { GroupCatalog } from "./pages/GroupCatalog/GroupCatalog.jsx";
 import { AdminPanel } from "./pages/AdminPanel/AdminPanel.jsx";
+import { CourseBuilder } from "./pages/CourseBuilder/CourseBuilder.jsx";
+import { LessonsForm } from "./pages/LessonsForm/LessonsForm.jsx";
 import { TeacherPanel } from "./pages/TeacherPanel/TeacherPanel.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
@@ -27,6 +30,8 @@ import { teacherLoader } from "./loaders/teacherLoader.js";
 import { teacherGroupCatalogLoader } from "./loaders/teacherGroupCatalogLoader.js";
 import { diagnosticLoader } from "./loaders/diagnosticLoader.js";
 import { groupManagerLoader } from "./loaders/groupManagerLoader.js";
+import { courseBuilderLoader } from "./loaders/courseBuilderLoader.js";
+import { myContentLoader } from "./loaders/myContentLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -119,12 +124,45 @@ const router = createBrowserRouter([
         path: "groups/:id/assign-course",
         element: (
           <ProtectedRoute>
-            <RoleRoute allowedRoles={["teacher", " admin"]}>
+            <RoleRoute allowedRoles={["teacher", "admin"]}>
               <GroupCatalog />
             </RoleRoute>
           </ProtectedRoute>
         ),
         loader: groupCatalogLoader,
+      },
+      {
+        path: "courses/new",
+        element: (
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["teacher", "admin"]}>
+              <CourseBuilder />
+            </RoleRoute>
+          </ProtectedRoute>
+        ),
+        loader: courseBuilderLoader,
+      },
+      {
+        path: "lessons/new",
+        element: (
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["teacher", "admin"]}>
+              <LessonsForm />
+            </RoleRoute>
+          </ProtectedRoute>
+        ),
+        loader: courseBuilderLoader,
+      },
+      {
+        path: "my-content",
+        element: (
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["teacher", "admin"]}>
+              <MyContent />
+            </RoleRoute>
+          </ProtectedRoute>
+        ),
+        loader: myContentLoader,
       },
     ],
   },

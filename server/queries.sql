@@ -86,7 +86,8 @@ CREATE TABLE lessons (
   category       VARCHAR(50) NOT NULL
                    CHECK (category IN ('lecture', 'video', 'quiz', 'resource', 'interactive')),
   lesson_content JSONB       NOT NULL,
-  created_at     TIMESTAMP   NOT NULL DEFAULT NOW()
+  created_at     TIMESTAMP   NOT NULL DEFAULT NOW(),
+  created_by INTEGER REFERENCES users(id)
 );
 
 -- Many-to-many: courses ↔ lessons (lessons are reusable across courses)

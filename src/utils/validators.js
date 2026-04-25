@@ -29,7 +29,14 @@ const validators = {
       : null,
 
   role: (value) =>
-    !(value === "alumno" || value === "docente") ? "Solo existen 2 roles" : null,
+    !(value === "alumno" || value === "docente")
+      ? "Solo existen 2 roles"
+      : null,
+
+  lessonTitle: (value) =>
+    value.length < 8 || multipleIncludes(value, specialCharacters)
+      ? "El titulo no puede tener menos de 8 caracteres y no debe contener caracteres especiales"
+      : null,
 };
 
 export default validators;
