@@ -10,6 +10,9 @@ function InfoField({
   error,
   onChange,
   ref,
+  disabled,
+  min,
+  max,
 }) {
   return (
     <div className="field-container">
@@ -23,6 +26,9 @@ function InfoField({
         required={true}
         onChange={onChange}
         ref={ref ? ref : null}
+        disabled={disabled ? disabled : false}
+        min={min ? min : null}
+        max={max ? max : null}
       />
       {error && <p className="error">{error}</p>}
     </div>

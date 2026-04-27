@@ -274,6 +274,11 @@
   min-width: 0;
 }
 
+/* En el curriculum el hint de preview se alinea al final */
+.cb-curriculum-item .lessonItem-preview-hint {
+  margin-left: auto;
+}
+
 /* Hace que el LessonItem dentro del curriculum no tenga hover/shadow */
 .cb-curriculum-item .lessonItem {
   border-color: #e5e7eb;

@@ -37,6 +37,12 @@ const validators = {
     value.length < 8 || multipleIncludes(value, specialCharacters)
       ? "El titulo no puede tener menos de 8 caracteres y no debe contener caracteres especiales"
       : null,
+
+  //Refers to course hours
+  hours: (value) =>
+    value < 0 || value > 100
+      ? "Un curso no puede durar menos de 1 hora o mas de 100 horas"
+      : null,
 };
 
 export default validators;

@@ -90,6 +90,35 @@
   transform: none;
 }
 
+/* ─── Estado previewable — zona info clickeable ─── */
+.lessonItem--previewable .lessonItem-info-container {
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  transition: background 0.15s;
+}
+
+.lessonItem--previewable .lessonItem-info-container:hover {
+  background: #f0fdf4;
+}
+
+.lessonItem-preview-hint {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--color-accent, #3f8a4a);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.lessonItem--previewable .lessonItem-info-container:hover .lessonItem-preview-hint {
+  opacity: 1;
+}
+
 @media (max-width: 480px) {
   .lessonItem {
     padding: 8px 10px;

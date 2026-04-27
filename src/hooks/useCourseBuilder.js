@@ -1,13 +1,16 @@
 import { createCourse, addLessonToCourse } from "../api/courses";
+import { useAuth } from "./useAuth";
 import { getTokenPayload } from "../utils/getTokenPayload";
 import { useNavigate } from "react-router";
 import { useState } from "react";
+import validators from "../utils/validators.js";
 
 export function useCourseBuilder() {
+  const { user } = useAuth();
   const [courseForm, setCourseForm] = useState({
     title: "",
     description: "",
-    author: "",
+    author: user.name,
     hours: "",
     level: "basico",
     category: "",
@@ -16,7 +19,22 @@ export function useCourseBuilder() {
   const [curriculum, setCurriculum] = useState([]); // array de lessons en orden
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
+  const [overlay, setOverlay] = useState(false);
+  const [currentLesson, setCurrentLesson] = useState({});
   const navigate = useNavigate();
+
+  // function validate(field, value) {
+  //   setError((prev) => {
+  //     const next = { ...prev };
+  //     const fieldError = validators[field]?.(value);
+  //     if (fieldError) {
+  //       next[field] = fieldError;
+  //     } else {
+  //       delete next[field];
+  //     }
+  //     return next;
+  //   });
+  // }
 
   function handleAddToCurriculum(lesson) {
     if (curriculum.some((item) => item.id === lesson.id)) return;
@@ -60,6 +78,7 @@ export function useCourseBuilder() {
 
   function handleCourseFormChange(field, value) {
     setCourseForm((prev) => ({ ...prev, [field]: value }));
+    // validate(field, value);
   }
 
   async function handleSubmit(e) {
@@ -83,6 +102,15 @@ export function useCourseBuilder() {
     }
   }
 
+  function handleShowLessonPreview(lesson) {
+    setCurrentLesson(lesson);
+    setOverlay(true);
+  }
+
+  function handleClosePreview() {
+    setOverlay(false);
+  }
+
   return {
     courseForm,
     curriculum,
@@ -94,5 +122,9 @@ export function useCourseBuilder() {
     handleMoveDown,
     handleSubmit,
     handleCourseFormChange,
+    overlay,
+    handleShowLessonPreview,
+    handleClosePreview,
+    currentLesson,
   };
 }
