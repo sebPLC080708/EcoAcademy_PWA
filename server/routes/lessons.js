@@ -5,6 +5,15 @@ import { requireRole } from "../middleware/requireRole.js";
 
 const router = Router();
 
+async function verifyLessonOwnership(lessonId, userId, role) {
+  if (role === "admin") return true;
+  const result = await pool.query(
+    "SELECT id FROM lessons WHERE id = $1 AND created_by = $2",
+    [lessonId, userId],
+  );
+  return result.rows.length > 0;
+}
+
 // POST /api/lessons — create a new lesson (admin or teacher)
 router.post(
   "/",
@@ -60,6 +69,36 @@ router.get(
     } catch (err) {
       console.error(err);
       res.status(500).json({ message: "Error al obtener lecciones" });
+    }
+  },
+);
+
+router.delete(
+  "/:lessonId",
+  requireAuth,
+  requireRole("admin", "teacher"),
+  async (req, res) => {
+    try {
+      if (
+        !(await verifyLessonOwnership(req.params.lessonId, req.user.id, req.user.role))
+      ) {
+        return res
+          .status(403)
+          .json({
+            message: "No tienes autorizacion para modificar esta leccion",
+          });
+      }
+      const result = await pool.query(
+        `DELETE FROM lessons WHERE id = $1 RETURNING *`,
+        [req.params.lessonId],
+      );
+      if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Lección no encontrada" });
+      }
+      res.json(result.rows[0]);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al borrar leccion" });
     }
   },
 );

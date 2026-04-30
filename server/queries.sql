@@ -204,6 +204,19 @@ CREATE TABLE diagnostic_results (
   UNIQUE (user_id, question_id)   -- cada alumno responde cada pregunta solo una vez
 );
 
+-- CONSTRAINTS ---------------------------------------------------------------------------------
+
+ALTER TABLE course_lessons
+ADD CONSTRAINT fk_course_lessons_lesson
+FOREIGN KEY (lesson_id)
+REFERENCES lessons(id)
+ON DELETE CASCADE;
+
+ALTER TABLE lesson_completions
+ADD CONSTRAINT fk_lesson_completions_lesson
+FOREIGN KEY (lesson_id)
+REFERENCES lessons(id)
+ON DELETE CASCADE;
 
 -- ─── 3. SEED DATA ────────────────────────────────────────────────────────────
 -- All INSERTs use ON CONFLICT … DO NOTHING so they are safe to re-run.

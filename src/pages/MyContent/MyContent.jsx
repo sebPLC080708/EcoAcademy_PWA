@@ -27,6 +27,7 @@ export function MyContent() {
     currentLesson,
     handleShowLessonPreview,
     handleClosePreview,
+    handleDeleteLesson,
   } = useMyContent(loaderCourses, loaderLessons);
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -179,6 +180,15 @@ export function MyContent() {
                     <span className="mc-lesson-title">
                       {lesson.lessonContent?.title ?? "Sin título"}
                     </span>
+                    <button
+                      className="mc-delete-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeleteLesson(lesson.id);
+                      }}
+                    >
+                      Borrar
+                    </button>
                     <span className="mc-lesson-date">
                       {new Date(lesson.created_at).toLocaleDateString("es-MX", {
                         day: "2-digit",

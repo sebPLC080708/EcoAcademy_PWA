@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { togglePublishCourse } from "../api/courses";
+import { deleteMyLesson } from "../api/lessons.js";
 
 export function useMyContent(loaderCourses, loaderLessons) {
   const [courses, setCourses] = useState(loaderCourses);
   const [overlay, setOverlay] = useState(false);
   const [currentLesson, setCurrentLesson] = useState({});
+  const navigate = useNavigate();
 
   async function handleTogglePublish(courseId) {
     const updated = await togglePublishCourse(courseId);
@@ -24,6 +27,15 @@ export function useMyContent(loaderCourses, loaderLessons) {
     setOverlay(false);
   }
 
+  async function handleDeleteLesson(id) {
+    try {
+      await deleteMyLesson(id);
+      navigate(0);
+    } catch (err) {
+      console.error("Error al borrar lección:", err);
+    }
+  }
+
   return {
     courses,
     handleTogglePublish,
@@ -31,5 +43,6 @@ export function useMyContent(loaderCourses, loaderLessons) {
     overlay,
     handleClosePreview,
     currentLesson,
+    handleDeleteLesson,
   };
 }

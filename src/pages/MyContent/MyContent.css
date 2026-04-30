@@ -404,6 +404,26 @@
   color: #94a3b8;
 }
 
+.mc-delete-btn {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-family: var(--font-primary, inherit);
+  font-weight: 600;
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.mc-delete-btn:hover {
+  background: #fca5a5;
+  border-color: #f87171;
+}
+
 /* ═══════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════ */

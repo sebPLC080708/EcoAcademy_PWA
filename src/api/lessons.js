@@ -34,3 +34,13 @@ export async function getMyLessons() {
     throw new Response("Error al cargar lecciones", { status: res.status });
   return res.json();
 }
+
+export async function deleteMyLesson(lessonId) {
+  const res = await fetch(`${BASE_URL}/lessons/${lessonId}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok)
+    throw new Response("Error al borrar leccion", { status: res.status });
+  return res.json();
+}
