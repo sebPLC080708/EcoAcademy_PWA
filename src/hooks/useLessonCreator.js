@@ -49,6 +49,7 @@ export function useLessonCreator(onCreated) {
   }
 
   async function handleCreateLesson() {
+    if (lessonTitle === "") return;
     setLoading(true);
     try {
       const data = {

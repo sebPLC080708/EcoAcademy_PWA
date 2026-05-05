@@ -25,7 +25,10 @@ export function QuizEditor({ questions, onChange }) {
           </div>
           <div className="question-card-option-list">
             {question.options.map((option, optionIndex) => (
-              <div className="question-card-radio-btn-container" key={optionIndex}>
+              <div
+                className="question-card-radio-btn-container"
+                key={optionIndex}
+              >
                 <input
                   type="radio"
                   name={`question-${index}-radio`}
@@ -41,6 +44,7 @@ export function QuizEditor({ questions, onChange }) {
                   }
                 />
                 <button
+                  type="button"
                   className="question-card-btn-delete-option"
                   onClick={() => handleDeleteOption(index, optionIndex)}
                 >
@@ -51,18 +55,21 @@ export function QuizEditor({ questions, onChange }) {
           </div>
           <div className="question-card-btn-container">
             <button
+              type="button"
               className="question-card-btn-add-option"
               onClick={() => handleAddOption(index)}
             >
               Agregar opcion a la pregunta
             </button>
             <button
+              type="button"
               className="question-card-btn-delete-question"
               onClick={() => handleDeleteQuestion(index)}
             >
               Borrar pregunta
             </button>
             <button
+              type="button"
               className="question-card-btn-add-question"
               onClick={handleAddQuestion}
             >

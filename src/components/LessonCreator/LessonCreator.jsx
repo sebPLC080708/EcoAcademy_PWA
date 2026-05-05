@@ -19,7 +19,11 @@ export function LessonCreator({ onCreated }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (category === "quiz" && rawContent.length === 0) {
+    if (
+      category === "quiz" &&
+      rawContent.length === 1 &&
+      rawContent[0].statement === ""
+    ) {
       return;
     }
     handleCreateLesson();

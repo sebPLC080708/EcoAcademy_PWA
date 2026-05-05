@@ -162,7 +162,7 @@ router.patch(
         });
       }
       const result = await pool.query(
-        `UPDATE courses SET is_published = NOT is_published WHERE id = $1 RETURNING *`,
+        `UPDATE courses SET is_published = NOT is_published, updated_at = NOW() WHERE id = $1 RETURNING *`,
         [req.params.id],
       );
       if (result.rows.length === 0) {

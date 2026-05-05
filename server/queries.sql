@@ -25,7 +25,6 @@ CREATE TABLE users (
   profile_img TEXT,
   user_type   VARCHAR(20) NOT NULL DEFAULT 'independent',
                 -- 'independent' | 'organizational'
-  is_active   BOOLEAN     NOT NULL DEFAULT true,
   created_at  TIMESTAMP   NOT NULL DEFAULT NOW(),
   has_taken_diagnostic BOOLEAN NOT NULL DEFAULT 'false'
 );
