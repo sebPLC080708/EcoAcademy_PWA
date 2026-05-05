@@ -1,9 +1,8 @@
-/* El formulario ocupa todo el panel que lo contiene */
+/* El formulario fluye naturalmente — el sidebar es quien controla el scroll */
 .lessonCreator-form {
   display: flex;
   flex-direction: column;
   gap: 0;
-  height: 100%;
 }
 
 /* El selector de categoría sigue el estilo de InfoField (borde inferior) */
@@ -42,9 +41,9 @@
 
 /* Área de contenido — cambia según categoría */
 .lessonCreator-content-area {
-  flex: 1;
   display: flex;
   flex-direction: column;
+  margin-bottom: 8px;
 }
 
 /* Textarea para lecturas */
@@ -97,14 +96,19 @@
   font-size: 0.875rem;
 }
 
-/* QuizEditor aparece directo aquí — hereda el espacio */
+/* QuizEditor fluye según sus preguntas */
 .lessonCreator-content-area .QuizEditor-section {
-  flex: 1;
+  width: 100%;
 }
 
-/* Footer del form — botón + error */
+/* Footer del form — sticky dentro del sidebar para que el botón
+   siempre sea visible al hacer scroll por un quiz/lecture largo */
 .lessonCreator-footer {
-  padding-top: 16px;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  z-index: 1;
+  padding: 14px 0 1.25rem;
   border-top: 1px solid #e5e7eb;
   margin-top: 16px;
   display: flex;

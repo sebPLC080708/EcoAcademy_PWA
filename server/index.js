@@ -1,4 +1,5 @@
 import express from "express";
+import { camelCaseMiddleware } from "./middleware/snakeToCamelParser.js";
 import cors from "cors";
 import dotenv from "dotenv";
 import { fileURLToPath } from "url";
@@ -23,6 +24,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
+app.use(camelCaseMiddleware);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/courses", courseRoutes);

@@ -40,6 +40,7 @@ export function useProfileForm(initialData) {
   function validateAll() {
     const newErrors = {};
     Object.keys(formData).forEach((field) => {
+      if (field === "profile_img") return;
       const error = validators[field]?.(formData[field]);
       if (error) newErrors[field] = error;
     });

@@ -50,18 +50,13 @@
   color: #fff;
 }
 
-/* El LessonCreator llena el cuerpo del sidebar */
+/* El cuerpo del sidebar desplaza su propio contenido.
+   No tiene scroll propio — el sidebar padre lo maneja. */
 .lf-sidebar-body {
   flex: 1;
-  padding: 0 2rem;
-  overflow-y: auto;
+  padding: 1.5rem 2rem 0;
   display: flex;
   flex-direction: column;
-}
-
-/* El form de LessonCreator hereda altura disponible */
-.lf-sidebar-body .lessonCreator-form {
-  flex: 1;
 }
 
 /* ═══════════════════════════════════════════
@@ -169,10 +164,6 @@
     border-bottom: 2px solid var(--color-light);
   }
 
-  .lf-sidebar-body {
-    overflow-y: visible;
-  }
-
   .lf-content {
     min-height: 50vh;
   }
@@ -184,7 +175,7 @@
   }
 
   .lf-sidebar-body {
-    padding: 0 1.25rem;
+    padding: 1.25rem 1.25rem 0;
   }
 
   .lf-content-header {
