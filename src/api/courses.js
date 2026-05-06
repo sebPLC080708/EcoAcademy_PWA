@@ -106,3 +106,16 @@ export async function reorderLesson(courseId, lessonId, numericOrder) {
   if (!res.ok) throw new Response("Error al reordenar", { status: res.status });
   return res.json();
 }
+
+export async function updateCourse(id, data) {
+  const res = await fetch(`${BASE_URL}/courses/${id}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Response("Error al modificar", { status: res.status });
+  return res.json();
+}

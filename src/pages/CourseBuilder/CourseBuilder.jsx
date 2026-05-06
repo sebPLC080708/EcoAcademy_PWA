@@ -1,4 +1,4 @@
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import { LessonItem } from "../../components/LessonItem/LessonItem.jsx";
 import { useCourseBuilder } from "../../hooks/useCourseBuilder";
 import { LessonPreview } from "../../components/LessonPreview/LessonPreview.jsx";
@@ -6,7 +6,12 @@ import "./CourseBuilder.css";
 import InfoField from "../../components/InfoField/InfoField.jsx";
 
 export function CourseBuilder() {
-  const { lessons } = useLoaderData();
+  const loaderData = useLoaderData();
+  const { lessons } = loaderData;
+  const initialCourse = loaderData.course ?? null;
+  const initialCurriculum = loaderData.curriculum ?? null;
+  const isEditing = !!initialCourse?.id;
+
   const {
     courseForm,
     curriculum,
@@ -22,7 +27,8 @@ export function CourseBuilder() {
     handleShowLessonPreview,
     handleClosePreview,
     currentLesson,
-  } = useCourseBuilder();
+  } = useCourseBuilder({ initialCourse, initialCurriculum });
+  const navigate = useNavigate();
 
   return (
     <>
@@ -30,8 +36,19 @@ export function CourseBuilder() {
         <section className="cb-sidebar">
           <div className="cb-sidebar-inner">
             <div className="cb-sidebar-header">
+              {isEditing && (
+                <button
+                  type="button"
+                  className="cb-back-btn"
+                  onClick={() => navigate("/my-content")}
+                >
+                  ← Mis contenidos
+                </button>
+              )}
               <p className="cb-sidebar-label">Constructor de cursos</p>
-              <h2 className="cb-sidebar-title">Nuevo curso</h2>
+              <h2 className="cb-sidebar-title">
+                {isEditing ? "Modificar curso" : "Nuevo curso"}
+              </h2>
             </div>
             <form className="cb-form" onSubmit={handleSubmit}>
               <InfoField
@@ -40,7 +57,9 @@ export function CourseBuilder() {
                 name={"title"}
                 id={"courseTitle"}
                 value={courseForm.title}
-                onChange={(e) => handleCourseFormChange("title", e.target.value)}
+                onChange={(e) =>
+                  handleCourseFormChange("title", e.target.value)
+                }
                 onBlur={null}
               />
               <InfoField
@@ -60,7 +79,9 @@ export function CourseBuilder() {
                 name={"author"}
                 id={"courseAuthor"}
                 value={courseForm.author}
-                onChange={(e) => handleCourseFormChange("author", e.target.value)}
+                onChange={(e) =>
+                  handleCourseFormChange("author", e.target.value)
+                }
                 onBlur={null}
                 disabled={true}
               />
@@ -70,7 +91,9 @@ export function CourseBuilder() {
                 name={"hours"}
                 id={"courseHours"}
                 value={courseForm.hours}
-                onChange={(e) => handleCourseFormChange("hours", e.target.value)}
+                onChange={(e) =>
+                  handleCourseFormChange("hours", e.target.value)
+                }
                 onBlur={null}
                 min={1}
                 max={100}
@@ -82,7 +105,9 @@ export function CourseBuilder() {
                 id="courseLevel"
                 className="cb-select"
                 value={courseForm.level}
-                onChange={(e) => handleCourseFormChange("level", e.target.value)}
+                onChange={(e) =>
+                  handleCourseFormChange("level", e.target.value)
+                }
               >
                 <option value="basico">Básico</option>
                 <option value="intermedio">Intermedio</option>
@@ -139,7 +164,8 @@ export function CourseBuilder() {
               <div className="cb-empty">
                 <span className="cb-empty-icon">📋</span>
                 <p>
-                  El curriculum esta vacio. Agrega lecciones desde la biblioteca.
+                  El curriculum esta vacio. Agrega lecciones desde la
+                  biblioteca.
                 </p>
               </div>
             ) : (

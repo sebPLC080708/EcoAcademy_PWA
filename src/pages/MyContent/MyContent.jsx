@@ -29,6 +29,7 @@ export function MyContent() {
     handleClosePreview,
     handleDeleteLesson,
     handleEditLesson,
+    handleEditCourse,
   } = useMyContent(loaderCourses, loaderLessons);
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -134,6 +135,12 @@ export function MyContent() {
                         onClick={() => handleTogglePublish(course.id)}
                       >
                         {course.is_published ? "Despublicar" : "Publicar"}
+                      </button>
+                      <button
+                        className="mc-modify-btn"
+                        onClick={() => handleEditCourse(course.id)}
+                      >
+                        Editar curso
                       </button>
                     </div>
                   </div>

@@ -40,6 +40,10 @@ export function useMyContent(loaderCourses, loaderLessons) {
     }
   }
 
+  function handleEditCourse(courseId) {
+    navigate(`/courses/${courseId}/edit`);
+  }
+
   return {
     courses,
     handleTogglePublish,
@@ -49,5 +53,6 @@ export function useMyContent(loaderCourses, loaderLessons) {
     currentLesson,
     handleDeleteLesson,
     handleEditLesson,
+    handleEditCourse,
   };
 }

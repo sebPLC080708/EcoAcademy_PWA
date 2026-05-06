@@ -32,6 +32,7 @@ import { diagnosticLoader } from "./loaders/diagnosticLoader.js";
 import { groupManagerLoader } from "./loaders/groupManagerLoader.js";
 import { courseBuilderLoader } from "./loaders/courseBuilderLoader.js";
 import { myContentLoader } from "./loaders/myContentLoader.js";
+import { courseEditLoader } from "./loaders/courseEditLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -163,6 +164,17 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
         loader: myContentLoader,
+      },
+      {
+        path: "courses/:id/edit",
+        element: (
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["teacher", "admin"]}>
+              <CourseBuilder />
+            </RoleRoute>
+          </ProtectedRoute>
+        ),
+        loader: courseEditLoader,
       },
     ],
   },

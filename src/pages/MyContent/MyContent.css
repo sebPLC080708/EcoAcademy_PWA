@@ -276,11 +276,12 @@
 .mc-course-card-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   padding: 0.75rem 1.25rem;
   background: #f8fafc;
   border-top: 1px solid var(--color-light, #e5e7eb);
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .mc-status-badge {
@@ -329,6 +330,24 @@
 
 .mc-publish-btn--unpublish:hover {
   background: #fecaca;
+}
+
+.mc-modify-btn {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-family: var(--font-primary, inherit);
+  font-weight: 600;
+  color: #fff;
+  background: #256980;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.mc-modify-btn:hover {
+  background: #1e5266;
 }
 
 /* ─── Lista de lecciones ─── */

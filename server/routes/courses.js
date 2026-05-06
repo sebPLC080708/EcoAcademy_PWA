@@ -283,4 +283,42 @@ router.patch(
   },
 );
 
+router.patch(
+  "/:id",
+  requireAuth,
+  requireRole("admin", "teacher"),
+  async (req, res) => {
+    const { title, description, image_url, author, hours, level, category } =
+      req.body;
+    try {
+      const owns = await verifyCourseOwnership(
+        req.params.id,
+        req.user.id,
+        req.user.role,
+      );
+      if (!owns) {
+        return res.status(403).json({
+          message: "No tienes autorización para modificar este curso",
+        });
+      }
+      const result = await pool.query(
+        `UPDATE courses
+         SET title=$1, description=$2, image_url=$3, author=$4,
+             hours=$5, level=$6, category=$7, updated_at=NOW()
+         WHERE id=$8
+         RETURNING id, title, description, image_url AS "imageUrl",
+                   author, hours, level, category, is_published`,
+        [title, description, image_url, author, hours, level, category, req.params.id],
+      );
+      if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Curso no encontrado" });
+      }
+      res.json(result.rows[0]);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al modificar el curso" });
+    }
+  },
+);
+
 export default router;
