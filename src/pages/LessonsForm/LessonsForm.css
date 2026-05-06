@@ -127,6 +127,32 @@
   gap: 6px;
 }
 
+/* Botón secundario que aparece en modo edición para volver a creación */
+.lf-sidebar-return-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.8rem;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+  text-align: center;
+}
+
+.lf-sidebar-return-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #1e293b;
+}
+
 /* Estado vacío */
 .lf-empty {
   display: flex;

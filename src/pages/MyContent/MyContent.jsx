@@ -28,6 +28,7 @@ export function MyContent() {
     handleShowLessonPreview,
     handleClosePreview,
     handleDeleteLesson,
+    handleEditLesson,
   } = useMyContent(loaderCourses, loaderLessons);
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -188,6 +189,15 @@ export function MyContent() {
                       }}
                     >
                       Borrar
+                    </button>
+                    <button
+                      className="mc-update-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleEditLesson(lesson);
+                      }}
+                    >
+                      Modificar
                     </button>
                     <span className="mc-lesson-date">
                       {new Date(lesson.created_at).toLocaleDateString("es-MX", {

@@ -23,19 +23,6 @@ export function useCourseBuilder() {
   const [currentLesson, setCurrentLesson] = useState({});
   const navigate = useNavigate();
 
-  // function validate(field, value) {
-  //   setError((prev) => {
-  //     const next = { ...prev };
-  //     const fieldError = validators[field]?.(value);
-  //     if (fieldError) {
-  //       next[field] = fieldError;
-  //     } else {
-  //       delete next[field];
-  //     }
-  //     return next;
-  //   });
-  // }
-
   function handleAddToCurriculum(lesson) {
     if (curriculum.some((item) => item.id === lesson.id)) return;
     setCurriculum([...curriculum, lesson]);

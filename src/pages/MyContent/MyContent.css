@@ -404,24 +404,41 @@
   color: #94a3b8;
 }
 
-.mc-delete-btn {
+.mc-delete-btn,
+.mc-update-btn {
   flex-shrink: 0;
   padding: 0.25rem 0.65rem;
   font-size: 0.75rem;
   font-family: var(--font-primary, inherit);
   font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  white-space: nowrap;
+}
+
+.mc-delete-btn {
   color: #991b1b;
   background: #fee2e2;
   border: 1px solid #fecaca;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-  white-space: nowrap;
 }
 
 .mc-delete-btn:hover {
   background: #fca5a5;
   border-color: #f87171;
+}
+
+.mc-update-btn {
+  color: #fff;
+  background: #4c1d95;
+  border: 1px solid #5b21b6;
+}
+
+.mc-update-btn:hover {
+  background: #5b21b6;
+  border-color: #6d28d9;
 }
 
 /* ═══════════════════════════════════════════

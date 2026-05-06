@@ -3,14 +3,16 @@ import { useState } from "react";
 import { LessonCreator } from "../../components/LessonCreator/LessonCreator.jsx";
 import { LessonItem } from "../../components/LessonItem/LessonItem.jsx";
 import { LessonPreview } from "../../components/LessonPreview/LessonPreview.jsx";
-import { useLoaderData, useNavigate } from "react-router";
+import { useLoaderData, useLocation, useNavigate } from "react-router";
 import { useLessonsForm } from "../../hooks/useLessonsForm.js";
 
 export function LessonsForm() {
   const { lessons: loaderLessons } = useLoaderData();
-  const { lessons, handleLessonCreated } = useLessonsForm(loaderLessons);
+  const { lessons, handleLessonCreated, handleLessonUpdated } =
+    useLessonsForm(loaderLessons);
   const navigate = useNavigate();
-
+  const location = useLocation();
+  const initialData = location?.state?.editLesson ?? null;
   const [previewLesson, setPreviewLesson] = useState(null);
 
   return (
@@ -19,10 +21,30 @@ export function LessonsForm() {
         <section className="lf-sidebar">
           <div className="lf-sidebar-header">
             <p className="lf-sidebar-label">Biblioteca de lecciones</p>
-            <h2 className="lf-sidebar-title">Nueva lección</h2>
+            <h2 className="lf-sidebar-title">
+              {initialData ? "Modificar lección" : "Nueva lección"}
+            </h2>
           </div>
           <div className="lf-sidebar-body">
-            <LessonCreator onCreated={handleLessonCreated} />
+            <LessonCreator
+              onCreated={
+                initialData
+                  ? (updated) => {
+                      handleLessonUpdated(updated);
+                      navigate("/my-content");
+                    }
+                  : handleLessonCreated
+              }
+              initialData={initialData}
+            />
+            {initialData ? (
+              <button
+                className="lf-sidebar-return-btn"
+                onClick={() => navigate("/lessons/new")}
+              >
+                Crear leccion desde cero
+              </button>
+            ) : null}
           </div>
         </section>
 
@@ -30,7 +52,9 @@ export function LessonsForm() {
           <div className="lf-content-header">
             <div>
               <h3 className="lf-content-title">Tus lecciones</h3>
-              <span className="lf-count">{lessons.length} lecciones creadas</span>
+              <span className="lf-count">
+                {lessons.length} lecciones creadas
+              </span>
             </div>
             <button
               className="lf-goto-btn"

@@ -7,5 +7,11 @@ export function useLessonsForm(loaderLessons) {
     setLessons((prev) => [newLesson, ...prev]);
   }
 
-  return { lessons, handleLessonCreated };
+  function handleLessonUpdated(updatedLesson) {
+    setLessons((prev) =>
+      prev.map((l) => (l.id === updatedLesson.id ? updatedLesson : l)),
+    );
+  }
+
+  return { lessons, handleLessonCreated, handleLessonUpdated };
 }

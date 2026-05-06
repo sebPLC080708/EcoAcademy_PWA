@@ -27,6 +27,10 @@ export function useMyContent(loaderCourses, loaderLessons) {
     setOverlay(false);
   }
 
+  function handleEditLesson(lesson) {
+    navigate("/lessons/new", { state: { editLesson: lesson } });
+  }
+
   async function handleDeleteLesson(id) {
     try {
       await deleteMyLesson(id);
@@ -44,5 +48,6 @@ export function useMyContent(loaderCourses, loaderLessons) {
     handleClosePreview,
     currentLesson,
     handleDeleteLesson,
+    handleEditLesson,
   };
 }

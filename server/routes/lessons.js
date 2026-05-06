@@ -80,13 +80,15 @@ router.delete(
   async (req, res) => {
     try {
       if (
-        !(await verifyLessonOwnership(req.params.lessonId, req.user.id, req.user.role))
+        !(await verifyLessonOwnership(
+          req.params.lessonId,
+          req.user.id,
+          req.user.role,
+        ))
       ) {
-        return res
-          .status(403)
-          .json({
-            message: "No tienes autorizacion para modificar esta leccion",
-          });
+        return res.status(403).json({
+          message: "No tienes autorizacion para modificar esta leccion",
+        });
       }
       const result = await pool.query(
         `DELETE FROM lessons WHERE id = $1 RETURNING *`,
@@ -99,6 +101,40 @@ router.delete(
     } catch (err) {
       console.error(err);
       res.status(500).json({ message: "Error al borrar leccion" });
+    }
+  },
+);
+
+router.patch(
+  "/:lessonId",
+  requireAuth,
+  requireRole("admin", "teacher"),
+  async (req, res) => {
+    const { category, lessonContent } = req.body;
+    try {
+      if (
+        !(await verifyLessonOwnership(
+          req.params.lessonId,
+          req.user.id,
+          req.user.role,
+        ))
+      ) {
+        return res.status(403).json({
+          message: "No tienes autorizacion para modificar esta leccion",
+        });
+      }
+      const result = await pool.query(
+        `UPDATE lessons SET category = $1, lesson_content = $2 WHERE id = $3
+         RETURNING id, category, lesson_content AS "lessonContent", created_at`,
+        [category, lessonContent, req.params.lessonId],
+      );
+      if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Lección no encontrada" });
+      }
+      res.json(result.rows[0]);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al actualizar leccion" });
     }
   },
 );

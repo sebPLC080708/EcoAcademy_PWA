@@ -1,11 +1,18 @@
 import { useState } from "react";
-import { createLesson } from "../api/lessons.js";
+import { createLesson, updateLesson } from "../api/lessons.js";
 import validators from "../utils/validators.js";
 
-export function useLessonCreator(onCreated) {
-  const [lessonTitle, setLessonTitle] = useState("");
-  const [category, setCategory] = useState("lecture");
-  const [rawContent, setRawContent] = useState([]);
+//initialData = {id, category, lessonContent: {title, rawContent}}
+export function useLessonCreator(onCreated, initialData) {
+  const [lessonTitle, setLessonTitle] = useState(
+    initialData ? initialData.lessonContent.title : "",
+  );
+  const [category, setCategory] = useState(
+    initialData ? initialData.category : "lecture",
+  );
+  const [rawContent, setRawContent] = useState(
+    initialData ? initialData.lessonContent.rawContent : [],
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -49,6 +56,7 @@ export function useLessonCreator(onCreated) {
   }
 
   async function handleCreateLesson() {
+    const isEditing = !!initialData?.id;
     if (lessonTitle === "") return;
     setLoading(true);
     try {
@@ -56,7 +64,9 @@ export function useLessonCreator(onCreated) {
         category,
         lessonContent: { title: lessonTitle, rawContent },
       };
-      const response = await createLesson(data);
+      const response = isEditing
+        ? await updateLesson(initialData.id, data)
+        : await createLesson(data);
       clearState();
       onCreated(response);
     } catch (err) {

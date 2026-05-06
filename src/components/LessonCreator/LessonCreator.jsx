@@ -4,7 +4,7 @@ import { LectureEditor } from "../../components/LectureEditor/LectureEditor.jsx"
 import { useLessonCreator } from "../../hooks/useLessonCreator";
 import { QuizEditor } from "../QuizEditor/QuizEditor";
 
-export function LessonCreator({ onCreated }) {
+export function LessonCreator({ onCreated, initialData }) {
   const {
     lessonTitle,
     handleSetLessonTitle,
@@ -15,7 +15,7 @@ export function LessonCreator({ onCreated }) {
     error,
     handleChangeCategory,
     handleCreateLesson,
-  } = useLessonCreator(onCreated);
+  } = useLessonCreator(onCreated, initialData);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -76,7 +76,13 @@ export function LessonCreator({ onCreated }) {
           className="lessonCreator-create-lesson-btn"
           disabled={loading}
         >
-          {loading ? "Creando..." : "Crear lección"}
+          {loading
+            ? initialData
+              ? "Guardando..."
+              : "Creando..."
+            : initialData
+              ? "Guardar cambios"
+              : "Crear lección"}
         </button>
         {error?.general && (
           <p className="lessonCreator-error">{error.general}</p>
