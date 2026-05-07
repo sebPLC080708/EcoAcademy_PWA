@@ -129,7 +129,7 @@ export function CourseBuilder() {
                 inputType={"url"}
                 name={"image_url"}
                 id={"courseImg"}
-                value={courseForm.image_url}
+                value={courseForm.imageUrl}
                 onChange={(e) =>
                   handleCourseFormChange("image_url", e.target.value)
                 }

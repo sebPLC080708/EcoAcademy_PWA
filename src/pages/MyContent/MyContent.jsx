@@ -30,12 +30,17 @@ export function MyContent() {
     handleDeleteLesson,
     handleEditLesson,
     handleEditCourse,
+    deleteConfirm,
+    handleDeleteCourseRequest,
+    handleCancelDeleteCourse,
+    handleConfirmDeleteCourse,
   } = useMyContent(loaderCourses, loaderLessons);
   const { user } = useAuth();
   const navigate = useNavigate();
 
   const backPath = user?.role === "admin" ? "/admin" : "/teacher";
-  const publishedCount = courses.filter((c) => c.is_published).length;
+  const publishedCount = courses.filter((c) => c.isPublished).length;
+  const confirmCourse = courses.find((c) => c.id === deleteConfirm);
 
   return (
     <>
@@ -95,7 +100,12 @@ export function MyContent() {
               <div className="mc-courses-grid">
                 {courses.map((course) => (
                   <div key={course.id} className="mc-course-card">
-                    <div className="mc-course-card-body">
+                    <div
+                      className="mc-course-card-body"
+                      onClick={() =>
+                        navigate(`/courses/${course.id}/presentation`)
+                      }
+                    >
                       <div className="mc-course-meta">
                         <span
                           className={`mc-level-chip mc-level-chip--${course.level}`}
@@ -116,8 +126,8 @@ export function MyContent() {
                       )}
                       <div className="mc-course-footer">
                         <span className="mc-lesson-count">
-                          {course.total_lessons}{" "}
-                          {course.total_lessons === 1 ? "lección" : "lecciones"}
+                          {course.totalLessons}{" "}
+                          {course.totalLessons === 1 ? "lección" : "lecciones"}
                         </span>
                         {course.hours && (
                           <span className="mc-hours">{course.hours}h</span>
@@ -126,22 +136,30 @@ export function MyContent() {
                     </div>
                     <div className="mc-course-card-actions">
                       <span
-                        className={`mc-status-badge ${course.is_published ? "mc-status-badge--published" : "mc-status-badge--draft"}`}
+                        className={`mc-status-badge ${course.isPublished ? "mc-status-badge--published" : "mc-status-badge--draft"}`}
                       >
-                        {course.is_published ? "Publicado" : "Borrador"}
+                        {course.isPublished ? "Publicado" : "Borrador"}
                       </span>
-                      <button
-                        className={`mc-publish-btn ${course.is_published ? "mc-publish-btn--unpublish" : "mc-publish-btn--publish"}`}
-                        onClick={() => handleTogglePublish(course.id)}
-                      >
-                        {course.is_published ? "Despublicar" : "Publicar"}
-                      </button>
-                      <button
-                        className="mc-modify-btn"
-                        onClick={() => handleEditCourse(course.id)}
-                      >
-                        Editar curso
-                      </button>
+                      <div className="mc-course-card-btns">
+                        <button
+                          className={`mc-publish-btn ${course.isPublished ? "mc-publish-btn--unpublish" : "mc-publish-btn--publish"}`}
+                          onClick={() => handleTogglePublish(course.id)}
+                        >
+                          {course.isPublished ? "Despublicar" : "Publicar"}
+                        </button>
+                        <button
+                          className="mc-modify-btn"
+                          onClick={() => handleEditCourse(course.id)}
+                        >
+                          Editar
+                        </button>
+                        <button
+                          className="mc-course-delete-btn"
+                          onClick={() => handleDeleteCourseRequest(course.id)}
+                        >
+                          Borrar
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -220,8 +238,39 @@ export function MyContent() {
           </section>
         </div>
       </div>
+
       {overlay && (
         <LessonPreview lesson={currentLesson} onClose={handleClosePreview} />
+      )}
+
+      {deleteConfirm !== null && (
+        <div className="mc-delete-overlay" onClick={handleCancelDeleteCourse}>
+          <div
+            className="mc-delete-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="mc-delete-dialog-title">¿Borrar curso?</h3>
+            <p className="mc-delete-dialog-body">
+              ¿Estás seguro de que quieres borrar{" "}
+              <strong>{confirmCourse?.title}</strong>? Esta acción no se puede
+              deshacer.
+            </p>
+            <div className="mc-delete-dialog-actions">
+              <button
+                className="mc-delete-dialog-cancel"
+                onClick={handleCancelDeleteCourse}
+              >
+                Cancelar
+              </button>
+              <button
+                className="mc-delete-dialog-confirm"
+                onClick={handleConfirmDeleteCourse}
+              >
+                Sí, borrar
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </>
   );

@@ -1,19 +1,20 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { togglePublishCourse } from "../api/courses";
+import { togglePublishCourse, deleteCourse } from "../api/courses";
 import { deleteMyLesson } from "../api/lessons.js";
 
 export function useMyContent(loaderCourses, loaderLessons) {
   const [courses, setCourses] = useState(loaderCourses);
   const [overlay, setOverlay] = useState(false);
   const [currentLesson, setCurrentLesson] = useState({});
+  const [deleteConfirm, setDeleteConfirm] = useState(null);
   const navigate = useNavigate();
 
   async function handleTogglePublish(courseId) {
     const updated = await togglePublishCourse(courseId);
     setCourses((prev) =>
       prev.map((c) =>
-        c.id === courseId ? { ...c, is_published: updated.is_published } : c,
+        c.id === courseId ? { ...c, isPublished: updated.isPublished } : c,
       ),
     );
   }
@@ -44,6 +45,24 @@ export function useMyContent(loaderCourses, loaderLessons) {
     navigate(`/courses/${courseId}/edit`);
   }
 
+  function handleDeleteCourseRequest(courseId) {
+    setDeleteConfirm(courseId);
+  }
+
+  function handleCancelDeleteCourse() {
+    setDeleteConfirm(null);
+  }
+
+  async function handleConfirmDeleteCourse() {
+    try {
+      await deleteCourse(deleteConfirm);
+      setCourses((prev) => prev.filter((c) => c.id !== deleteConfirm));
+      setDeleteConfirm(null);
+    } catch (err) {
+      console.error("Error al borrar curso:", err);
+    }
+  }
+
   return {
     courses,
     handleTogglePublish,
@@ -54,5 +73,9 @@ export function useMyContent(loaderCourses, loaderLessons) {
     handleDeleteLesson,
     handleEditLesson,
     handleEditCourse,
+    deleteConfirm,
+    handleDeleteCourseRequest,
+    handleCancelDeleteCourse,
+    handleConfirmDeleteCourse,
   };
 }

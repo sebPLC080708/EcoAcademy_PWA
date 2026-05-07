@@ -80,7 +80,7 @@ router.get("/:id", async (req, res) => {
     const result = await pool.query(
       `SELECT id, title, description, image_url AS "imageUrl", author, hours, level, category
        FROM courses
-       WHERE id = $1 AND is_published = true`,
+       WHERE id = $1`,
       [req.params.id],
     );
     if (result.rows.length === 0) {
@@ -308,7 +308,16 @@ router.patch(
          WHERE id=$8
          RETURNING id, title, description, image_url AS "imageUrl",
                    author, hours, level, category, is_published`,
-        [title, description, image_url, author, hours, level, category, req.params.id],
+        [
+          title,
+          description,
+          image_url,
+          author,
+          hours,
+          level,
+          category,
+          req.params.id,
+        ],
       );
       if (result.rows.length === 0) {
         return res.status(404).json({ message: "Curso no encontrado" });
@@ -317,6 +326,38 @@ router.patch(
     } catch (err) {
       console.error(err);
       res.status(500).json({ message: "Error al modificar el curso" });
+    }
+  },
+);
+
+// DELETE /api/courses/:id — delete a course (owner or admin)
+router.delete(
+  "/:id",
+  requireAuth,
+  requireRole("admin", "teacher"),
+  async (req, res) => {
+    try {
+      const owns = await verifyCourseOwnership(
+        req.params.id,
+        req.user.id,
+        req.user.role,
+      );
+      if (!owns) {
+        return res.status(403).json({
+          message: "No tienes autorización para eliminar este curso",
+        });
+      }
+      const result = await pool.query(
+        `DELETE FROM courses WHERE id = $1 RETURNING *`,
+        [req.params.id],
+      );
+      if (result.rows.length === 0) {
+        return res.status(404).json({ message: "Curso no encontrado" });
+      }
+      res.json(result.rows[0]);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al eliminar el curso" });
     }
   },
 );

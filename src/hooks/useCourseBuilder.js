@@ -82,7 +82,7 @@ export function useCourseBuilder({ initialCourse, initialCurriculum }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const isEditing = !!initialCourse.id;
+    const isEditing = !!initialCourse?.id;
     if (curriculum.length === 0) return;
     setSubmitting(true);
     if (isEditing) {

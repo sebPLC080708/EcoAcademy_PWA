@@ -194,6 +194,11 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  cursor: pointer;
+}
+
+.mc-course-card-body:hover .mc-course-title {
+  color: #256980;
 }
 
 .mc-course-meta {
@@ -275,12 +280,16 @@
 /* Acciones de la card */
 .mc-course-card-actions {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 0.75rem 1.25rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
   background: #f8fafc;
   border-top: 1px solid var(--color-light, #e5e7eb);
+}
+
+.mc-course-card-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 0.5rem;
 }
 
@@ -304,14 +313,16 @@
 }
 
 .mc-publish-btn {
-  padding: 0.35rem 0.85rem;
-  font-size: 0.8rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.78rem;
   font-family: var(--font-primary, inherit);
   font-weight: 600;
   border: none;
   border-radius: 6px;
   cursor: pointer;
   transition: background 0.15s;
+  width: 100%;
+  text-align: center;
 }
 
 .mc-publish-btn--publish {
@@ -333,8 +344,8 @@
 }
 
 .mc-modify-btn {
-  padding: 0.35rem 0.85rem;
-  font-size: 0.8rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.78rem;
   font-family: var(--font-primary, inherit);
   font-weight: 600;
   color: #fff;
@@ -343,11 +354,111 @@
   border-radius: 6px;
   cursor: pointer;
   transition: background 0.15s;
-  white-space: nowrap;
+  width: 100%;
+  text-align: center;
 }
 
 .mc-modify-btn:hover {
   background: #1e5266;
+}
+
+.mc-course-delete-btn {
+  padding: 0.4rem 0.5rem;
+  font-size: 0.78rem;
+  font-family: var(--font-primary, inherit);
+  font-weight: 600;
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  width: 100%;
+  text-align: center;
+}
+
+.mc-course-delete-btn:hover {
+  background: #fca5a5;
+  border-color: #f87171;
+}
+
+/* ─── Overlay de confirmación de borrado ─── */
+.mc-delete-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.mc-delete-dialog {
+  background: #fff;
+  border-radius: 14px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mc-delete-dialog-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.mc-delete-dialog-body {
+  font-size: 0.9rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.mc-delete-dialog-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.mc-delete-dialog-cancel {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  font-family: var(--font-primary, inherit);
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mc-delete-dialog-cancel:hover {
+  background: #e2e8f0;
+}
+
+.mc-delete-dialog-confirm {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  font-family: var(--font-primary, inherit);
+  font-weight: 600;
+  color: #fff;
+  background: #dc2626;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mc-delete-dialog-confirm:hover {
+  background: #b91c1c;
 }
 
 /* ─── Lista de lecciones ─── */

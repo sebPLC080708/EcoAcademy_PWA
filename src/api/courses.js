@@ -119,3 +119,13 @@ export async function updateCourse(id, data) {
   if (!res.ok) throw new Response("Error al modificar", { status: res.status });
   return res.json();
 }
+
+export async function deleteCourse(id) {
+  const res = await fetch(`${BASE_URL}/courses/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok)
+    throw new Response("Error al eliminar el curso", { status: res.status });
+  return res.json();
+}
