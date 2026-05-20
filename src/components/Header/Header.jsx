@@ -17,7 +17,8 @@ function Header() {
     ? activeMatch.handle.cId(activeMatch.loaderData)
     : null;
 
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated, user, logout, pendingInvitationCount } = useAuth();
+  const pendingCount = pendingInvitationCount;
   const [menuOpen, setMenuOpen] = useState(false);
   const [roleMenuOpen, setRoleMenuOpen] = useState(false);
   const roleMenuRef = useRef(null);
@@ -87,8 +88,11 @@ function Header() {
               <Link to="/profile" className="nav-link">
                 Hola {user.name}
               </Link>
-              <Link to="/dashboard" className="nav-link">
+              <Link to="/dashboard" className="nav-link nav-link--with-badge">
                 Dashboard
+                {pendingCount > 0 && (
+                  <span className="nav-badge">{pendingCount}</span>
+                )}
               </Link>
               <Link to="/catalog" className="nav-link">
                 Catálogo
@@ -176,8 +180,11 @@ function Header() {
                 >
                   Hola {user.name}
                 </Link>
-                <Link to="/dashboard" className="nav-mobile-link">
+                <Link to="/dashboard" className="nav-mobile-link nav-link--with-badge">
                   Dashboard
+                  {pendingCount > 0 && (
+                    <span className="nav-badge">{pendingCount}</span>
+                  )}
                 </Link>
                 <Link to="/catalog" className="nav-mobile-link">
                   Catálogo

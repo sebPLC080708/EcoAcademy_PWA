@@ -284,6 +284,32 @@ button.nav-link:hover {
   color: #e5f7ea;
 }
 
+/* ─── Notification badge ─── */
+
+.nav-link--with-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: #f97316;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 800;
+  border-radius: 999px;
+  line-height: 1;
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+
 /* ─── Responsive ─── */
 @media (max-width: 768px) {
   .header .container {

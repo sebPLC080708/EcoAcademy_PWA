@@ -1,30 +1,69 @@
 import "./Dashboard.css";
+import { useLoaderData, useNavigate } from "react-router";
+import { useInvitations } from "../../hooks/useInvitations.js";
+import { InvitationCard } from "../../components/InvitationCard/InvitationCard.jsx";
 import CourseCard from "../../components/CourseCard/CourseCard";
-import { useLoaderData } from "react-router";
 
 function Dashboard() {
-  const courses = useLoaderData();
-  if (courses.length === 0) {
-    return (
-      <section className="main">
-        <h2>No tienes cursos en progreso</h2>
-      </section>
-    );
-  }
+  const { courses, pendingInvitations } = useLoaderData();
+  const navigate = useNavigate();
+  const { invitations, error, handleAccept, handleReject } =
+    useInvitations(pendingInvitations);
 
   return (
     <section className="main">
-      <div className="course-counter">
-        <h2>Tienes {courses.length} cursos en progreso !</h2>
-        <hr />
-      </div>
-      <div className="course-layout">
-        {courses.map((card) => (
-          <div className="course" key={card.id}>
-            <CourseCard course={card} url={`/courses/${card.id}`} />
+      {invitations.length > 0 && (
+        <div className="invitation-section">
+          <div className="invitation-section-inner">
+            <div className="invitation-section-header">
+              <span className="invitation-section-dot" aria-hidden="true" />
+              <h2 className="invitation-section-title">
+                {invitations.length === 1
+                  ? "Tienes 1 invitación pendiente"
+                  : `Tienes ${invitations.length} invitaciones pendientes`}
+              </h2>
+            </div>
+            {error && <p className="invitation-section-error">{error}</p>}
+            <div className="invitation-list">
+              {invitations.map((inv) => (
+                <InvitationCard
+                  key={inv.invitationId}
+                  id={inv.invitationId}
+                  groupName={inv.groupName}
+                  sender={inv.inviterName}
+                  dateSent={inv.createdAt}
+                  onAccept={async (id) => {
+                    const ok = await handleAccept(id);
+                    if (ok) navigate(0);
+                  }}
+                  onReject={handleReject}
+                />
+              ))}
+            </div>
           </div>
-        ))}
-      </div>
+        </div>
+      )}
+
+      {courses.length === 0 ? (
+        <div className="dashboard-empty">
+          <h2>No tienes cursos en progreso</h2>
+          <p>Explora el catálogo o acepta una invitación para comenzar.</p>
+        </div>
+      ) : (
+        <>
+          <div className="course-counter">
+            <h2>Tienes {courses.length} curso{courses.length !== 1 ? "s" : ""} en progreso</h2>
+            <hr />
+          </div>
+          <div className="course-layout">
+            {courses.map((card) => (
+              <div className="course" key={card.id}>
+                <CourseCard course={card} url={`/courses/${card.id}`} />
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }

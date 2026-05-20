@@ -4,6 +4,7 @@ function snakeToCamel(key) {
 
 function transformKeys(value) {
   if (Array.isArray(value)) return value.map(transformKeys);
+  if (value instanceof Date) return value;
   if (value !== null && typeof value === "object") {
     return Object.fromEntries(
       Object.entries(value).map(([k, v]) => [

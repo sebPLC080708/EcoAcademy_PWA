@@ -10,9 +10,9 @@ export const AuthContext = createContext(null);
 // }
 
 export function AuthProvider({ children }) {
-  // Arma el valor que se le asignara al objeto de contexto, en este caso, los datos del usuario. Esto es un componente.
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [pendingInvitationCount, setPendingInvitationCount] = useState(0);
 
   // On first render, check if a token exists and restore the session
   useEffect(() => {
@@ -22,12 +22,20 @@ export function AuthProvider({ children }) {
       return;
     }
 
-    // Verify the token is still valid by calling the profile endpoint
-    fetch(`${BASE_URL}/user/profile`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((userData) => setUser(userData))
+    const headers = { Authorization: `Bearer ${token}` };
+
+    Promise.all([
+      fetch(`${BASE_URL}/user/profile`, { headers }).then((res) =>
+        res.ok ? res.json() : Promise.reject(),
+      ),
+      fetch(`${BASE_URL}/invitations/pending`, { headers })
+        .then((res) => (res.ok ? res.json() : []))
+        .catch(() => []),
+    ])
+      .then(([userData, invitations]) => {
+        setUser(userData);
+        setPendingInvitationCount(Array.isArray(invitations) ? invitations.length : 0);
+      })
       .catch(() => localStorage.removeItem("token"))
       .finally(() => setIsLoading(false));
   }, []);
@@ -77,6 +85,8 @@ export function AuthProvider({ children }) {
     login,
     logout,
     signup,
+    pendingInvitationCount,
+    setPendingInvitationCount,
   };
 
   // AuthContext genera un componente especial que tiene un prop de value al cual se le asignara el valor deseado para el objeto de contexto

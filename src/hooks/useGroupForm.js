@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { joinUserToGroup, kickUserFromGroup } from "../api/groups.js";
-import { getUserByEmail } from "../api/user.js";
+import { kickUserFromGroup } from "../api/groups.js";
+import { createInvitation } from "../api/invitations.js";
 import validators from "../utils/validators";
 
 export function useGroupForm(groupId) {
@@ -20,14 +20,17 @@ export function useGroupForm(groupId) {
     setIsLoading(true);
     setFormError(null);
     try {
-      const user = await getUserByEmail(newEmail);
-      console.log(user);
-      await joinUserToGroup(groupId, user.id);
+      await createInvitation(groupId, newEmail);
       setNewEmail("");
       setShowUserForm(false);
       onSuccess();
     } catch (err) {
-      setFormError("Usuario no encontrado o ya está en el grupo");
+      if (err instanceof Response) {
+        const body = await err.json().catch(() => ({}));
+        setFormError(body.message ?? "Error al enviar la invitación");
+      } else {
+        setFormError("Error al enviar la invitación");
+      }
     } finally {
       setIsLoading(false);
     }

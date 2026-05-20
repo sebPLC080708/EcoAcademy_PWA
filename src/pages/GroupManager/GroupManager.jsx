@@ -1,8 +1,10 @@
 import "./GroupManager.css";
+import { useState } from "react";
 import { useLoaderData, useNavigate } from "react-router";
 import { useGroupForm } from "../../hooks/useGroupForm";
 import { MemberCard } from "../../components/MemberCard/MemberCard";
 import { useAuth } from "../../hooks/useAuth";
+import { cancelInvitation } from "../../api/invitations.js";
 
 function ProgressBar({ progress }) {
   return (
@@ -13,9 +15,11 @@ function ProgressBar({ progress }) {
 }
 
 export function GroupManager() {
-  const { group, members, students } = useLoaderData();
+  const { group, members, students, groupInvitations } = useLoaderData();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [pendingInvitations, setPendingInvitations] = useState(groupInvitations ?? []);
+
   const {
     showUserForm,
     setShowUserForm,
@@ -33,6 +37,17 @@ export function GroupManager() {
     students.length > 0
       ? students[0].enrollments.map((e) => e.courseTitle)
       : [];
+
+  async function handleCancelInvitation(invitationId) {
+    try {
+      await cancelInvitation(invitationId);
+      setPendingInvitations((prev) =>
+        prev.filter((inv) => inv.invitationId !== invitationId),
+      );
+    } catch (err) {
+      alert("No se pudo cancelar la invitación");
+    }
+  }
 
   return (
     <>
@@ -70,7 +85,7 @@ export function GroupManager() {
               className="gm-btn gm-btn--primary"
               onClick={() => setShowUserForm(!showUserForm)}
             >
-              {showUserForm ? "Cancelar" : "+ Agregar alumno"}
+              {showUserForm ? "Cancelar" : "+ Invitar alumno"}
             </button>
             <button
               className="gm-btn gm-btn--secondary"
@@ -84,7 +99,11 @@ export function GroupManager() {
         {showUserForm && (
           <form
             className="gm-form"
-            onSubmit={(e) => handleAddUser(e, () => navigate(0))}
+            onSubmit={(e) =>
+              handleAddUser(e, () => {
+                navigate(0);
+              })
+            }
           >
             <input
               className="gm-form-input"
@@ -100,7 +119,7 @@ export function GroupManager() {
               disabled={isLoading}
               className="gm-btn gm-btn--primary"
             >
-              {isLoading ? "Agregando..." : "Agregar alumno"}
+              {isLoading ? "Enviando..." : "Invitar alumno"}
             </button>
           </form>
         )}
@@ -120,6 +139,47 @@ export function GroupManager() {
         ) : (
           <div className="gm-members-empty">
             <p>Agrega alumnos para comenzar.</p>
+          </div>
+        )}
+
+        {/* ── Pending invitations ──────────────────────────────── */}
+        {pendingInvitations.length > 0 && (
+          <div className="gm-invitations">
+            <h3 className="gm-invitations-title">
+              Invitaciones pendientes ({pendingInvitations.length})
+            </h3>
+            <ul className="gm-invitations-list">
+              {pendingInvitations.map((inv) => (
+                <li key={inv.invitationId} className="gm-invitation-row">
+                  <div className="gm-invitation-info">
+                    {inv.profileImg ? (
+                      <img
+                        src={inv.profileImg}
+                        alt={inv.name}
+                        className="gm-avatar"
+                      />
+                    ) : (
+                      <div className="gm-avatar-placeholder">
+                        {inv.name?.charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                    <div>
+                      <div className="gm-student-name">{inv.name}</div>
+                      <div className="gm-student-email">{inv.email}</div>
+                    </div>
+                  </div>
+                  <div className="gm-invitation-right">
+                    <span className="gm-badge-pending">Pendiente</span>
+                    <button
+                      className="gm-btn-cancel-inv"
+                      onClick={() => handleCancelInvitation(inv.invitationId)}
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </section>
@@ -152,9 +212,9 @@ export function GroupManager() {
                   <tr key={student.id} className="gm-row">
                     <td className="gm-td gm-td--student">
                       <div className="gm-student-info">
-                        {student.profile_img ? (
+                        {student.profileImg ? (
                           <img
-                            src={student.profile_img}
+                            src={student.profileImg}
                             alt={student.name}
                             className="gm-avatar"
                           />

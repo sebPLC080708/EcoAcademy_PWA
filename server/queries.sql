@@ -193,6 +193,18 @@ CREATE TABLE diagnostic_questions (
   created_at TIMESTAMP   NOT NULL DEFAULT NOW()
 );
 
+-- Group Invitations --------------------------------------------------------------
+
+CREATE TABLE group_invitations (
+  id SERIAL PRIMARY KEY,
+  group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
+  invited_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  invitee_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted', 'rejected', 'cancelled')),
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  UNIQUE(group_id, invitee_id) -- sin duplicados por grupo
+);
+
 -- Una fila por pregunta respondida, por alumno
 CREATE TABLE diagnostic_results (
   id              SERIAL PRIMARY KEY,

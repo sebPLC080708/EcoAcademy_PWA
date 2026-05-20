@@ -1,0 +1,136 @@
+/* ═══════════════════════════════════════════════════════════════
+   InvitationCard — fila plana dentro del banner de notificaciones
+   Sin sombra ni borde propio: hereda el contexto del banner verde.
+   ═══════════════════════════════════════════════════════════════ */
+
+.ic-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(47, 111, 58, 0.14);
+}
+
+.ic-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ── Icono de inicial (patrón MemberCard) ──────────────────────── */
+
+.ic-initial {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(47, 111, 58, 0.15);
+  color: #2f6f3a;
+  font-size: 1.1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+/* ── Texto informativo ─────────────────────────────────────────── */
+
+.ic-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ic-group-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a2e1d;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ic-meta {
+  font-size: 0.82rem;
+  color: #4a7a52;
+  margin: 0;
+}
+
+.ic-date {
+  color: #6b7280;
+}
+
+/* ── Botones ───────────────────────────────────────────────────── */
+
+.ic-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.ic-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.ic-btn:active {
+  transform: scale(0.97);
+}
+
+.ic-btn--accept {
+  background: #2f6f3a;
+  color: white;
+}
+
+.ic-btn--accept:hover {
+  background: #235a2d;
+}
+
+.ic-btn--reject {
+  background: rgba(255, 255, 255, 0.55);
+  color: #4a7a52;
+  border: 1.5px solid rgba(47, 111, 58, 0.28);
+}
+
+.ic-btn--reject:hover {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .ic-card {
+    flex-wrap: wrap;
+  }
+
+  .ic-info {
+    /* Take up the line after the initial */
+    flex-basis: calc(100% - 56px);
+  }
+
+  .ic-actions {
+    width: 100%;
+    padding-left: 56px; /* align under the text, not the initial */
+  }
+
+  .ic-btn {
+    flex: 1;
+    text-align: center;
+  }
+}

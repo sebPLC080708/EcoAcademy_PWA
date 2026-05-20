@@ -110,7 +110,6 @@ export async function getGroupProgress(groupId) {
 }
 
 export async function kickUserFromGroup(groupId, userId) {
-  console.log("About to fetch");
   const res = await fetch(`${BASE_URL}/groups/${groupId}/members`, {
     headers: {
       Authorization: `Bearer ${getToken()}`,
@@ -121,6 +120,20 @@ export async function kickUserFromGroup(groupId, userId) {
   });
   if (!res.ok)
     throw new Response("Error al explusar usuario del grupo", {
+      status: res.status,
+    });
+  return res.json();
+}
+
+export async function getGroupInvitations(groupId) {
+  const res = await fetch(`${BASE_URL}/groups/${groupId}/invitations`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+  });
+  if (!res.ok)
+    throw new Response(`Error al obtener invitacion de grupo`, {
       status: res.status,
     });
   return res.json();
