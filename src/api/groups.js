@@ -66,7 +66,7 @@ export async function getGroupMembers(groupId) {
     headers: { Authorization: `Bearer ${getToken()}` },
   });
   if (!res.ok)
-    throw new Response("Error al asignar curso al grupo", {
+    throw new Response("Error al obtener miembros del grupo", {
       status: res.status,
     });
   return res.json();
@@ -134,6 +134,20 @@ export async function getGroupInvitations(groupId) {
   });
   if (!res.ok)
     throw new Response(`Error al obtener invitacion de grupo`, {
+      status: res.status,
+    });
+  return res.json();
+}
+
+export async function getGroupIdByMemberId(memberId) {
+  const res = await fetch(`${BASE_URL}/groups/my/${memberId}`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+  });
+  if (!res.ok)
+    throw new Response(`Error al buscar grupo`, {
       status: res.status,
     });
   return res.json();

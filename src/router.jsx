@@ -14,11 +14,13 @@ import Signup from "./pages/Signup/Signup.jsx";
 import { MyContent } from "./pages/MyContent/MyContent.jsx";
 import { Diagnostic } from "./pages/Diagnostic/Diagnostic.jsx";
 import { Catalog } from "./pages/Catalog/Catalog.jsx";
+import { IndividualProfile } from "./pages/IndividualProfile/IndividualProfile.jsx";
 import { GroupManager } from "./pages/GroupManager/GroupManager.jsx";
 import { GroupCatalog } from "./pages/GroupCatalog/GroupCatalog.jsx";
 import { AdminPanel } from "./pages/AdminPanel/AdminPanel.jsx";
 import { CourseBuilder } from "./pages/CourseBuilder/CourseBuilder.jsx";
 import { LessonsForm } from "./pages/LessonsForm/LessonsForm.jsx";
+import { UserGroupView } from "./pages/UserGroupView/UserGroupView.jsx";
 import { TeacherPanel } from "./pages/TeacherPanel/TeacherPanel.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
@@ -33,6 +35,8 @@ import { groupManagerLoader } from "./loaders/groupManagerLoader.js";
 import { courseBuilderLoader } from "./loaders/courseBuilderLoader.js";
 import { myContentLoader } from "./loaders/myContentLoader.js";
 import { courseEditLoader } from "./loaders/courseEditLoader.js";
+import { userGroupViewLoader } from "./loaders/userGroupViewLoader.js";
+import { individualProfileLoader } from "./loaders/individualProfileLoaders.js";
 
 const router = createBrowserRouter([
   {
@@ -175,6 +179,26 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
         loader: courseEditLoader,
+      },
+      {
+        path: "groups/me",
+        element: (
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["student"]}>
+              <UserGroupView />
+            </RoleRoute>
+          </ProtectedRoute>
+        ),
+        loader: userGroupViewLoader,
+      },
+      {
+        path: "users/:id",
+        element: (
+          <ProtectedRoute>
+            <IndividualProfile />
+          </ProtectedRoute>
+        ),
+        loader: individualProfileLoader,
       },
     ],
   },

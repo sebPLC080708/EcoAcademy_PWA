@@ -18,7 +18,7 @@ export function TeacherPanel() {
 
   const groups = data.groups ?? [];
   const totalStudents = groups.reduce(
-    (acc, g) => acc + (g.total_members ?? 0),
+    (acc, g) => acc + (g.totalMembers ?? 0),
     0,
   );
 
@@ -80,8 +80,8 @@ export function TeacherPanel() {
                 <div className="tp-group-name">{group.name}</div>
                 <div className="tp-group-meta">
                   <span className="tp-group-count">
-                    {group.total_members ?? 0} alumno
-                    {group.total_members !== 1 ? "s" : ""}
+                    {group.totalMembers ?? 0} alumno
+                    {group.totalMembers !== 1 ? "s" : ""}
                   </span>
                   <span className="tp-group-action">Administrar →</span>
                 </div>

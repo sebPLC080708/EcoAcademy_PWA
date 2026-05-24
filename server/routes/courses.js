@@ -362,4 +362,37 @@ router.delete(
   },
 );
 
+router.get("/user/:id", requireAuth, async (req, res) => {
+  const targetId = Number(req.params.id);
+  if (!targetId) return res.status(400).json({ message: "ID inválido" });
+
+  try {
+    // Students can only view courses of users who share a group with them.
+    if (req.user.role === "student") {
+      const shared = await pool.query(
+        `SELECT 1 FROM group_members gm1
+         INNER JOIN group_members gm2 ON gm1.group_id = gm2.group_id
+         WHERE gm1.user_id = $1 AND gm2.user_id = $2`,
+        [req.user.id, targetId],
+      );
+      if (shared.rows.length === 0) {
+        return res.status(403).json({ message: "No tienes acceso a este perfil" });
+      }
+    }
+
+    const result = await pool.query(
+      `SELECT c.id, c.title, c.description, c.image_url, c.author, c.hours, c.level, c.category
+       FROM courses c
+       INNER JOIN enrollments e ON e.course_id = c.id
+       WHERE e.user_id = $1
+       ORDER BY e.enrolled_at DESC`,
+      [targetId],
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error al obtener cursos del usuario" });
+  }
+});
+
 export default router;

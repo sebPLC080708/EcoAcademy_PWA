@@ -112,4 +112,39 @@ router.get("/diagnostic", requireAuth, async (req, res) => {
   }
 });
 
+router.get("/:id", requireAuth, async (req, res) => {
+  const targetId = Number(req.params.id);
+  if (!targetId) return res.status(400).json({ message: "ID inválido" });
+
+  try {
+    // Students can only view profiles of users who share a group with them.
+    if (req.user.role === "student") {
+      const shared = await pool.query(
+        `SELECT 1 FROM group_members gm1
+         INNER JOIN group_members gm2 ON gm1.group_id = gm2.group_id
+         WHERE gm1.user_id = $1 AND gm2.user_id = $2`,
+        [req.user.id, targetId],
+      );
+      if (shared.rows.length === 0) {
+        return res
+          .status(403)
+          .json({ message: "No tienes acceso a este perfil" });
+      }
+    }
+
+    const result = await pool.query(
+      `SELECT id, name, username, role, school, profile_img
+       FROM users WHERE id = $1`,
+      [targetId],
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+    return res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error al obtener usuario" });
+  }
+});
+
 export default router;

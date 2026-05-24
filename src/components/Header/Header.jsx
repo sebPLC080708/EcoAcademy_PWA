@@ -58,7 +58,11 @@ function Header() {
 
   const isPrivileged = user?.role === "admin" || user?.role === "teacher";
   const panelLabel =
-    user?.role === "admin" ? "Panel de administrador" : "Mis grupos";
+    user?.role === "admin"
+      ? "Panel de administrador"
+      : user?.role === "teacher"
+        ? "Mis grupos"
+        : "Menu de acciones";
   const panelPath = user?.role === "admin" ? "/admin" : "/teacher";
 
   return (
@@ -97,7 +101,7 @@ function Header() {
               <Link to="/catalog" className="nav-link">
                 Catálogo
               </Link>
-              {isPrivileged && (
+              {isPrivileged ? (
                 <div className="nav-role-wrapper" ref={roleMenuRef}>
                   <button
                     className="nav-link nav-role-btn"
@@ -145,6 +149,32 @@ function Header() {
                     </div>
                   )}
                 </div>
+              ) : (
+                <div className="nav-role-wrapper" ref={roleMenuRef}>
+                  <button
+                    className="nav-link nav-role-btn"
+                    onClick={() => setRoleMenuOpen((prev) => !prev)}
+                    aria-expanded={roleMenuOpen}
+                  >
+                    Mi Grupo
+                    <span
+                      className={`nav-role-arrow${roleMenuOpen ? " nav-role-arrow--open" : ""}`}
+                    >
+                      ▾
+                    </span>
+                  </button>
+                  {roleMenuOpen && (
+                    <div className="nav-role-dropdown">
+                      <Link
+                        to="/groups/me"
+                        className="nav-role-item"
+                        onClick={() => setRoleMenuOpen(false)}
+                      >
+                        Mi Grupo
+                      </Link>
+                    </div>
+                  )}
+                </div>
               )}
               <button onClick={logout} className="nav-link">
                 Salir
@@ -180,7 +210,10 @@ function Header() {
                 >
                   Hola {user.name}
                 </Link>
-                <Link to="/dashboard" className="nav-mobile-link nav-link--with-badge">
+                <Link
+                  to="/dashboard"
+                  className="nav-mobile-link nav-link--with-badge"
+                >
                   Dashboard
                   {pendingCount > 0 && (
                     <span className="nav-badge">{pendingCount}</span>
@@ -189,7 +222,7 @@ function Header() {
                 <Link to="/catalog" className="nav-mobile-link">
                   Catálogo
                 </Link>
-                {isPrivileged && (
+                {isPrivileged ? (
                   <>
                     <div className="nav-mobile-section">{panelLabel}</div>
                     <Link
@@ -211,6 +244,14 @@ function Header() {
                       Nuevo curso
                     </Link>
                   </>
+                ) : (
+                  <Link
+                    to="/groups/me"
+                    className="nav-mobile-link"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Mi Grupo
+                  </Link>
                 )}
                 <button
                   onClick={() => {

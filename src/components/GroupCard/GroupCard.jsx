@@ -8,7 +8,7 @@ export function GroupCard({ group, onManage }) {
       </div>
       <h3 className="group-card-name">{group.name}</h3>
       <p className="group-card-members">
-        {group.total_members ?? 0} alumnos inscritos
+        {group.totalMembers ?? 0} alumnos inscritos
       </p>
       <button className="group-manage-btn" onClick={onManage}>
         Administrar

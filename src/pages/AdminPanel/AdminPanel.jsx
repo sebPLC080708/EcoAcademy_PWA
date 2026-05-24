@@ -39,7 +39,7 @@ export function AdminPanel() {
           </div>
           <div className="stat-card">
             <span className="stat-number">
-              {groups.reduce((acc, g) => acc + (g.total_members ?? 0), 0)}
+              {groups.reduce((acc, g) => acc + (g.totalMembers ?? 0), 0)}
             </span>
             <span className="stat-label">Alumnos</span>
           </div>

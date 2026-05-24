@@ -1,0 +1,277 @@
+.ugv-main {
+  min-height: 100vh;
+  background-color: #f5f7f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 3rem;
+}
+
+/* ─── Hero band ─────────────────────────────────────────────── */
+
+.ugv-hero {
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #e8f0e9;
+  padding: 2rem 2rem 1.75rem;
+  text-align: center;
+}
+
+.ugv-hero-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #4a7a52;
+  margin: 0 0 0.4rem;
+}
+
+.ugv-hero-name {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #1a2e1d;
+  margin: 0;
+}
+
+.ugv-hero-hr {
+  width: 50px;
+  height: 3px;
+  background: var(--color-accent);
+  border: none;
+  border-radius: 2px;
+  margin: 0.75rem auto 1.1rem;
+}
+
+.ugv-hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.ugv-hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.ugv-hero-stat strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2f6f3a;
+  line-height: 1;
+}
+
+.ugv-hero-stat span {
+  font-size: 0.8rem;
+  color: #6b8c72;
+}
+
+/* ─── Two-column content ─────────────────────────────────────── */
+
+.ugv-content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  max-width: 1100px;
+  width: 100%;
+  padding: 2rem;
+  align-items: start;
+}
+
+.ugv-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.ugv-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.ugv-section-header--spaced {
+  margin-top: 1.5rem;
+}
+
+.ugv-section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #4a7a52;
+  margin: 0;
+}
+
+.ugv-section-count {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+/* ─── Teacher section ────────────────────────────────────────── */
+
+.ugv-teacher-section {
+  margin-bottom: 0;
+}
+
+.ugv-teacher-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border: 1.5px solid #86efac;
+  border-radius: 12px;
+}
+
+.ugv-teacher-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(47, 111, 58, 0.18);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ugv-teacher-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ugv-teacher-avatar-initials {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #2f6f3a;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+.ugv-teacher-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ugv-teacher-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a2e1d;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ugv-teacher-username {
+  font-size: 0.78rem;
+  color: #4a7a52;
+  margin: 0.1rem 0 0;
+}
+
+.ugv-teacher-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2f6f3a;
+  background: rgba(47, 111, 58, 0.12);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ─── Members list ───────────────────────────────────────────── */
+
+.ugv-members-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* ─── Courses grid ───────────────────────────────────────────── */
+
+.ugv-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ─── Empty state ────────────────────────────────────────────── */
+
+.ugv-empty {
+  padding: 1.5rem;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+  background: white;
+  border-radius: 12px;
+  border: 1px dashed #d1d5db;
+}
+
+.ugv-no-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.ugv-no-group h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.ugv-no-group p {
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .ugv-content {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+    gap: 1.75rem;
+  }
+
+  .ugv-courses-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .ugv-hero {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+
+  .ugv-hero-name {
+    font-size: 1.5rem;
+  }
+
+  .ugv-hero-stats {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ugv-hero-name {
+    font-size: 1.3rem;
+  }
+
+  .ugv-content {
+    padding: 1rem;
+  }
+
+  .ugv-courses-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

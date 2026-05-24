@@ -53,3 +53,12 @@ export async function checkUserDiagnostic() {
     });
   return res.json();
 }
+
+export async function getUserById(id) {
+  const res = await fetch(`${BASE_URL}/user/${id}`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok)
+    throw new Response("Usuario no encontrado", { status: res.status });
+  return res.json();
+}

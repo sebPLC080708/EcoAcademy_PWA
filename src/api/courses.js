@@ -129,3 +129,17 @@ export async function deleteCourse(id) {
     throw new Response("Error al eliminar el curso", { status: res.status });
   return res.json();
 }
+
+export async function getUserCourses(id) {
+  const res = await fetch(`${BASE_URL}/courses/user/${id}`, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+  });
+  if (!res.ok)
+    throw new Response("Errorr al obtener cursos del usuario", {
+      status: res.status,
+    });
+  return res.json();
+}

@@ -1,0 +1,193 @@
+.ip-main {
+  min-height: 100vh;
+  background-color: #f5f7f5;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 3rem;
+}
+
+/* ─── Hero band — full width white ──────────────────────────── */
+
+.ip-hero {
+  background: white;
+  border-bottom: 1px solid #e8f0e9;
+  padding: 2.5rem 2rem;
+}
+
+.ip-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ip-hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ip-role-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #4a7a52;
+  margin: 0 0 0.4rem;
+}
+
+.ip-name {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #1a2e1d;
+  margin: 0 0 0.35rem;
+  line-height: 1.15;
+}
+
+.ip-school {
+  font-size: 0.9rem;
+  color: #4a7a52;
+  margin: 0;
+}
+
+/* ─── Avatar card (right of hero) ───────────────────────────── */
+
+.ip-avatar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.ip-avatar-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e8f0e9;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.ip-avatar-initials {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(47, 111, 58, 0.12);
+  color: #2f6f3a;
+  font-size: 2.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  border: 3px solid #e8f0e9;
+  letter-spacing: 0;
+}
+
+.ip-avatar-username {
+  font-size: 0.82rem;
+  color: #4a7a52;
+  margin: 0;
+}
+
+/* ─── Body — courses ─────────────────────────────────────────── */
+
+.ip-body {
+  flex: 1;
+  padding: 2rem;
+}
+
+.ip-body-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ip-courses-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.ip-courses-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #4a7a52;
+  margin: 0;
+}
+
+.ip-courses-count {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.ip-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 220px));
+  gap: 1.25rem;
+}
+
+.ip-course-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Empty state ────────────────────────────────────────────── */
+
+.ip-empty {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  border: 1px dashed #d1d5db;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .ip-hero {
+    padding: 2rem 1.25rem 1.75rem;
+  }
+
+  .ip-hero-inner {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ip-name {
+    font-size: 1.75rem;
+  }
+
+  .ip-avatar-img,
+  .ip-avatar-initials {
+    width: 96px;
+    height: 96px;
+    font-size: 2.2rem;
+  }
+
+  .ip-body {
+    padding: 1.25rem;
+  }
+
+  .ip-courses-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ip-name {
+    font-size: 1.5rem;
+  }
+
+  .ip-courses-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -50,6 +50,11 @@ router.post(
         "INSERT INTO groups (name, organization_id, created_by) VALUES ($1, $2, $3) RETURNING *",
         [name, orgId, req.user.id],
       );
+
+      await pool.query(
+        "INSERT INTO group_members (group_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING",
+        [result.rows[0].id, req.user.id],
+      );
       res.status(201).json(result.rows[0]);
     } catch (err) {
       console.error(err);
@@ -240,27 +245,62 @@ router.post(
   },
 );
 
-// GET /:id/members — list members (admin and teacher)
-router.get(
-  "/:id/members",
-  requireAuth,
-  requireRole("admin", "teacher"),
-  async (req, res) => {
-    try {
-      const result = await pool.query(
-        `SELECT u.id, u.name, u.email, u.username, u.profile_img
-         FROM group_members gm
-         JOIN users u ON u.id = gm.user_id
-         WHERE gm.group_id = $1`,
-        [req.params.id],
-      );
-      res.json(result.rows);
-    } catch (err) {
-      console.error(err);
-      res.status(500).json({ message: "Error al obtener los miembros" });
+// GET /my/:memberId — group the authenticated student belongs to (student only).
+// Returns group info + teacher's basic profile in one query.
+router.get("/my/:memberId", requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT
+         g.id,
+         g.name,
+         g.created_by,
+         u.name        AS teacher_name,
+         u.username    AS teacher_username,
+         u.profile_img AS teacher_profile_img
+       FROM groups g
+       INNER JOIN group_members gm ON g.id = gm.group_id
+       LEFT JOIN users u ON u.id = g.created_by
+       WHERE gm.user_id = $1`,
+      [req.params.memberId],
+    );
+    if (result.rows.length === 0) {
+      return res.json(null);
     }
-  },
-);
+    res.json(result.rows[0]);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error al obtener grupo" });
+  }
+});
+
+// GET /:id/members — list members
+// Admin/teacher: unrestricted. Student: only if they belong to that group.
+router.get("/:id/members", requireAuth, async (req, res) => {
+  try {
+    if (req.user.role === "student") {
+      const membership = await pool.query(
+        "SELECT 1 FROM group_members WHERE group_id = $1 AND user_id = $2",
+        [req.params.id, req.user.id],
+      );
+      if (membership.rows.length === 0) {
+        return res
+          .status(403)
+          .json({ message: "No eres miembro de este grupo" });
+      }
+    }
+    const result = await pool.query(
+      `SELECT u.id, u.name, u.email, u.username, u.profile_img
+       FROM group_members gm
+       JOIN users u ON u.id = gm.user_id
+       WHERE gm.group_id = $1`,
+      [req.params.id],
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error al obtener los miembros" });
+  }
+});
 
 // GET /:id/progress — student progress for all group courses (admin and teacher)
 router.get(
