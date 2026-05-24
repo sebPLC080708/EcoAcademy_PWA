@@ -129,6 +129,22 @@ router.patch("/:id/accept", requireAuth, async (req, res) => {
       [req.params.id],
     );
 
+    // Auto-join the user to the group's organization if they aren't already a member.
+    // Accepting a group invitation implies the inviter (teacher/admin) considers
+    // the user part of their organization.
+    const orgResult = await client.query(
+      `SELECT organization_id FROM groups WHERE id = $1`,
+      [invitation.group_id],
+    );
+    if (orgResult.rows.length > 0) {
+      await client.query(
+        `INSERT INTO organization_members (user_id, organization_id, role)
+         VALUES ($1, $2, 'student')
+         ON CONFLICT DO NOTHING`,
+        [req.user.id, orgResult.rows[0].organization_id],
+      );
+    }
+
     await client.query(
       `INSERT INTO group_members (group_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING`,
       [invitation.group_id, req.user.id],

@@ -21,7 +21,6 @@ function renderBlock(block, index) {
     case "callout":
       return (
         <div key={index} className="lecture-callout">
-          <span className="lecture-callout-icon">💡</span>
           <p className="lecture-callout-text">{block.text}</p>
         </div>
       );

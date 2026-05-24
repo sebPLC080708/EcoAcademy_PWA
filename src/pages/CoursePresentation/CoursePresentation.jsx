@@ -8,14 +8,6 @@ const LEVEL_LABEL = {
   avanzado: "Avanzado",
 };
 
-const LESSON_ICON = {
-  lecture: "📖",
-  video: "🎬",
-  quiz: "📝",
-  resource: "📎",
-  interactive: "🧩",
-};
-
 const LESSON_TYPE_LABEL = {
   lecture: "Lectura",
   video: "Video",
@@ -143,9 +135,6 @@ export function CoursePresentation() {
               {lessons.map((lesson, i) => (
                 <li key={lesson.id} className="cp-lesson-row">
                   <span className="cp-lesson-order">{i + 1}</span>
-                  <span className="cp-lesson-icon" aria-hidden="true">
-                    {LESSON_ICON[lesson.category] ?? "•"}
-                  </span>
                   <div className="cp-lesson-body">
                     <p className="cp-lesson-title">
                       {lesson.lessonContent?.title ??

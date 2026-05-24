@@ -87,7 +87,6 @@ export function MyContent() {
 
             {courses.length === 0 ? (
               <div className="mc-empty">
-                <span className="mc-empty-icon">📚</span>
                 <p>Aún no has creado ningún curso.</p>
                 <button
                   className="mc-cta-btn"
@@ -181,7 +180,6 @@ export function MyContent() {
 
             {loaderLessons.length === 0 ? (
               <div className="mc-empty">
-                <span className="mc-empty-icon">✏️</span>
                 <p>Aún no has creado ninguna lección.</p>
                 <button
                   className="mc-cta-btn"

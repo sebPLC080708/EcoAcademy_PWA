@@ -2,9 +2,11 @@ import "./Profile.css";
 import InfoField from "../../components/InfoField/InfoField";
 import { useLoaderData, useNavigate } from "react-router";
 import { useProfileForm } from "../../hooks/useProfileForm";
-import { updateUserProfile } from "../../api/user";
+import { updateUserProfile, changeUserPassword } from "../../api/user";
 import { useState } from "react";
 import { joinUserToOrganization } from "../../api/organizations";
+
+const EMPTY_PWD = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
 function Profile() {
   const { userInfo, userInOrg } = useLoaderData();
@@ -27,6 +29,44 @@ function Profile() {
   const navigate = useNavigate();
   const [submitError, setSubmitError] = useState(null);
   const [orgError, setOrgError] = useState(null);
+  const [showPwdOverlay, setShowPwdOverlay] = useState(false);
+  const [pwdForm, setPwdForm] = useState(EMPTY_PWD);
+  const [pwdError, setPwdError] = useState(null);
+  const [pwdSuccess, setPwdSuccess] = useState(null);
+  const [pwdSubmitting, setPwdSubmitting] = useState(false);
+
+  async function handleChangePassword(e) {
+    e.preventDefault();
+    setPwdError(null);
+    setPwdSuccess(null);
+
+    if (pwdForm.newPassword.length < 8) {
+      setPwdError("La nueva contraseña debe tener al menos 8 caracteres");
+      return;
+    }
+    if (pwdForm.newPassword !== pwdForm.confirmPassword) {
+      setPwdError("La nueva contraseña y su confirmación no coinciden");
+      return;
+    }
+
+    setPwdSubmitting(true);
+    try {
+      await changeUserPassword({
+        currentPassword: pwdForm.currentPassword,
+        newPassword: pwdForm.newPassword,
+      });
+      setPwdSuccess("Contraseña actualizada correctamente");
+      setPwdForm(EMPTY_PWD);
+      setTimeout(() => {
+        setShowPwdOverlay(false);
+        setPwdSuccess(null);
+      }, 1500);
+    } catch (err) {
+      setPwdError(err.message ?? "Error al cambiar contraseña");
+    } finally {
+      setPwdSubmitting(false);
+    }
+  }
 
   async function handleJoinOrg(e) {
     e.preventDefault();
@@ -80,6 +120,78 @@ function Profile() {
                 className="cancel-join-org-btn"
                 type="button"
                 onClick={() => setShowOverlay(false)}
+              >
+                Cancelar
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {showPwdOverlay && (
+        <div className="overlay-screen">
+          <div className="overlay-title-container">
+            <h3 className="overlay-title">Cambiar contraseña</h3>
+          </div>
+          <div className="join-org-form-container">
+            <form className="join-org-form" onSubmit={handleChangePassword}>
+              <input
+                className="join-org-input"
+                type="password"
+                placeholder="Contraseña actual"
+                value={pwdForm.currentPassword}
+                autoComplete="current-password"
+                onChange={(e) =>
+                  setPwdForm((prev) => ({
+                    ...prev,
+                    currentPassword: e.target.value,
+                  }))
+                }
+              />
+              <input
+                className="join-org-input"
+                type="password"
+                placeholder="Nueva contraseña (mín. 8)"
+                value={pwdForm.newPassword}
+                autoComplete="new-password"
+                onChange={(e) =>
+                  setPwdForm((prev) => ({
+                    ...prev,
+                    newPassword: e.target.value,
+                  }))
+                }
+              />
+              <input
+                className="join-org-input"
+                type="password"
+                placeholder="Confirmar nueva contraseña"
+                value={pwdForm.confirmPassword}
+                autoComplete="new-password"
+                onChange={(e) =>
+                  setPwdForm((prev) => ({
+                    ...prev,
+                    confirmPassword: e.target.value,
+                  }))
+                }
+              />
+              {pwdError && <p className="auth-error">{pwdError}</p>}
+              {pwdSuccess && <p className="pwd-success">{pwdSuccess}</p>}
+              <button
+                className="join-org-form-submit"
+                type="submit"
+                disabled={pwdSubmitting}
+              >
+                {pwdSubmitting ? "Guardando..." : "Actualizar contraseña"}
+              </button>
+              <button
+                className="cancel-join-org-btn"
+                type="button"
+                onClick={() => {
+                  setShowPwdOverlay(false);
+                  setPwdForm(EMPTY_PWD);
+                  setPwdError(null);
+                  setPwdSuccess(null);
+                }}
               >
                 Cancelar
               </button>
@@ -202,6 +314,13 @@ function Profile() {
               </button>
             </div>
           )}
+          <button
+            type="button"
+            className="change-pwd-btn"
+            onClick={() => setShowPwdOverlay(true)}
+          >
+            Cambiar contraseña
+          </button>
           <button
             className="submit-profile-info"
             type="submit"

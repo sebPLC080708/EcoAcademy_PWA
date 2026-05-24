@@ -1,4 +1,5 @@
 import { json, Router } from "express";
+import bcrypt from "bcryptjs";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
 import { requireRole } from "../middleware/requireRole.js";
@@ -89,6 +90,49 @@ router.put("/profile", requireAuth, async (req, res) => {
   } catch (err) {
     console.error(err);
     return res.status(500).json({ message: "Error al actualizar perfil" });
+  }
+});
+
+// PUT /api/user/password — change own password.
+// Requires the current password as proof of identity before updating.
+router.put("/password", requireAuth, async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+
+  if (!currentPassword || !newPassword) {
+    return res
+      .status(400)
+      .json({ message: "Contraseña actual y nueva son requeridas" });
+  }
+  if (newPassword.length < 8) {
+    return res
+      .status(400)
+      .json({ message: "La nueva contraseña debe tener al menos 8 caracteres" });
+  }
+
+  try {
+    const result = await pool.query(
+      "SELECT password FROM users WHERE id = $1",
+      [req.user.id],
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ message: "Usuario no encontrado" });
+    }
+
+    const match = await bcrypt.compare(currentPassword, result.rows[0].password);
+    if (!match) {
+      return res.status(401).json({ message: "Contraseña actual incorrecta" });
+    }
+
+    const hashed = await bcrypt.hash(newPassword, 10);
+    await pool.query("UPDATE users SET password = $1 WHERE id = $2", [
+      hashed,
+      req.user.id,
+    ]);
+
+    return res.json({ message: "Contraseña actualizada" });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error al cambiar contraseña" });
   }
 });
 

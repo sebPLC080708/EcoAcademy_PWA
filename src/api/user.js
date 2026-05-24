@@ -54,6 +54,22 @@ export async function checkUserDiagnostic() {
   return res.json();
 }
 
+export async function changeUserPassword({ currentPassword, newPassword }) {
+  const res = await fetch(`${BASE_URL}/user/password`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${getToken()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message ?? "Error al cambiar contraseña");
+  }
+  return res.json();
+}
+
 export async function getUserById(id) {
   const res = await fetch(`${BASE_URL}/user/${id}`, {
     headers: { Authorization: `Bearer ${getToken()}` },

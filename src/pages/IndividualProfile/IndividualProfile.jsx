@@ -1,6 +1,7 @@
 import "./IndividualProfile.css";
-import { useLoaderData } from "react-router";
+import { useLoaderData, useNavigate } from "react-router";
 import CourseCard from "../../components/CourseCard/CourseCard";
+import { useAuth } from "../../hooks/useAuth";
 
 const ROLE_LABEL = {
   student: "Estudiante",
@@ -10,8 +11,12 @@ const ROLE_LABEL = {
 
 export function IndividualProfile() {
   const { user, courses } = useLoaderData();
+  const { user: authUser } = useAuth();
+  const navigate = useNavigate();
 
   if (!user) return null;
+
+  const isOwnProfile = authUser?.id === user.id;
 
   const initials = user.name
     .split(" ")
@@ -30,6 +35,15 @@ export function IndividualProfile() {
             <p className="ip-role-label">{roleLabel}</p>
             <h1 className="ip-name">{user.name}</h1>
             {user.school && <p className="ip-school">{user.school}</p>}
+            {isOwnProfile && (
+              <button
+                type="button"
+                className="ip-edit-btn"
+                onClick={() => navigate("/profile")}
+              >
+                Editar perfil
+              </button>
+            )}
           </div>
 
           <div className="ip-avatar-card">

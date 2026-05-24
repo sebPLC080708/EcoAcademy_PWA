@@ -50,9 +50,6 @@ export function UserGroupView() {
     return (
       <section className="ugv-main">
         <div className="ugv-no-group">
-          <span className="ugv-no-group-icon" aria-hidden="true">
-            {inOrg ? "👥" : "🏛️"}
-          </span>
           <h2>
             {inOrg
               ? "Aún no perteneces a ningún grupo"

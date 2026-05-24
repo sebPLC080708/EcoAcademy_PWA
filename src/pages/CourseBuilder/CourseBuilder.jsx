@@ -190,7 +190,6 @@ export function CourseBuilder() {
             </div>
             {curriculum.length === 0 ? (
               <div className="cb-empty">
-                <span className="cb-empty-icon">📋</span>
                 <p>
                   El curriculum esta vacio. Agrega lecciones desde la
                   biblioteca.
@@ -246,7 +245,6 @@ export function CourseBuilder() {
             </div>
             {lessons.length === 0 ? (
               <div className="cb-empty">
-                <span className="cb-empty-icon">📚</span>
                 <p>No hay lecciones creadas aun.</p>
               </div>
             ) : (

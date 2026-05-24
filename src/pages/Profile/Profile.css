@@ -136,6 +136,37 @@
   margin-top: 0;
 }
 
+.change-pwd-btn {
+  margin-top: 0.75rem;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  transition: background-color 0.15s, color 0.15s;
+  width: 100%;
+}
+
+.change-pwd-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.pwd-success {
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0;
+}
+
 .info-row {
   flex: 1;
   max-width: 600px;

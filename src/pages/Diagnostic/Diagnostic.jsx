@@ -81,7 +81,6 @@ export function Diagnostic() {
           <div className="diag-overlay-card">
             {recommendedCourses.length === 0 ? (
               <>
-                <div className="diag-overlay-icon">🌿</div>
                 <h2 className="diag-overlay-title">¡Excelente resultado!</h2>
                 <p className="diag-overlay-subtitle">
                   Respondiste todas las preguntas correctamente. Tienes una base
@@ -91,7 +90,6 @@ export function Diagnostic() {
               </>
             ) : (
               <>
-                <div className="diag-overlay-icon">📚</div>
                 <h2 className="diag-overlay-title">Tus áreas de refuerzo</h2>
                 <p className="diag-overlay-subtitle">
                   Basándonos en tus respuestas, te recomendamos estos cursos
