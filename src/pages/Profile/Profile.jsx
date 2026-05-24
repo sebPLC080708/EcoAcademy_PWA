@@ -16,6 +16,7 @@ function Profile() {
     getChangedFields,
     handleImageChange,
     profileImg,
+    uploading,
     fileInputRef,
     showOverlay,
     setShowOverlay,
@@ -91,9 +92,9 @@ function Profile() {
           className="pic-container"
           onClick={() => fileInputRef.current.click()}
         >
-          {profileImg || userInfo.profile_img ? (
+          {profileImg || userInfo.profileImg ? (
             <img
-              src={profileImg || userInfo.profile_img}
+              src={profileImg || userInfo.profileImg}
               alt="Foto de perfil"
               className="profile-pic"
             />
@@ -163,8 +164,12 @@ function Profile() {
               Unirse a una organizacion
             </button>
           )}
-          <button className="submit-profile-info" type="submit">
-            Guardar cambios
+          <button
+            className="submit-profile-info"
+            type="submit"
+            disabled={uploading}
+          >
+            {uploading ? "Subiendo imagen..." : "Guardar cambios"}
           </button>
         </form>
       </div>

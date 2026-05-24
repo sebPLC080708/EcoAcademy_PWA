@@ -9,13 +9,13 @@ export function useProfileForm(initialData) {
     email: initialData.email,
     school: initialData.school,
     username: initialData.username,
-    profile_img: initialData.profile_img,
   });
 
   const [showOverlay, setShowOverlay] = useState(false);
   const [orgCode, setOrgCode] = useState("");
   const [errors, setErrors] = useState({});
-  const [profileImg, setProfileImg] = useState(initialData.profile_img);
+  const [profileImg, setProfileImg] = useState(initialData.profileImg);
+  const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef(null);
 
   function validate(field, value) {
@@ -40,7 +40,6 @@ export function useProfileForm(initialData) {
   function validateAll() {
     const newErrors = {};
     Object.keys(formData).forEach((field) => {
-      if (field === "profile_img") return;
       const error = validators[field]?.(formData[field]);
       if (error) newErrors[field] = error;
     });
@@ -62,19 +61,19 @@ export function useProfileForm(initialData) {
     const file = e.target.files[0];
     if (!file) return;
 
-    // Show a local blob preview immediately while upload happens
     const blobUrl = URL.createObjectURL(file);
     setProfileImg(blobUrl);
+    setUploading(true);
 
     try {
       const url = await uploadProfileImage(file);
-      // Auto-save the new URL to the DB — no need to click "Guardar cambios"
       await updateUserProfile({ profile_img: url });
       setProfileImg(url);
-      setFormData((prev) => ({ ...prev, profile_img: url }));
     } catch (err) {
       console.error("Error al subir imagen:", err.message);
-      setProfileImg(initialData.profile_img);
+      setProfileImg(initialData.profileImg);
+    } finally {
+      setUploading(false);
     }
   }
 
@@ -86,6 +85,7 @@ export function useProfileForm(initialData) {
     getChangedFields,
     handleImageChange,
     profileImg,
+    uploading,
     fileInputRef,
     showOverlay,
     setShowOverlay,

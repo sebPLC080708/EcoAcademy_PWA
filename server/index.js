@@ -2,8 +2,6 @@ import express from "express";
 import { camelCaseMiddleware } from "./middleware/snakeToCamelParser.js";
 import cors from "cors";
 import dotenv from "dotenv";
-import { fileURLToPath } from "url";
-import path from "path";
 import authRoutes from "./routes/auth.js";
 import courseRoutes from "./routes/courses.js";
 import userRoutes from "./routes/users.js";
@@ -16,9 +14,6 @@ import lessonsRouter from "./routes/lessons.js";
 import invitationsRouter from "./routes/invitations.js";
 
 dotenv.config();
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -37,9 +32,6 @@ app.use("/api/groups", groupRouter);
 app.use("/api/diagnostic", diagnosticRouter);
 app.use("/api/lessons", lessonsRouter);
 app.use("/api/invitations", invitationsRouter);
-// Absolute path anchored to this file's directory — works regardless of CWD
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-
 app.listen(PORT, () => {
   console.log(`Server running on port http://localhost:${PORT}`);
 });
