@@ -58,10 +58,8 @@ export function UserGroupView() {
         <hr className="ugv-hero-hr" />
         <div className="ugv-hero-stats">
           <div className="ugv-hero-stat">
-            <strong>{groupMembers.length}</strong>
-            <span>
-              {groupMembers.length === 1 ? "compañero" : "compañeros"}
-            </span>
+            <strong>{groupMembers.length - 1}</strong>
+            <span>{groupMembers.length === 1 ? "Alumno" : "Alumnos"}</span>
           </div>
           <div className="ugv-hero-stat">
             <strong>{groupCourses.length}</strong>
