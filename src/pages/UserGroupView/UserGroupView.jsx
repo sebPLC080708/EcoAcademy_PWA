@@ -82,18 +82,21 @@ export function UserGroupView() {
           )}
 
           <div className="ugv-section-header ugv-section-header--spaced">
-            <h2 className="ugv-section-title">Compañeros</h2>
-            <span className="ugv-section-count">{groupMembers.length}</span>
+            <h2 className="ugv-section-title">Alumnos</h2>
+            <span className="ugv-section-count">{groupMembers.length - 1}</span>
           </div>
           {groupMembers.length > 0 ? (
             <div className="ugv-members-grid">
-              {groupMembers.map((member) => (
-                <MemberCardV2
-                  key={member.id}
-                  member={member}
-                  onClick={(id) => navigate(`/users/${id}`)}
-                />
-              ))}
+              {groupMembers.map((member) => {
+                if (member.role === "teacher") return;
+                return (
+                  <MemberCardV2
+                    key={member.id}
+                    member={member}
+                    onClick={(id) => navigate(`/users/${id}`)}
+                  />
+                );
+              })}
             </div>
           ) : (
             <p className="ugv-empty">No hay compañeros en este grupo aún.</p>

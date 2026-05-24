@@ -289,7 +289,7 @@ router.get("/:id/members", requireAuth, async (req, res) => {
       }
     }
     const result = await pool.query(
-      `SELECT u.id, u.name, u.email, u.username, u.profile_img
+      `SELECT u.id, u.name, u.email, u.username, u.profile_img, u.role
        FROM group_members gm
        JOIN users u ON u.id = gm.user_id
        WHERE gm.group_id = $1`,
