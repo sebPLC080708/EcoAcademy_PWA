@@ -13,9 +13,9 @@ export function Diagnostic() {
     selectedOption,
     setSelectedOption,
     showOverlay,
-    quizFinished,
     recommendedCourses,
     skipDiagnostic,
+    finishDiagnostic,
   } = useDiagnostic(questionsArray.length);
   const currentQuestion = questionsArray[currentIndex];
 
@@ -111,7 +111,7 @@ export function Diagnostic() {
 
             <button
               className="diag-overlay-cta"
-              onClick={() => skipDiagnostic()}
+              onClick={() => finishDiagnostic("/catalog")}
             >
               Ver catálogo completo
             </button>

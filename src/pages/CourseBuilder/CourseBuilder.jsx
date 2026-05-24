@@ -2,6 +2,7 @@ import { useLoaderData, useNavigate } from "react-router";
 import { LessonItem } from "../../components/LessonItem/LessonItem.jsx";
 import { useCourseBuilder } from "../../hooks/useCourseBuilder";
 import { LessonPreview } from "../../components/LessonPreview/LessonPreview.jsx";
+import { ListEditor } from "../../components/ListEditor/ListEditor.jsx";
 import "./CourseBuilder.css";
 import InfoField from "../../components/InfoField/InfoField.jsx";
 
@@ -23,6 +24,8 @@ export function CourseBuilder() {
     handleDeleteFromCurriculum,
     handleSubmit,
     handleCourseFormChange,
+    handleListAdd,
+    handleListRemove,
     overlay,
     handleShowLessonPreview,
     handleClosePreview,
@@ -135,6 +138,31 @@ export function CourseBuilder() {
                 }
                 onBlur={null}
               />
+
+              <ListEditor
+                label="Lo que aprenderás"
+                placeholder="Ej: Identificar los ciclos del agua..."
+                items={courseForm.objectives ?? []}
+                onAdd={(v) => handleListAdd("objectives", v)}
+                onRemove={(i) => handleListRemove("objectives", i)}
+              />
+
+              <ListEditor
+                label="Requisitos previos"
+                placeholder="Ej: Conocimientos básicos de ciencias..."
+                items={courseForm.requirements ?? []}
+                onAdd={(v) => handleListAdd("requirements", v)}
+                onRemove={(i) => handleListRemove("requirements", i)}
+              />
+
+              <ListEditor
+                label="¿Para quién es este curso?"
+                placeholder="Ej: Estudiantes de bachillerato..."
+                items={courseForm.target_audience ?? []}
+                onAdd={(v) => handleListAdd("target_audience", v)}
+                onRemove={(i) => handleListRemove("target_audience", i)}
+              />
+
               <div className="cb-form-footer">
                 {curriculum.length === 0 && (
                   <p className="cb-hint">

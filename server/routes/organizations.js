@@ -83,7 +83,16 @@ router.get("/me", requireAuth, requireRole("admin"), async (req, res) => {
 router.get("/members/individual", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT * FROM organization_members WHERE user_id = $1`,
+      `SELECT
+         om.user_id,
+         om.organization_id,
+         om.role,
+         om.joined_at,
+         o.name AS organization_name,
+         o.code AS organization_code
+       FROM organization_members om
+       INNER JOIN organizations o ON o.id = om.organization_id
+       WHERE om.user_id = $1`,
       [req.user.id],
     );
     res.json(result.rows[0] ?? null);

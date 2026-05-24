@@ -79,6 +79,12 @@ export function AuthProvider({ children }) {
     setUser(user);
   }
 
+  // Updates the local user state after the diagnostic is completed, so the
+  // Header can stop showing the "Diagnóstico" CTA without a page reload.
+  function markDiagnosticTaken() {
+    setUser((prev) => (prev ? { ...prev, hasTakenDiagnostic: true } : prev));
+  }
+
   const value = {
     user: user,
     isAuthenticated: user !== null,
@@ -87,6 +93,7 @@ export function AuthProvider({ children }) {
     signup,
     pendingInvitationCount,
     setPendingInvitationCount,
+    markDiagnosticTaken,
   };
 
   // AuthContext genera un componente especial que tiene un prop de value al cual se le asignara el valor deseado para el objeto de contexto

@@ -3,7 +3,7 @@ import { useLoaderData, useNavigate } from "react-router";
 import { MemberCardV2 } from "../../components/MemberCardV2/MemberCardV2";
 import CourseCard from "../../components/CourseCard/CourseCard";
 
-function TeacherCard({ teacher }) {
+function TeacherCard({ teacher, onClick }) {
   const initials = teacher.name
     .split(" ")
     .slice(0, 2)
@@ -12,7 +12,11 @@ function TeacherCard({ teacher }) {
     .toUpperCase();
 
   return (
-    <div className="ugv-teacher-card">
+    <button
+      type="button"
+      className="ugv-teacher-card"
+      onClick={() => onClick(teacher.id)}
+    >
       <div className="ugv-teacher-avatar">
         {teacher.profileImg ? (
           <img
@@ -31,20 +35,41 @@ function TeacherCard({ teacher }) {
         )}
       </div>
       <span className="ugv-teacher-badge">Docente</span>
-    </div>
+      <span className="ugv-teacher-chevron" aria-hidden="true">›</span>
+    </button>
   );
 }
 
 export function UserGroupView() {
-  const { group, groupMembers, groupCourses, teacher } = useLoaderData();
+  const { group, groupMembers, groupCourses, teacher, userInOrg } =
+    useLoaderData();
   const navigate = useNavigate();
 
   if (!group) {
+    const inOrg = !!userInOrg;
     return (
       <section className="ugv-main">
         <div className="ugv-no-group">
-          <h2>No perteneces a ningún grupo</h2>
-          <p>Contacta a tu docente para que te agregue a un grupo.</p>
+          <span className="ugv-no-group-icon" aria-hidden="true">
+            {inOrg ? "👥" : "🏛️"}
+          </span>
+          <h2>
+            {inOrg
+              ? "Aún no perteneces a ningún grupo"
+              : "No perteneces a ninguna organización"}
+          </h2>
+          <p>
+            {inOrg
+              ? "Tu docente debe invitarte a un grupo. Revisa tu Dashboard si tienes invitaciones pendientes."
+              : "Para acceder a un grupo, primero únete a una organización desde tu perfil con el código que te dio tu docente."}
+          </p>
+          <button
+            type="button"
+            className="ugv-no-group-cta"
+            onClick={() => navigate(inOrg ? "/dashboard" : "/profile")}
+          >
+            {inOrg ? "Ir al Dashboard" : "Ir a mi perfil"}
+          </button>
         </div>
       </section>
     );
@@ -75,7 +100,10 @@ export function UserGroupView() {
               <div className="ugv-section-header">
                 <h2 className="ugv-section-title">Docente</h2>
               </div>
-              <TeacherCard teacher={teacher} />
+              <TeacherCard
+                teacher={teacher}
+                onClick={(id) => navigate(`/users/${id}`)}
+              />
             </div>
           )}
 

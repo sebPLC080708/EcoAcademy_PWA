@@ -61,13 +61,16 @@ export function Catalog() {
                 <span>Mostrando {courses.length} cursos disponibles</span>
               </div>
               <div className="catalog-grid">
-                {courses.map((card) => (
-                  <CourseCard
-                    key={card.id}
-                    course={card}
-                    url={`/courses/${card.id}/presentation`}
-                  />
-                ))}
+                {courses.map((card) => {
+                  console.log(card);
+                  return (
+                    <CourseCard
+                      key={card.id}
+                      course={card}
+                      url={`/courses/${card.id}/presentation`}
+                    />
+                  );
+                })}
               </div>
             </>
           ) : (

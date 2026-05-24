@@ -16,6 +16,7 @@ export async function groupManagerLoader({ params }) {
       getGroupProgress(id),
       getGroupInvitations(id),
     ]);
+
     return { group, members, students, groupInvitations };
   } catch (e) {
     if (e instanceof Response && e.status === 401) return null;

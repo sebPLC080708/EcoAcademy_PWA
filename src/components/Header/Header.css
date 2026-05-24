@@ -284,6 +284,31 @@ button.nav-link:hover {
   color: #e5f7ea;
 }
 
+/* ─── CTA link (diagnóstico pendiente) ─── */
+.nav-link--cta {
+  background: rgba(249, 115, 22, 0.95);
+  color: #ffffff !important;
+  font-weight: 700;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.35);
+}
+
+.nav-link--cta:hover {
+  background: #ea580c !important;
+  transform: translateY(-1px);
+}
+
+.nav-mobile-link--cta {
+  color: #fed7aa;
+  font-weight: 700;
+}
+
+.nav-mobile-link--cta:hover {
+  background: rgba(249, 115, 22, 0.18);
+  color: #ffedd5;
+}
+
 /* ─── Notification badge ─── */
 
 .nav-link--with-badge {

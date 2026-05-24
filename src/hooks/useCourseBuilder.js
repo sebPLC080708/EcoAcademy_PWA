@@ -11,20 +11,41 @@ import { useNavigate } from "react-router";
 import { useState } from "react";
 import validators from "../utils/validators.js";
 
+const EMPTY_FORM = (authorName) => ({
+  title: "",
+  description: "",
+  author: authorName,
+  hours: "",
+  level: "basico",
+  category: "",
+  image_url: "",
+  objectives: [],
+  requirements: [],
+  target_audience: [],
+});
+
+function normalizeInitialCourse(initialCourse, authorName) {
+  if (!initialCourse) return EMPTY_FORM(authorName);
+  return {
+    ...initialCourse,
+    objectives: Array.isArray(initialCourse.objectives)
+      ? initialCourse.objectives
+      : [],
+    requirements: Array.isArray(initialCourse.requirements)
+      ? initialCourse.requirements
+      : [],
+    target_audience: Array.isArray(initialCourse.targetAudience)
+      ? initialCourse.targetAudience
+      : Array.isArray(initialCourse.target_audience)
+        ? initialCourse.target_audience
+        : [],
+  };
+}
+
 export function useCourseBuilder({ initialCourse, initialCurriculum }) {
   const { user } = useAuth();
-  const [courseForm, setCourseForm] = useState(
-    initialCourse
-      ? initialCourse
-      : {
-          title: "",
-          description: "",
-          author: user.name,
-          hours: "",
-          level: "basico",
-          category: "",
-          image_url: "",
-        },
+  const [courseForm, setCourseForm] = useState(() =>
+    normalizeInitialCourse(initialCourse, user.name),
   );
   const [curriculum, setCurriculum] = useState(
     initialCurriculum ? initialCurriculum : [],
@@ -77,7 +98,32 @@ export function useCourseBuilder({ initialCourse, initialCurriculum }) {
 
   function handleCourseFormChange(field, value) {
     setCourseForm((prev) => ({ ...prev, [field]: value }));
-    // validate(field, value);
+  }
+
+  // ── List field helpers (objectives, requirements, target_audience) ──
+  function handleListAdd(field, value) {
+    const trimmed = value.trim();
+    if (!trimmed) return;
+    setCourseForm((prev) => ({
+      ...prev,
+      [field]: [...(prev[field] ?? []), trimmed],
+    }));
+  }
+
+  function handleListRemove(field, indexToRemove) {
+    setCourseForm((prev) => ({
+      ...prev,
+      [field]: (prev[field] ?? []).filter((_, i) => i !== indexToRemove),
+    }));
+  }
+
+  function handleListEdit(field, indexToEdit, newValue) {
+    setCourseForm((prev) => ({
+      ...prev,
+      [field]: (prev[field] ?? []).map((item, i) =>
+        i === indexToEdit ? newValue : item,
+      ),
+    }));
   }
 
   async function handleSubmit(e) {
@@ -85,18 +131,34 @@ export function useCourseBuilder({ initialCourse, initialCurriculum }) {
     const isEditing = !!initialCourse?.id;
     if (curriculum.length === 0) return;
     setSubmitting(true);
-    if (isEditing) {
-      const result = await updateCourse(courseForm.id, courseForm);
-      //Logica pendiente
-      navigate("/my-content");
-    }
+
+    // Strip empty list entries before submitting
+    const cleanLists = {
+      objectives: (courseForm.objectives ?? []).filter((s) => s.trim()),
+      requirements: (courseForm.requirements ?? []).filter((s) => s.trim()),
+      target_audience: (courseForm.target_audience ?? []).filter((s) =>
+        s.trim(),
+      ),
+    };
+
     try {
+      if (isEditing) {
+        await updateCourse(courseForm.id, {
+          ...courseForm,
+          ...cleanLists,
+          hours: courseForm.hours ? parseInt(courseForm.hours, 10) : null,
+        });
+        navigate("/my-content");
+        return;
+      }
+
       const course = await createCourse({
         ...courseForm,
+        ...cleanLists,
         hours: courseForm.hours ? parseInt(courseForm.hours, 10) : null,
       });
       for (let i = 0; i < curriculum.length; i++) {
-        await addLessonToCourse(course.id, curriculum[i].id, i + 1); // POST secuencial
+        await addLessonToCourse(course.id, curriculum[i].id, i + 1);
       }
       const { role } = getTokenPayload();
       navigate(role === "admin" ? "/admin" : "/teacher");
@@ -127,6 +189,9 @@ export function useCourseBuilder({ initialCourse, initialCurriculum }) {
     handleMoveDown,
     handleSubmit,
     handleCourseFormChange,
+    handleListAdd,
+    handleListRemove,
+    handleListEdit,
     overlay,
     handleShowLessonPreview,
     handleClosePreview,

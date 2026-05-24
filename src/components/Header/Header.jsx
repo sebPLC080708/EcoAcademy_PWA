@@ -57,6 +57,8 @@ function Header() {
   }, [roleMenuOpen]);
 
   const isPrivileged = user?.role === "admin" || user?.role === "teacher";
+  const isStudent = user?.role === "student";
+  const showDiagnosticCta = isStudent && user?.hasTakenDiagnostic === false;
   const panelLabel =
     user?.role === "admin"
       ? "Panel de administrador"
@@ -101,6 +103,11 @@ function Header() {
               <Link to="/catalog" className="nav-link">
                 Catálogo
               </Link>
+              {showDiagnosticCta && (
+                <Link to="/diagnostic" className="nav-link nav-link--cta">
+                  Diagnóstico
+                </Link>
+              )}
               {isPrivileged ? (
                 <div className="nav-role-wrapper" ref={roleMenuRef}>
                   <button
@@ -222,6 +229,14 @@ function Header() {
                 <Link to="/catalog" className="nav-mobile-link">
                   Catálogo
                 </Link>
+                {showDiagnosticCta && (
+                  <Link
+                    to="/diagnostic"
+                    className="nav-mobile-link nav-mobile-link--cta"
+                  >
+                    Diagnóstico
+                  </Link>
+                )}
                 {isPrivileged ? (
                   <>
                     <div className="nav-mobile-section">{panelLabel}</div>

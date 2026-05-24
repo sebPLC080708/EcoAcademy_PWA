@@ -18,7 +18,9 @@ export function GroupManager() {
   const { group, members, students, groupInvitations } = useLoaderData();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [pendingInvitations, setPendingInvitations] = useState(groupInvitations ?? []);
+  const [pendingInvitations, setPendingInvitations] = useState(
+    groupInvitations ?? [],
+  );
 
   const {
     showUserForm,
@@ -62,7 +64,7 @@ export function GroupManager() {
         </div>
         <div className="gm-stats">
           <div className="gm-stat-card">
-            <span className="gm-stat-number">{members.length}</span>
+            <span className="gm-stat-number">{members.length - 1}</span>
             <span className="gm-stat-label">Alumnos</span>
           </div>
           <div className="gm-stat-card">
@@ -77,7 +79,7 @@ export function GroupManager() {
         <div className="gm-section-header">
           <h2 className="gm-section-title">
             {members.length > 0
-              ? `${members.length} alumno${members.length !== 1 ? "s" : ""} en el grupo`
+              ? `${members.length - 1} alumno${members.length !== 1 ? "s" : ""} en el grupo`
               : "Sin alumnos aún"}
           </h2>
           <div className="gm-action-btns">
@@ -126,15 +128,18 @@ export function GroupManager() {
 
         {members.length > 0 ? (
           <div className="gm-members-grid">
-            {members.map((member) => (
-              <MemberCard
-                key={member.id}
-                member={member}
-                onClick={() =>
-                  handleKickUser(() => navigate(0), group.id, member.id)
-                }
-              />
-            ))}
+            {members.map((member) => {
+              if (member.role === "teacher") return;
+              return (
+                <MemberCard
+                  key={member.id}
+                  member={member}
+                  onClick={() =>
+                    handleKickUser(() => navigate(0), group.id, member.id)
+                  }
+                />
+              );
+            })}
           </div>
         ) : (
           <div className="gm-members-empty">

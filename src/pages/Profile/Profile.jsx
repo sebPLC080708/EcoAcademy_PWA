@@ -154,15 +154,53 @@ function Profile() {
           />
           {submitError && <p className="auth-error">{submitError}</p>}
           {userInOrg ? (
-            <p className="system-info">Ya estas en una organizacion</p>
+            <div className="org-info-card">
+              <div className="org-info-header">
+                <span className="org-info-icon" aria-hidden="true"></span>{" "}
+                {/* Agregar feature de subir logo de organizacion*/}
+                <div className="org-info-text">
+                  <p className="org-info-label">Organización</p>
+                  <p className="org-info-name">
+                    {userInOrg.organizationName ?? "Tu organización"}
+                  </p>
+                </div>
+              </div>
+              <dl className="org-info-meta">
+                <div className="org-info-meta-row">
+                  <dt>Código</dt>
+                  <dd>{userInOrg.organizationCode ?? "—"}</dd>
+                </div>
+                <div className="org-info-meta-row">
+                  <dt>Te uniste</dt>
+                  <dd>
+                    {userInOrg.joinedAt
+                      ? new Date(userInOrg.joinedAt).toLocaleDateString(
+                          "es-MX",
+                          { year: "numeric", month: "long", day: "numeric" },
+                        )
+                      : "—"}
+                  </dd>
+                </div>
+                <div className="org-info-meta-row">
+                  <dt>Rol</dt>
+                  <dd>{userInOrg.role ?? "miembro"}</dd>
+                </div>
+              </dl>
+            </div>
           ) : (
-            <button
-              className="join-org-btn"
-              type="button"
-              onClick={() => setShowOverlay(!showOverlay)}
-            >
-              Unirse a una organizacion
-            </button>
+            <div className="join-org-block">
+              <p className="join-org-hint">
+                ¿Tu escuela usa EcoAcademy? Ingresa el código que te dieron para
+                unirte y aparecer en tu grupo.
+              </p>
+              <button
+                className="join-org-btn"
+                type="button"
+                onClick={() => setShowOverlay(!showOverlay)}
+              >
+                Unirse a una organización
+              </button>
+            </div>
           )}
           <button
             className="submit-profile-info"

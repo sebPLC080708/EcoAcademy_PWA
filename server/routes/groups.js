@@ -329,7 +329,7 @@ router.get(
          JOIN courses c ON c.id = gc.course_id
          LEFT JOIN enrollments e
            ON e.user_id = u.id AND e.course_id = c.id
-         WHERE gm.group_id = $1 AND gc.group_id = $1
+         WHERE gm.group_id = $1 AND gc.group_id = $1 AND u.role != 'teacher'
          GROUP BY u.id, u.name, u.email, u.profile_img
          ORDER BY u.name`,
         [req.params.id],

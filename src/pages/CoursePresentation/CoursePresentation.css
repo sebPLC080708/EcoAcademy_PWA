@@ -1,179 +1,409 @@
-/* CoursePresentation.css */
+/* ═══════════════════════════════════════════════════════════════
+   CoursePresentation — layout tipo Coursera/Udemy
+   ═══════════════════════════════════════════════════════════════ */
 
-:root {
-  --primary-green: #36783f;
-  --dark-bg: #111b27; /* Azul oscuro coherente con tus capturas */
-  --text-main: #ffffff;
-  --text-muted: #d1d5db;
-  --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+.cp-shell {
+  min-height: 100vh;
+  background: #f8fafc;
 }
 
-.coursePresentaion-layout {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 3rem;
-  padding: 4rem 8%; /* Más aire lateral para un look profesional */
+/* ─── HERO ───────────────────────────────────────────────────── */
+.cp-hero {
   background: linear-gradient(135deg, #1a2e35 0%, #0f172a 100%);
-  color: var(--text-main);
-  align-items: center;
+  color: #fff;
+  padding: 3.5rem 1.5rem 4rem;
 }
 
-/* Columna de Texto */
-.coursePresentation-Info-column {
+.cp-hero-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.cp-hero-text {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
-.coursePresentation-title {
-  font-size: 3rem; /* Título más imponente */
+.cp-hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #4ade80;
+}
+
+.cp-hero-title {
+  font-size: 2.6rem;
   font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0;
 }
 
-.coursePresentation-description-container {
-  font-size: 1.15rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  max-width: 90%;
+.cp-hero-description {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0;
+  max-width: 620px;
 }
 
-.coursePresentation-author-container,
-.coursePresentation-hours-container {
-  font-size: 1rem;
-  color: #9ca3af;
+.cp-hero-meta {
   display: flex;
   align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
 }
 
-/* Columna de Imagen y Botón */
-.imgage-btn-column {
-  position: relative;
+.cp-hero-meta-item {
   display: flex;
   flex-direction: column;
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
+  gap: 0.1rem;
+  line-height: 1.2;
 }
 
-.coursePresentation-image-container {
+.cp-hero-meta-item strong {
+  font-size: 1.15rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.cp-hero-meta-item span {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cp-hero-meta-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.cp-hero-author {
+  font-size: 0.92rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.cp-hero-author strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ─── Hero card (sticky enroll card) ─── */
+.cp-hero-card {
+  background: #fff;
+  color: #0f172a;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  position: sticky;
+  top: 90px;
+}
+
+.cp-hero-card-image {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 16px 16px 0 0; /* Bordes redondeados arriba */
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1e293b;
 }
 
-.coursePresentation-image {
+.cp-hero-card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
 }
 
-/* La tarjeta blanca inferior (Floating Card) */
-.enroll-btn-container {
-  width: 100%;
-  background: #ffffff;
-  padding: 2rem;
-  border-radius: 0 0 16px 16px; /* Unión perfecta con la imagen */
-  box-sizing: border-box;
+.cp-hero-card-body {
+  padding: 1.5rem;
 }
 
-.enroll-btn {
+.cp-enroll-btn {
   width: 100%;
-  padding: 1.1rem;
-  font-size: 1.1rem;
+  padding: 0.95rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 700;
-  background: var(--primary-green);
-  color: white;
+  background: #36783f;
+  color: #fff;
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  text-transform: none;
+  transition: background 0.2s ease, transform 0.1s ease,
+    box-shadow 0.2s ease;
 }
 
-.enroll-btn:hover {
+.cp-enroll-btn:hover {
   background: #2d6334;
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: 0 10px 20px rgba(54, 120, 63, 0.3);
 }
 
-.course-meta {
-  font-size: 0.9rem;
-  color: #6b7280;
-  text-align: center;
-  margin-top: 1rem;
-  font-weight: 500;
-}
-
-/* Sección Inferior */
-.learning-section {
-  background: #f8fafc;
-  padding: 4rem 8%;
-  display: block; /* Cambiado de grid para manejar el título mejor */
-}
-
-.learning-section::before {
-  content: "Lo que aprenderás";
-  display: block;
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 2.5rem;
-  color: #0f172a;
-  position: relative;
-}
-
-/* Contenedor de items dentro de la sección */
-.learning-section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem 3rem;
-}
-
-/* Estilo para los checks (asumiendo que hay divs dentro) */
-.learning-section div {
+.cp-hero-card-features {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  color: #334155;
-  font-size: 1.05rem;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cp-hero-card-features li {
+  font-size: 0.85rem;
+  color: #475569;
   line-height: 1.4;
 }
 
-.learning-section div::before {
-  content: "✓";
-  color: var(--primary-green);
-  font-weight: 900;
-  background: rgba(54, 120, 63, 0.1);
+/* ─── SECTIONS (genéricas) ─────────────────────────────────── */
+.cp-section {
+  background: #ffffff;
+  padding: 3rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cp-section--alt {
+  background: #f8fafc;
+}
+
+.cp-section-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.cp-section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.cp-section-subtitle {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0 0 1.5rem;
+}
+
+/* ─── OBJECTIVES ─────────────────────────────────────────── */
+.cp-objectives-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem 2.5rem;
+}
+
+.cp-objective-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-size: 0.98rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.cp-objective-check {
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
+  background: rgba(54, 120, 63, 0.12);
+  color: #36783f;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  flex-shrink: 0;
   font-size: 0.8rem;
+  font-weight: 900;
+  margin-top: 0.1rem;
 }
 
-/* Responsivo */
+/* ─── LESSONS LIST ───────────────────────────────────────── */
+.cp-lessons-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cp-lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.cp-lesson-row:hover {
+  border-color: #cbd5e1;
+}
+
+.cp-lesson-order {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cp-lesson-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.cp-lesson-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cp-lesson-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-lesson-type {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  background: #f1f5f9;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+/* ─── TWO-COL (requisitos + audiencia) ────────────────────── */
+.cp-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.cp-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cp-bullet-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.cp-bullet-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0.3rem;
+  color: #36783f;
+  font-size: 1.3rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.cp-long-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #334155;
+  margin: 1rem 0 0;
+  max-width: 800px;
+  white-space: pre-line;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .coursePresentaion-layout {
+  .cp-hero-inner {
     grid-template-columns: 1fr;
-    padding: 3rem 5%;
-    text-align: center;
+    gap: 2rem;
   }
 
-  .coursePresentation-Info-column {
-    align-items: center;
+  .cp-hero-card {
+    position: static;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cp-hero {
+    padding: 2.5rem 1.25rem 3rem;
   }
 
-  .coursePresentation-description-container {
-    max-width: 100%;
+  .cp-hero-title {
+    font-size: 2rem;
   }
 
-  .imgage-btn-column {
-    max-width: 550px;
-    margin: 2rem auto 0;
+  .cp-hero-description {
+    font-size: 0.95rem;
+  }
+
+  .cp-section {
+    padding: 2.25rem 1.25rem;
+  }
+
+  .cp-section-title {
+    font-size: 1.25rem;
+  }
+
+  .cp-two-col {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cp-hero-title {
+    font-size: 1.6rem;
+  }
+
+  .cp-hero-meta {
+    gap: 1rem;
+  }
+
+  .cp-hero-meta-divider {
+    display: none;
+  }
+
+  .cp-lesson-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .cp-lesson-title {
+    white-space: normal;
   }
 }

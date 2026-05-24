@@ -49,6 +49,7 @@ router.get(
           ? await pool.query(
               `SELECT c.id, c.title, c.description, c.image_url AS "imageUrl" , c.author,
                     c.hours, c.level, c.category, c.is_published, c.created_by,
+                    c.objectives, c.requirements, c.target_audience,
                     COUNT(cl.lesson_id)::integer AS total_lessons
              FROM courses c
              LEFT JOIN course_lessons cl ON cl.course_id = c.id
@@ -58,6 +59,7 @@ router.get(
           : await pool.query(
               `SELECT c.id, c.title, c.description, c.image_url AS "imageUrl" , c.author,
                     c.hours, c.level, c.category, c.is_published, c.created_by,
+                    c.objectives, c.requirements, c.target_audience,
                     COUNT(cl.lesson_id)::integer AS total_lessons
              FROM courses c
              LEFT JOIN course_lessons cl ON cl.course_id = c.id
@@ -78,7 +80,8 @@ router.get(
 router.get("/:id", async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT id, title, description, image_url AS "imageUrl", author, hours, level, category
+      `SELECT id, title, description, image_url AS "imageUrl", author, hours, level,
+              category, objectives, requirements, target_audience
        FROM courses
        WHERE id = $1`,
       [req.params.id],
@@ -117,13 +120,28 @@ router.post(
   requireAuth,
   requireRole("admin", "teacher"),
   async (req, res) => {
-    const { title, description, image_url, author, hours, level, category } =
-      req.body;
+    const {
+      title,
+      description,
+      image_url,
+      author,
+      hours,
+      level,
+      category,
+      objectives,
+      requirements,
+      target_audience,
+    } = req.body;
     try {
       const result = await pool.query(
         `INSERT INTO courses
-         (title, description, image_url, author, hours, level, category, is_published, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, false, $8)
+         (title, description, image_url, author, hours, level, category,
+          objectives, requirements, target_audience, is_published, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7,
+               COALESCE($8::jsonb, '[]'::jsonb),
+               COALESCE($9::jsonb, '[]'::jsonb),
+               COALESCE($10::jsonb, '[]'::jsonb),
+               false, $11)
        RETURNING *`,
         [
           title,
@@ -133,6 +151,9 @@ router.post(
           hours,
           level,
           category,
+          objectives ? JSON.stringify(objectives) : null,
+          requirements ? JSON.stringify(requirements) : null,
+          target_audience ? JSON.stringify(target_audience) : null,
           req.user.id,
         ],
       );
@@ -288,8 +309,18 @@ router.patch(
   requireAuth,
   requireRole("admin", "teacher"),
   async (req, res) => {
-    const { title, description, image_url, author, hours, level, category } =
-      req.body;
+    const {
+      title,
+      description,
+      image_url,
+      author,
+      hours,
+      level,
+      category,
+      objectives,
+      requirements,
+      target_audience,
+    } = req.body;
     try {
       const owns = await verifyCourseOwnership(
         req.params.id,
@@ -304,10 +335,15 @@ router.patch(
       const result = await pool.query(
         `UPDATE courses
          SET title=$1, description=$2, image_url=$3, author=$4,
-             hours=$5, level=$6, category=$7, updated_at=NOW()
-         WHERE id=$8
+             hours=$5, level=$6, category=$7,
+             objectives=COALESCE($8::jsonb, objectives),
+             requirements=COALESCE($9::jsonb, requirements),
+             target_audience=COALESCE($10::jsonb, target_audience),
+             updated_at=NOW()
+         WHERE id=$11
          RETURNING id, title, description, image_url AS "imageUrl",
-                   author, hours, level, category, is_published`,
+                   author, hours, level, category, is_published,
+                   objectives, requirements, target_audience`,
         [
           title,
           description,
@@ -316,6 +352,9 @@ router.patch(
           hours,
           level,
           category,
+          objectives ? JSON.stringify(objectives) : null,
+          requirements ? JSON.stringify(requirements) : null,
+          target_audience ? JSON.stringify(target_audience) : null,
           req.params.id,
         ],
       );
