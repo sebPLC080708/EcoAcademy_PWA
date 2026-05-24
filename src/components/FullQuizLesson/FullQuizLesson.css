@@ -64,13 +64,46 @@
   margin-top: 0.15rem;
 }
 
-/* ─── Progress counter ─────────────────────────────────────────────────────── */
-.fql-progress {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #6b7280;
-  letter-spacing: 0.03em;
+/* ─── Progress bar ────────────────────────────────────────────────────────── */
+.fql-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fql-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.fql-progress-label {
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+.fql-progress-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.fql-progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.fql-progress-fill {
+  height: 100%;
+  background-color: var(--color-primary, #144668);
+  border-radius: 99px;
+  transition: width 0.3s ease;
 }
 
 /* ─── Questions list ──────────────────────────────────────────────────────── */
@@ -93,19 +126,38 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background-color: var(--color-primary, #144668);
-  color: #ffffff;
+  background-color: #e5e7eb;
+  color: #6b7280;
   font-size: 0.8rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1.65rem; /* vertically aligns with the statement text inside the card */
+  margin-top: 1.65rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Answered — blue fill */
+.fql-question-number--answered {
+  background-color: var(--color-primary, #144668);
+  color: #ffffff;
+}
+
+/* After submit — green if correct */
+.fql-question-number--correct {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+/* After submit — red if wrong */
+.fql-question-number--wrong {
+  background-color: #dc2626;
+  color: #ffffff;
 }
 
 .fql-question-body {
   flex: 1;
-  min-width: 0; /* prevents flex child from overflowing */
+  min-width: 0;
 }
 
 /* ─── Footer: error + buttons ─────────────────────────────────────────────── */
@@ -117,7 +169,6 @@
   border-top: 2px solid #e5e7eb;
 }
 
-/* Validation error — shown when user tries to evaluate with unanswered questions */
 .fql-validation-error {
   color: #dc2626;
   font-size: 0.9rem;
@@ -146,7 +197,6 @@
   transform: scale(0.98);
 }
 
-/* Evaluate — primary blue */
 .fql-btn--evaluate {
   background-color: var(--color-primary, #144668);
   color: #ffffff;
@@ -156,7 +206,6 @@
   background-color: #0f3554;
 }
 
-/* Retry — amber, visually distinct from the evaluate and "marcar completada" buttons */
 .fql-btn--retry {
   background-color: #d97706;
   color: #ffffff;
@@ -175,13 +224,14 @@
 /* ─── Responsive ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .fql-question-item {
-    flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.6rem;
   }
 
   .fql-question-number {
-    margin-top: 0;
-    /* In column layout the number goes above the card */
+    margin-top: 1.5rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.75rem;
   }
 
   .fql-btn {

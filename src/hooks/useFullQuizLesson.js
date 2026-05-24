@@ -1,59 +1,53 @@
 import { useState } from "react";
+import { randomArray } from "../utils/randomArray.js";
 
-/**
- * }
- *
- * @param {Array}    questionsArray  — the full array of question objects
- * @param {Function} onFinished      — called when the user passes (≥ 80%)
- *
- * Returns:
- *   answers         : { [questionIndex]: optionObject }
- *   setAnswer       : (index, option) => void
- *   status          : "answering" | "passed" | "failed"
- *   score           : { correct: number, total: number } | null
- *   validationError : string | null
- *   evaluate        : () => void
- *   retry           : () => void
- */
-export function useFullQuizLesson(questionsArray, onFinished) {
+const QUIZ_LIMIT = 10;
+
+function buildShuffledQuiz(rawQuestions) {
+  return randomArray(rawQuestions, QUIZ_LIMIT).map((q) => ({
+    ...q,
+    options: randomArray(q.options, q.options.length),
+  }));
+}
+
+export function useFullQuizLesson(rawQuestions, onFinished) {
+  const [questions, setQuestions] = useState(() =>
+    buildShuffledQuiz(rawQuestions),
+  );
   const [answers, setAnswers] = useState({});
   const [status, setStatus] = useState("answering");
   const [score, setScore] = useState(null);
   const [validationError, setValidationError] = useState(null);
 
-  // Spread previous answers, overwrite the entry at [index]
   function setAnswer(index, option) {
     setAnswers((prev) => ({ ...prev, [index]: option }));
-    // Clear the validation error as soon as the user answers any question
     if (validationError) setValidationError(null);
   }
 
   function evaluate() {
-    // Every question must have an answer before evaluating
-    if (Object.keys(answers).length < questionsArray.length) {
+    if (Object.keys(answers).length < questions.length) {
       setValidationError("Responde todas las preguntas antes de evaluar.");
       return;
     }
 
-    // Count correct answers by iterating over every question index
     let correct = 0;
-    questionsArray.forEach((_, index) => {
+    questions.forEach((_, index) => {
       if (answers[index]?.isCorrect) correct++;
     });
 
-    const newScore = { correct, total: questionsArray.length };
+    const newScore = { correct, total: questions.length };
     setScore(newScore);
 
-    // 80% threshold: correct / total >= 0.8
-    if (correct / questionsArray.length >= 0.8) {
+    if (correct / questions.length >= 0.8) {
       setStatus("passed");
-      onFinished(); // unlocks the "Marcar como completada" button in Course.jsx
+      onFinished();
     } else {
       setStatus("failed");
     }
   }
 
   function retry() {
+    setQuestions(buildShuffledQuiz(rawQuestions));
     setAnswers({});
     setStatus("answering");
     setScore(null);
@@ -61,6 +55,7 @@ export function useFullQuizLesson(questionsArray, onFinished) {
   }
 
   return {
+    questions,
     answers,
     setAnswer,
     status,

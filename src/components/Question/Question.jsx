@@ -31,9 +31,6 @@ export function Question({
               reviewClass = option.isCorrect
                 ? "option--correct"
                 : "option--wrong";
-            } else if (option.isCorrect) {
-              // The right answer the user did NOT choose
-              reviewClass = "option--missed-correct";
             }
           }
 
@@ -72,11 +69,6 @@ export function Question({
                   className={`option-review-icon${option.isCorrect ? " option-review-icon--ok" : " option-review-icon--fail"}`}
                 >
                   {option.isCorrect ? "✓" : "✗"}
-                </span>
-              )}
-              {submitted && option.isCorrect && option !== selectedOption && (
-                <span className="option-review-icon option-review-icon--hint">
-                  ✓
                 </span>
               )}
             </div>

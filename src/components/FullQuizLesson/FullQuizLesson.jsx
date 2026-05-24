@@ -2,8 +2,9 @@ import "./FullQuizLesson.css";
 import { useFullQuizLesson } from "../../hooks/useFullQuizLesson";
 import { Question } from "../Question/Question.jsx";
 
-export function FullQuizLesson({ questionsArray, onFinished }) {
+export function FullQuizLesson({ rawQuestions, onFinished }) {
   const {
+    questions,
     answers,
     setAnswer,
     status,
@@ -11,7 +12,7 @@ export function FullQuizLesson({ questionsArray, onFinished }) {
     validationError,
     evaluate,
     retry,
-  } = useFullQuizLesson(questionsArray, onFinished);
+  } = useFullQuizLesson(rawQuestions, onFinished);
 
   const isSubmitted = status !== "answering";
   const answeredCount = Object.keys(answers).length;
@@ -29,7 +30,7 @@ export function FullQuizLesson({ questionsArray, onFinished }) {
               {status === "passed" ? "¡Aprobado!" : "Reprobado"}
             </strong>
             <span className="fql-result-detail">
-              {score.correct} de {score.total} correctas&nbsp; (
+              {score.correct} de {score.total} correctas&nbsp;(
               {Math.round((score.correct / score.total) * 100)}%)
             </span>
             {status === "failed" && (
@@ -41,18 +42,41 @@ export function FullQuizLesson({ questionsArray, onFinished }) {
         </div>
       )}
 
-      {/* ── Progress counter — visible only while answering ── */}
+      {/* ── Progress bar — visible only while answering ── */}
       {!isSubmitted && (
-        <p className="fql-progress">
-          {answeredCount} de {questionsArray.length} preguntas respondidas
-        </p>
+        <div className="fql-progress-wrap">
+          <div className="fql-progress-header">
+            <span className="fql-progress-label">Progreso</span>
+            <span className="fql-progress-count">
+              {answeredCount} / {questions.length}
+            </span>
+          </div>
+          <div className="fql-progress-track">
+            <div
+              className="fql-progress-fill"
+              style={{ width: `${(answeredCount / questions.length) * 100}%` }}
+            />
+          </div>
+        </div>
       )}
 
       {/* ── Questions list ── */}
       <div className="fql-questions">
-        {questionsArray.map((question, index) => (
+        {questions.map((question, index) => (
           <div key={index} className="fql-question-item">
-            <span className="fql-question-number">{index + 1}</span>
+            <span
+              className={`fql-question-number${
+                isSubmitted
+                  ? answers[index]?.isCorrect
+                    ? " fql-question-number--correct"
+                    : " fql-question-number--wrong"
+                  : answers[index]
+                    ? " fql-question-number--answered"
+                    : ""
+              }`}
+            >
+              {index + 1}
+            </span>
             <div className="fql-question-body">
               <Question
                 statement={question.statement}
