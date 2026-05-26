@@ -1,0 +1,80 @@
+/* ═══════════════════════════════════════════════════════════════
+   BadgeGrid — grid responsivo + agrupación por categoría
+   ═══════════════════════════════════════════════════════════════ */
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+  justify-items: center;
+}
+
+.badge-grid-empty {
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 12px;
+  margin: 0;
+}
+
+/* ─── Versión agrupada por categoría ─────────────────────────── */
+
+.badge-grid-grouped {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.badge-grid-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.badge-grid-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.badge-grid-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #4a7a52;
+  margin: 0;
+}
+
+.badge-grid-section-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .badge-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 1rem;
+  }
+
+  .badge-grid-grouped {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .badge-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+}

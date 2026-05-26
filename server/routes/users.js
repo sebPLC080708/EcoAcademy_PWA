@@ -1,6 +1,7 @@
 import { json, Router } from "express";
 import bcrypt from "bcryptjs";
 import pool from "../db.js";
+import { evaluateBadges } from "../services/pointEngine.js";
 import { requireAuth } from "../middleware/auth.js";
 import { requireRole } from "../middleware/requireRole.js";
 
@@ -86,6 +87,9 @@ router.put("/profile", requireAuth, async (req, res) => {
       return res.status(500).json({ message: "Error en base de datos" });
     }
 
+    // Puede desbloquear profile_complete. Sin client → maneja su propia transacción.
+    await evaluateBadges(req.user.id);
+
     return res.json(result.rows[0]);
   } catch (err) {
     console.error(err);
@@ -104,11 +108,9 @@ router.put("/password", requireAuth, async (req, res) => {
       .json({ message: "Contraseña actual y nueva son requeridas" });
   }
   if (newPassword.length < 8) {
-    return res
-      .status(400)
-      .json({
-        message: "La nueva contraseña debe tener al menos 8 caracteres",
-      });
+    return res.status(400).json({
+      message: "La nueva contraseña debe tener al menos 8 caracteres",
+    });
   }
 
   try {

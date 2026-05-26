@@ -9,3 +9,12 @@ export async function getMyPoints() {
     throw new Response("Error al cargar puntos", { status: res.status });
   return res.json();
 }
+
+export async function getMyBadges() {
+  const res = await fetch(`${BASE_URL}/me/badges`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok)
+    throw new Response("Error al cargar badges", { status: res.status });
+  return res.json();
+}

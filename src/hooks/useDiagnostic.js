@@ -12,7 +12,7 @@ export function useDiagnostic(arrayLength) {
   const [quizError, setQuizError] = useState(null);
   const [showOverlay, setShowOverlay] = useState(false);
   const navigate = useNavigate();
-  const { markDiagnosticTaken } = useAuth();
+  const { markDiagnosticTaken, setTotalPoints } = useAuth();
 
   function nextQuestion(currentQuestion) {
     setQuizError(null);
@@ -55,8 +55,13 @@ export function useDiagnostic(arrayLength) {
   // Mark as taken and navigate. Called after the user actually finishes.
   async function finishDiagnostic(destination = "/catalog") {
     try {
-      await markDiagnosticDone();
+      const result = await markDiagnosticDone();
       markDiagnosticTaken();
+      // Refresca el Header si el backend devolvió el total actualizado
+      // (incluye los puntos del badge diagnostic_taken si recién se otorgó).
+      if (result?.totalPoints != null) {
+        setTotalPoints(result.totalPoints);
+      }
     } catch (err) {
       console.error(err);
     }

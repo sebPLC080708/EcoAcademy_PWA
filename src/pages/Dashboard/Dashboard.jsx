@@ -1,14 +1,22 @@
 import "./Dashboard.css";
-import { useLoaderData, useNavigate } from "react-router";
+import { Link, useLoaderData, useNavigate } from "react-router";
 import { useInvitations } from "../../hooks/useInvitations.js";
 import { InvitationCard } from "../../components/InvitationCard/InvitationCard.jsx";
 import CourseCard from "../../components/CourseCard/CourseCard";
+import { BadgeGrid } from "../../components/BadgeGrid/BadgeGrid";
+import { useAuth } from "../../hooks/useAuth";
 
 function Dashboard() {
-  const { courses, pendingInvitations } = useLoaderData();
+  const { courses, pendingInvitations, badges } = useLoaderData();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const { invitations, error, handleAccept, handleReject } =
     useInvitations(pendingInvitations);
+
+  const isStudent = user?.role === "student";
+  // Tomamos los 6 destacados (ya vienen ordenados por earned DESC)
+  const earnedBadges = (badges ?? []).filter((b) => b.earned);
+  const featuredBadges = (badges ?? []).slice(0, 6);
 
   return (
     <section className="main">
@@ -52,7 +60,10 @@ function Dashboard() {
       ) : (
         <>
           <div className="course-counter">
-            <h2>Tienes {courses.length} curso{courses.length !== 1 ? "s" : ""} en progreso</h2>
+            <h2>
+              Tienes {courses.length} curso{courses.length !== 1 ? "s" : ""} en
+              progreso
+            </h2>
             <hr />
           </div>
           <div className="course-layout">
@@ -63,6 +74,23 @@ function Dashboard() {
             ))}
           </div>
         </>
+      )}
+
+      {isStudent && badges && badges.length > 0 && (
+        <section className="dash-badges">
+          <div className="dash-badges-header">
+            <div>
+              <h2 className="dash-badges-title">Tus logros</h2>
+              <p className="dash-badges-subtitle">
+                {earnedBadges.length} de {badges.length} insignias desbloqueadas
+              </p>
+            </div>
+            <Link to="/me/achievements" className="dash-badges-link">
+              Ver todos →
+            </Link>
+          </div>
+          <BadgeGrid badges={featuredBadges} size="md" showNames />
+        </section>
       )}
     </section>
   );

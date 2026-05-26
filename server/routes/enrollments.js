@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { awardPoints } from "../services/pointEngine.js";
+import { awardPoints, evaluateBadges } from "../services/pointEngine.js";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
 
@@ -79,27 +79,33 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
     );
     const completed = progress >= 100;
 
-    // 5. Persistir enrollment + detectar transición a "completed"
-    const updateResult = await client.query(
-      `UPDATE enrollments
-       SET progress = $1,
-           completed = $2
-       WHERE user_id = $3 AND course_id = $4
-       RETURNING (NOT completed) AS "wasNotCompletedBefore"`,
-      [progress, completed, userId, courseId],
+    // 5a. Capturar estado ANTES del UPDATE.
+    // OJO: RETURNING en PostgreSQL evalúa expresiones con los valores
+    // POST-UPDATE (no soporta OLD.* como Oracle). Si pones `(NOT completed)`
+    // en el RETURNING después de SET completed = true, obtienes false siempre.
+    // Por eso hacemos un SELECT explícito previo.
+    const beforeUpdate = await client.query(
+      `SELECT completed FROM enrollments WHERE user_id = $1 AND course_id = $2`,
+      [userId, courseId],
     );
-
-    if (updateResult.rows.length === 0) {
+    if (beforeUpdate.rows.length === 0) {
       await client.query("ROLLBACK");
       return res.status(404).json({ message: "Inscripción no encontrada" });
     }
+    const wasNotCompletedBefore = beforeUpdate.rows[0].completed === false;
 
-    // 6. Bonus por terminar curso — solo en la transición false→true.
-    // wasNotCompletedBefore se evalúa ANTES del UPDATE, así que será true
-    // si el usuario acababa de cerrar el curso justo ahora.
+    // 5b. Persistir nuevo progreso
+    await client.query(
+      `UPDATE enrollments
+       SET progress = $1, completed = $2
+       WHERE user_id = $3 AND course_id = $4`,
+      [progress, completed, userId, courseId],
+    );
+
+    // 6. Bonus por terminar curso — solo en la transición false→true real.
     if (
       completed &&
-      updateResult.rows[0].wasNotCompletedBefore &&
+      wasNotCompletedBefore &&
       wasFirstCompletion
     ) {
       const courseAward = await awardPoints({
@@ -112,6 +118,19 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
       newTotalPoints = courseAward.totalPoints;
     }
 
+    // 7. Evaluar badges al final — ve los streaks/totals/completions ya actualizados.
+    // Los puntos de badges ganados se suman a pointsAwarded y refrescamos el total.
+    const newBadges = await evaluateBadges(userId, client);
+    if (newBadges.length > 0) {
+      const badgePoints = newBadges.reduce((sum, b) => sum + b.points, 0);
+      pointsAwarded += badgePoints;
+      const fresh = await client.query(
+        `SELECT total_points AS "totalPoints" FROM users WHERE id = $1`,
+        [userId],
+      );
+      newTotalPoints = fresh.rows[0]?.totalPoints ?? newTotalPoints;
+    }
+
     await client.query("COMMIT");
 
     return res.json({
@@ -119,6 +138,7 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
       completed,
       pointsAwarded,
       newTotalPoints,
+      newBadges,
     });
   } catch (err) {
     try {
@@ -172,7 +192,11 @@ router.post("/", requireAuth, async (req, res) => {
         .json({ message: "Ya estás inscrito en este curso" });
     }
 
-    res.status(201).json(result.rows[0]);
+    // Evalúa badges (first_enrollment). evaluateBadges maneja su propia
+    // transacción cuando no se pasa client.
+    const newBadges = await evaluateBadges(userId);
+
+    res.status(201).json({ ...result.rows[0], newBadges });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Error al inscribirse" });

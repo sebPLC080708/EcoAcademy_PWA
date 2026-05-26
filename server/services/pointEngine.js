@@ -8,7 +8,6 @@ const POINT_VALUES = {
 };
 
 // Mapeo de eventType → valor que se guarda en point_events.source_type.
-// Permite distinguir lectures/videos/quizzes en la auditoría sin acoplar.
 const SOURCE_TYPES = {
   lesson_completion: "lesson",
   quiz_passed: "quiz",
@@ -20,10 +19,8 @@ const SOURCE_TYPES = {
 /**
  * Otorga puntos a un usuario y actualiza su streak en una operación atómica.
  *
- * - Si `client` se pasa, se asume que el caller ya está en una transacción
- *   (BEGIN/COMMIT son su responsabilidad). Aquí solo ejecutamos queries.
- * - Si NO se pasa client, hacemos checkout de uno propio y manejamos
- *   BEGIN/COMMIT/ROLLBACK/release internamente.
+ * - Si `client` se pasa, se asume que el caller ya está en una transacción.
+ * - Si NO se pasa, esta función maneja BEGIN/COMMIT/ROLLBACK/release.
  *
  * @returns { points, totalPoints, currentStreak }
  */
@@ -94,5 +91,205 @@ export async function awardPoints({
     throw err;
   } finally {
     if (ownsTransaction) conn.release();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// EVALUACIÓN DE BADGES
+// ═══════════════════════════════════════════════════════════════════════════
+
+/**
+ * Evalúa si el usuario desbloqueó algún badge nuevo. Por cada match:
+ *   - INSERT en user_badges
+ *   - awardPoints(badge_earned) con los puntos del badge
+ *
+ * Soporta dos modos:
+ *   - Con `client` (anidada): ejecuta sin BEGIN/COMMIT, comparte transacción.
+ *   - Sin `client` (standalone): maneja su propia transacción.
+ *
+ * Importante: en mode anidado, se debe llamar DESPUÉS de awardPoints porque
+ * los criteria que dependen de streak/total_points necesitan ver los UPDATEs
+ * más recientes (visibles solo dentro de la misma transacción).
+ *
+ * @returns array de badges recién ganados: [{ code, name, points }]
+ */
+export async function evaluateBadges(userId, client) {
+  const ownsTransaction = !client;
+  const conn = client ?? (await pool.connect());
+
+  try {
+    if (ownsTransaction) await conn.query("BEGIN");
+
+    // Trae todos los badges del catálogo que el usuario aún NO tiene.
+    const candidates = await conn.query(
+      `SELECT b.*
+       FROM badges b
+       WHERE NOT EXISTS (
+         SELECT 1 FROM user_badges ub
+         WHERE ub.badge_id = b.id AND ub.user_id = $1
+       )`,
+      [userId],
+    );
+
+    const earned = [];
+
+    for (const badge of candidates.rows) {
+      const passes = await evaluateCriteria(conn, userId, badge.criteria);
+      if (!passes) continue;
+
+      // Race-safe: solo otorgamos puntos si el INSERT realmente sucedió.
+      // Si otro flujo concurrente ya insertó este badge, ON CONFLICT no
+      // retorna filas y saltamos el awardPoints (sino duplicaríamos puntos).
+      const ins = await conn.query(
+        `INSERT INTO user_badges (user_id, badge_id) VALUES ($1, $2)
+         ON CONFLICT DO NOTHING
+         RETURNING badge_id`,
+        [userId, badge.id],
+      );
+      if (ins.rows.length === 0) continue;
+
+      await awardPoints({
+        userId,
+        eventType: "badge_earned",
+        sourceId: badge.id,
+        customPoints: badge.points,
+        client: conn,
+      });
+
+      earned.push({
+        code: badge.code,
+        name: badge.name,
+        points: badge.points,
+      });
+    }
+
+    if (ownsTransaction) await conn.query("COMMIT");
+
+    return earned;
+  } catch (err) {
+    if (ownsTransaction) {
+      try {
+        await conn.query("ROLLBACK");
+      } catch {
+        // swallow
+      }
+    }
+    // No re-lanzar para que un fallo en badges no rompa la operación del caller.
+    // En modo anidado, esto significa que el caller decide qué hacer con el error.
+    console.error("Error en evaluateBadges:", err);
+    return [];
+  } finally {
+    if (ownsTransaction) conn.release();
+  }
+}
+
+/**
+ * Evalúa un criterio individual contra el estado del usuario.
+ * Cada `kind` se evalúa con su propio bloque para evitar shadowing
+ * de variables.
+ */
+async function evaluateCriteria(conn, userId, criteria) {
+  if (!criteria || !criteria.kind) return false;
+
+  switch (criteria.kind) {
+    case "course_enrollments_count": {
+      const { rows } = await conn.query(
+        `SELECT COUNT(*)::int AS n FROM enrollments WHERE user_id = $1`,
+        [userId],
+      );
+      return rows[0].n >= criteria.count;
+    }
+
+    case "course_completions_count": {
+      const { rows } = await conn.query(
+        `SELECT COUNT(*)::int AS n
+         FROM enrollments
+         WHERE user_id = $1 AND completed = true`,
+        [userId],
+      );
+      return rows[0].n >= criteria.count;
+    }
+
+    case "profile_complete": {
+      const { rows } = await conn.query(
+        `SELECT (
+           profile_img IS NOT NULL
+           AND profile_img <> ''
+           AND school IS NOT NULL
+           AND school <> ''
+         ) AS pass
+         FROM users WHERE id = $1`,
+        [userId],
+      );
+      return rows[0]?.pass === true;
+    }
+
+    case "diagnostic_taken": {
+      const { rows } = await conn.query(
+        `SELECT has_taken_diagnostic AS pass FROM users WHERE id = $1`,
+        [userId],
+      );
+      return rows[0]?.pass === true;
+    }
+
+    case "longest_streak_min": {
+      const { rows } = await conn.query(
+        `SELECT (longest_streak >= $1) AS pass FROM users WHERE id = $2`,
+        [criteria.days, userId],
+      );
+      return rows[0]?.pass === true;
+    }
+
+    case "all_courses_in_category": {
+      // Tiene que existir al menos 1 curso publicado en la categoría
+      // y el usuario debe haber completado todos los publicados.
+      const { rows } = await conn.query(
+        `SELECT
+           (SELECT COUNT(*) FROM courses
+            WHERE category = $1 AND is_published = true) AS total,
+           (SELECT COUNT(*) FROM enrollments e
+            INNER JOIN courses c ON c.id = e.course_id
+            WHERE e.user_id = $2
+              AND e.completed = true
+              AND c.category = $1
+              AND c.is_published = true) AS done`,
+        [criteria.category, userId],
+      );
+      const total = Number(rows[0].total);
+      const done = Number(rows[0].done);
+      return total > 0 && done >= total;
+    }
+
+    case "group_membership": {
+      const { rows } = await conn.query(
+        `SELECT EXISTS (
+           SELECT 1 FROM group_members WHERE user_id = $1
+         ) AS pass`,
+        [userId],
+      );
+      return rows[0]?.pass === true;
+    }
+
+    case "assigned_course_completed": {
+      const { rows } = await conn.query(
+        `SELECT EXISTS (
+           SELECT 1 FROM enrollments
+           WHERE user_id = $1
+             AND enrollment_type = 'assigned'
+             AND completed = true
+         ) AS pass`,
+        [userId],
+      );
+      return rows[0]?.pass === true;
+    }
+
+    case "user_id_max": {
+      return userId <= criteria.max;
+    }
+
+    // perfect_5, correct_100 → requieren tracking de score por quiz/pregunta
+    // que no se captura aún. Quedan en catálogo como "no implementable".
+    default:
+      return false;
   }
 }

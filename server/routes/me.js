@@ -43,4 +43,25 @@ router.get("/points", requireAuth, async (req, res) => {
   }
 });
 
+// GET /api/me/badges — catálogo completo con flag earned por badge
+router.get("/badges", requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT b.id, b.code, b.name, b.description, b.category, b.points,
+              b.icon,
+              (ub.badge_id IS NOT NULL) AS earned,
+              ub.earned_at AS "earnedAt"
+       FROM badges b
+       LEFT JOIN user_badges ub
+         ON b.id = ub.badge_id AND ub.user_id = $1
+       ORDER BY earned DESC NULLS LAST, b.id ASC`,
+      [req.user.id],
+    );
+    return res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ message: "Error al obtener badges" });
+  }
+});
+
 export default router;

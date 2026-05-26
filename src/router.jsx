@@ -22,6 +22,7 @@ import { CourseBuilder } from "./pages/CourseBuilder/CourseBuilder.jsx";
 import { LessonsForm } from "./pages/LessonsForm/LessonsForm.jsx";
 import { UserGroupView } from "./pages/UserGroupView/UserGroupView.jsx";
 import { TeacherPanel } from "./pages/TeacherPanel/TeacherPanel.jsx";
+import { AchievementsPage } from "./pages/Achievements/AchievementsPage.jsx";
 import { dashboardLoader } from "./loaders/dashboardLoader.js";
 import { profileLoader } from "./loaders/profileLoader.js";
 import { courseLoader } from "./loaders/courseLoader.js";
@@ -37,6 +38,7 @@ import { myContentLoader } from "./loaders/myContentLoader.js";
 import { courseEditLoader } from "./loaders/courseEditLoader.js";
 import { userGroupViewLoader } from "./loaders/userGroupViewLoader.js";
 import { individualProfileLoader } from "./loaders/individualProfileLoaders.js";
+import { achievementsLoader } from "./loaders/achievementsLoader.js";
 
 const router = createBrowserRouter([
   {
@@ -199,6 +201,17 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
         loader: individualProfileLoader,
+      },
+      {
+        path: "me/achievements",
+        element: (
+          <ProtectedRoute>
+            <RoleRoute allowedRoles={["student"]}>
+              <AchievementsPage />
+            </RoleRoute>
+          </ProtectedRoute>
+        ),
+        loader: achievementsLoader,
       },
     ],
   },

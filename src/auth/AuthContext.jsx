@@ -85,8 +85,10 @@ export function AuthProvider({ children }) {
     }
 
     const { token, user } = await res.json();
-    localStorage.setItem("token", token); //Persiste aunque la pagina se recargue
+    localStorage.setItem("token", token);
     setUser(user);
+    // El backend ya disparó evaluateBadges (early_adopter) y refrescó el total.
+    setTotalPoints(user?.totalPoints ?? 0);
   }
 
   // Updates the local user state after the diagnostic is completed, so the

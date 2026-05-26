@@ -2,6 +2,7 @@ import { Router } from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import pool from "../db.js";
+import { evaluateBadges } from "../services/pointEngine.js";
 
 const router = Router();
 
@@ -93,6 +94,17 @@ router.post("/signup", async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
     );
+
+    // Puede desbloquear early_adopter (user_id <= 100). Standalone tx.
+    await evaluateBadges(newUser.id);
+
+    // Refresca contadores post-badges para que el frontend reciba el total real.
+    const fresh = await pool.query(
+      `SELECT total_points, current_streak, longest_streak
+       FROM users WHERE id = $1`,
+      [newUser.id],
+    );
+    Object.assign(newUser, fresh.rows[0] ?? {});
 
     res.status(201).json({ token, user: newUser });
   } catch (err) {

@@ -2,6 +2,7 @@ import { Router } from "express";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
 import { requireRole } from "../middleware/requireRole.js";
+import { evaluateBadges } from "../services/pointEngine.js";
 
 const router = Router();
 
@@ -18,63 +19,76 @@ async function verifyInvitationSender(invitationId, userId, role) {
 // Body: { email, groupId }
 // Looks up the user by email. Fails if not registered, already a member,
 // or a pending invitation already exists.
-router.post("/", requireAuth, requireRole("admin", "teacher"), async (req, res) => {
-  const { email, groupId } = req.body;
-  try {
-    const userResult = await pool.query(
-      `SELECT id FROM users WHERE email = $1`,
-      [email],
-    );
-    if (userResult.rows.length === 0) {
-      return res.status(404).json({ message: "Usuario no encontrado en EcoAcademy" });
-    }
-
-    const inviteeId = userResult.rows[0].id;
-
-    const memberCheck = await pool.query(
-      `SELECT 1 FROM group_members WHERE user_id = $1 AND group_id = $2`,
-      [inviteeId, groupId],
-    );
-    if (memberCheck.rows.length > 0) {
-      return res.status(409).json({ message: "El usuario ya es miembro del grupo" });
-    }
-
-    // Check whether a prior invitation already exists (any status).
-    const existingResult = await pool.query(
-      `SELECT id, status FROM group_invitations WHERE group_id = $1 AND invitee_id = $2`,
-      [groupId, inviteeId],
-    );
-
-    let result;
-    if (existingResult.rows.length > 0) {
-      const { id: existingId, status } = existingResult.rows[0];
-
-      if (status === "pending") {
-        return res.status(409).json({ message: "Este usuario ya tiene una invitación pendiente" });
+router.post(
+  "/",
+  requireAuth,
+  requireRole("admin", "teacher"),
+  async (req, res) => {
+    const { email, groupId } = req.body;
+    try {
+      const userResult = await pool.query(
+        `SELECT id FROM users WHERE email = $1`,
+        [email],
+      );
+      if (userResult.rows.length === 0) {
+        return res
+          .status(404)
+          .json({ message: "Usuario no encontrado en EcoAcademy" });
       }
-      // 'cancelled' or 'rejected' — reopen the invitation.
-      result = await pool.query(
-        `UPDATE group_invitations
+
+      const inviteeId = userResult.rows[0].id;
+
+      const memberCheck = await pool.query(
+        `SELECT 1 FROM group_members WHERE user_id = $1 AND group_id = $2`,
+        [inviteeId, groupId],
+      );
+      if (memberCheck.rows.length > 0) {
+        return res
+          .status(409)
+          .json({ message: "El usuario ya es miembro del grupo" });
+      }
+
+      // Check whether a prior invitation already exists (any status).
+      const existingResult = await pool.query(
+        `SELECT id, status FROM group_invitations WHERE group_id = $1 AND invitee_id = $2`,
+        [groupId, inviteeId],
+      );
+
+      let result;
+      if (existingResult.rows.length > 0) {
+        const { id: existingId, status } = existingResult.rows[0];
+
+        if (status === "pending") {
+          return res
+            .status(409)
+            .json({
+              message: "Este usuario ya tiene una invitación pendiente",
+            });
+        }
+        // 'cancelled' or 'rejected' — reopen the invitation.
+        result = await pool.query(
+          `UPDATE group_invitations
          SET status = 'pending', invited_by = $1, created_at = NOW()
          WHERE id = $2
          RETURNING *`,
-        [req.user.id, existingId],
-      );
-    } else {
-      result = await pool.query(
-        `INSERT INTO group_invitations (group_id, invited_by, invitee_id, status)
+          [req.user.id, existingId],
+        );
+      } else {
+        result = await pool.query(
+          `INSERT INTO group_invitations (group_id, invited_by, invitee_id, status)
          VALUES ($1, $2, $3, 'pending')
          RETURNING *`,
-        [groupId, req.user.id, inviteeId],
-      );
-    }
+          [groupId, req.user.id, inviteeId],
+        );
+      }
 
-    return res.status(201).json(result.rows[0]);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error al enviar invitación" });
-  }
-});
+      return res.status(201).json(result.rows[0]);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al enviar invitación" });
+    }
+  },
+);
 
 // GET /pending — pending invitations for the logged-in student
 router.get("/pending", requireAuth, async (req, res) => {
@@ -97,7 +111,9 @@ router.get("/pending", requireAuth, async (req, res) => {
     return res.json(result.rows);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Error al obtener invitaciones pendientes" });
+    res
+      .status(500)
+      .json({ message: "Error al obtener invitaciones pendientes" });
   }
 });
 
@@ -119,9 +135,14 @@ router.patch("/:id/accept", requireAuth, async (req, res) => {
 
     const invitation = invResult.rows[0];
 
-    if (invitation.invitee_id !== req.user.id || invitation.status !== "pending") {
+    if (
+      invitation.invitee_id !== req.user.id ||
+      invitation.status !== "pending"
+    ) {
       await client.query("ROLLBACK");
-      return res.status(403).json({ message: "La invitación no está disponible" });
+      return res
+        .status(403)
+        .json({ message: "La invitación no está disponible" });
     }
 
     await client.query(
@@ -163,6 +184,8 @@ router.patch("/:id/accept", requireAuth, async (req, res) => {
       );
     }
 
+    await evaluateBadges(req.user.id, client);
+
     await client.query("COMMIT");
     return res.json({ message: "Invitación aceptada y cursos asignados" });
   } catch (err) {
@@ -185,7 +208,9 @@ router.patch("/:id/reject", requireAuth, async (req, res) => {
       [req.params.id, req.user.id],
     );
     if (result.rows.length === 0) {
-      return res.status(404).json({ message: "Invitación no encontrada o no disponible" });
+      return res
+        .status(404)
+        .json({ message: "Invitación no encontrada o no disponible" });
     }
     return res.json({ message: "Invitación rechazada" });
   } catch (err) {
@@ -195,24 +220,39 @@ router.patch("/:id/reject", requireAuth, async (req, res) => {
 });
 
 // DELETE /:id — teacher/admin cancels a pending invitation they sent
-router.delete("/:id", requireAuth, requireRole("admin", "teacher"), async (req, res) => {
-  try {
-    const owned = await verifyInvitationSender(req.params.id, req.user.id, req.user.role);
-    if (!owned) {
-      return res.status(403).json({ message: "No tienes autorización para cancelar esta invitación" });
+router.delete(
+  "/:id",
+  requireAuth,
+  requireRole("admin", "teacher"),
+  async (req, res) => {
+    try {
+      const owned = await verifyInvitationSender(
+        req.params.id,
+        req.user.id,
+        req.user.role,
+      );
+      if (!owned) {
+        return res
+          .status(403)
+          .json({
+            message: "No tienes autorización para cancelar esta invitación",
+          });
+      }
+      const result = await pool.query(
+        `UPDATE group_invitations SET status = 'cancelled' WHERE id = $1 AND status = 'pending' RETURNING *`,
+        [req.params.id],
+      );
+      if (result.rows.length === 0) {
+        return res
+          .status(404)
+          .json({ message: "Invitación no encontrada o ya procesada" });
+      }
+      return res.json({ message: "Invitación cancelada" });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Error al cancelar invitación" });
     }
-    const result = await pool.query(
-      `UPDATE group_invitations SET status = 'cancelled' WHERE id = $1 AND status = 'pending' RETURNING *`,
-      [req.params.id],
-    );
-    if (result.rows.length === 0) {
-      return res.status(404).json({ message: "Invitación no encontrada o ya procesada" });
-    }
-    return res.json({ message: "Invitación cancelada" });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error al cancelar invitación" });
-  }
-});
+  },
+);
 
 export default router;

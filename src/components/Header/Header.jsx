@@ -184,6 +184,14 @@ function Header() {
                       >
                         Mi Grupo
                       </Link>
+                      <div className="nav-role-divider" />
+                      <Link
+                        to="/me/achievements"
+                        className="nav-role-item"
+                        onClick={() => setRoleMenuOpen(false)}
+                      >
+                        Mis logros
+                      </Link>
                     </div>
                   )}
                 </div>
