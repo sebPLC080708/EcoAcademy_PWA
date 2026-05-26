@@ -1,10 +1,12 @@
 import { Router } from "express";
+import { awardPoints } from "../services/pointEngine.js";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
-// PATCH /update/:courseId — mark a lesson complete and recalculate progress
+// PATCH /update/:courseId — mark a lesson complete and recalculate progress.
+// Otorga puntos en la misma transacción (idempotente vía ON CONFLICT).
 router.patch("/update/:courseId", requireAuth, async (req, res) => {
   const userId = req.user.id;
   const { courseId } = req.params;
@@ -14,58 +16,120 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
     return res.status(400).json({ message: "lessonId requerido" });
   }
 
+  const client = await pool.connect();
+  let pointsAwarded = 0;
+  let newTotalPoints = null;
+
   try {
-    // 1. Count total lessons for this course
-    const totalResult = await pool.query(
-      "SELECT COUNT(*) FROM course_lessons WHERE course_id = $1",
+    await client.query("BEGIN");
+
+    // 1. Total de lecciones del curso
+    const totalResult = await client.query(
+      "SELECT COUNT(*)::int AS count FROM course_lessons WHERE course_id = $1",
       [courseId],
     );
-    const totalLessons = Number(totalResult.rows[0].count);
+    const totalLessons = totalResult.rows[0].count;
 
     if (totalLessons === 0) {
+      await client.query("ROLLBACK");
       return res.status(400).json({ message: "El curso no tiene lecciones" });
     }
 
-    // 2. Record completion (idempotent — ON CONFLICT DO NOTHING)
-    await pool.query(
+    // 2. Registrar completion (idempotente).
+    // Si ya existía (rows vacío), NO se otorgan puntos — previene farmeo.
+    const insertionResult = await client.query(
       `INSERT INTO lesson_completions (user_id, lesson_id, course_id)
        VALUES ($1, $2, $3)
-       ON CONFLICT (user_id, lesson_id, course_id) DO NOTHING`,
+       ON CONFLICT (user_id, lesson_id, course_id) DO NOTHING
+       RETURNING id`,
       [userId, lessonId, courseId],
     );
+    const wasFirstCompletion = insertionResult.rows.length > 0;
 
-    // 3. Count how many distinct lessons the user has now completed in this course
-    const completedResult = await pool.query(
-      `SELECT COUNT(*) FROM lesson_completions
+    // 3. Otorgar puntos solo si fue la primera vez que se completa esta lección
+    if (wasFirstCompletion) {
+      const categoryQuery = await client.query(
+        `SELECT category FROM lessons WHERE id = $1`,
+        [lessonId],
+      );
+      const category = categoryQuery.rows[0]?.category;
+      const eventType =
+        category === "quiz" ? "quiz_passed" : "lesson_completion";
+
+      const lessonAward = await awardPoints({
+        userId,
+        eventType,
+        sourceId: Number(lessonId),
+        client,
+      });
+      pointsAwarded += lessonAward.points;
+      newTotalPoints = lessonAward.totalPoints;
+    }
+
+    // 4. Recalcular progreso del curso
+    const completedResult = await client.query(
+      `SELECT COUNT(*)::int AS count FROM lesson_completions
        WHERE user_id = $1 AND course_id = $2`,
       [userId, courseId],
     );
-    const completedLessons = Number(completedResult.rows[0].count);
-
-    // 4. Recalculate progress and completion status
+    const completedLessons = completedResult.rows[0].count;
     const progress = Math.min(
       Math.round((completedLessons / totalLessons) * 100),
       100,
     );
     const completed = progress >= 100;
 
-    // 5. Persist to enrollment
-    const result = await pool.query(
+    // 5. Persistir enrollment + detectar transición a "completed"
+    const updateResult = await client.query(
       `UPDATE enrollments
-       SET progress = $1, completed = $2
+       SET progress = $1,
+           completed = $2
        WHERE user_id = $3 AND course_id = $4
-       RETURNING *`,
+       RETURNING (NOT completed) AS "wasNotCompletedBefore"`,
       [progress, completed, userId, courseId],
     );
 
-    if (result.rows.length === 0) {
+    if (updateResult.rows.length === 0) {
+      await client.query("ROLLBACK");
       return res.status(404).json({ message: "Inscripción no encontrada" });
     }
 
-    res.json(result.rows[0]);
+    // 6. Bonus por terminar curso — solo en la transición false→true.
+    // wasNotCompletedBefore se evalúa ANTES del UPDATE, así que será true
+    // si el usuario acababa de cerrar el curso justo ahora.
+    if (
+      completed &&
+      updateResult.rows[0].wasNotCompletedBefore &&
+      wasFirstCompletion
+    ) {
+      const courseAward = await awardPoints({
+        userId,
+        eventType: "course_completed",
+        sourceId: Number(courseId),
+        client,
+      });
+      pointsAwarded += courseAward.points;
+      newTotalPoints = courseAward.totalPoints;
+    }
+
+    await client.query("COMMIT");
+
+    return res.json({
+      progress,
+      completed,
+      pointsAwarded,
+      newTotalPoints,
+    });
   } catch (err) {
+    try {
+      await client.query("ROLLBACK");
+    } catch {
+      // ya manejamos el error original
+    }
     console.error(err);
-    res.status(500).json({ message: "Error al actualizar progreso" });
+    return res.status(500).json({ message: "Error al actualizar progreso" });
+  } finally {
+    client.release();
   }
 });
 

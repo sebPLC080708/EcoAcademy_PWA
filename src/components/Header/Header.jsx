@@ -2,6 +2,7 @@ import "./Header.css";
 import { Link, useMatches } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
+import { PointsCounter } from "../PointsCounter/PointsCounter";
 import logo from "../../assets/images/logo_horizontal_blanco.svg";
 import logoCurso from "../../assets/images/logo_ind.png";
 
@@ -17,7 +18,8 @@ function Header() {
     ? activeMatch.handle.cId(activeMatch.loaderData)
     : null;
 
-  const { isAuthenticated, user, logout, pendingInvitationCount } = useAuth();
+  const { isAuthenticated, user, logout, pendingInvitationCount, totalPoints } =
+    useAuth();
   const pendingCount = pendingInvitationCount;
   const [menuOpen, setMenuOpen] = useState(false);
   const [roleMenuOpen, setRoleMenuOpen] = useState(false);
@@ -94,6 +96,9 @@ function Header() {
               <Link to="/profile" className="nav-link">
                 Hola {user.name}
               </Link>
+              {isStudent && (
+                <PointsCounter points={totalPoints} variant="compact" />
+              )}
               <Link to="/dashboard" className="nav-link nav-link--with-badge">
                 Dashboard
                 {pendingCount > 0 && (
@@ -216,6 +221,9 @@ function Header() {
                   className="nav-mobile-link nav-mobile-link--name"
                 >
                   Hola {user.name}
+                  {isStudent && (
+                    <PointsCounter points={totalPoints} variant="compact" />
+                  )}
                 </Link>
                 <Link
                   to="/dashboard"

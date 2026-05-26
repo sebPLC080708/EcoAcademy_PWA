@@ -17,7 +17,9 @@ router.post("/login", async (req, res) => {
   try {
     // Find user by email — $1 is a parameterized query placeholder (prevents SQL injection)
     const result = await pool.query(
-      "SELECT id, name, username, email, password, role, school, profile_img, has_taken_diagnostic FROM users WHERE email = $1",
+      `SELECT id, name, username, email, password, role, school, profile_img,
+              has_taken_diagnostic, total_points, current_streak, longest_streak
+       FROM users WHERE email = $1`,
       [email],
     );
 

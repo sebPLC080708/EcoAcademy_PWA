@@ -3,6 +3,7 @@ import InfoField from "../../components/InfoField/InfoField";
 import { useLoaderData, useNavigate } from "react-router";
 import { useProfileForm } from "../../hooks/useProfileForm";
 import { updateUserProfile, changeUserPassword } from "../../api/user";
+import { PointsCounter } from "../../components/PointsCounter/PointsCounter.jsx";
 import { useState } from "react";
 import { joinUserToOrganization } from "../../api/organizations";
 
@@ -217,6 +218,12 @@ function Profile() {
           )}
         </div>
       </div>
+
+      {userInfo.role === "student" && (
+        <div className="profile-points-row">
+          <PointsCounter points={userInfo.totalPoints} variant="large" />
+        </div>
+      )}
       <div className="info-row">
         <form onSubmit={handleSubmit}>
           <input

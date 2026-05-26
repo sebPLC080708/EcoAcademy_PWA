@@ -4,9 +4,11 @@ import { Sidebar } from "../../components/Sidebar/Sidebar";
 import { LessonContent } from "../../components/LessonContent/LessonContent";
 import { useState } from "react";
 import { updateCourseProgress } from "../../api/enrollments.js";
+import { useAuth } from "../../hooks/useAuth";
 
 function Course() {
   const { lessons, course, completedLessons } = useLoaderData();
+  const { setTotalPoints } = useAuth();
   const [activeLesson, setActiveLesson] = useState(lessons?.[0] ?? null);
   const [quizFinished, setQuizFinished] = useState(false);
 
@@ -25,7 +27,11 @@ function Course() {
 
   async function handleLessonCompleted() {
     try {
-      await updateCourseProgress(course.id, activeLesson.id);
+      const result = await updateCourseProgress(course.id, activeLesson.id);
+      // Refresca el contador del Header sin recargar la página
+      if (result?.newTotalPoints != null) {
+        setTotalPoints(result.newTotalPoints);
+      }
     } catch {
       //continue navigation
     }

@@ -21,7 +21,7 @@ const ALLOWED_UPDATE_FIELDS = new Set([
 router.get("/profile", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
-      "SELECT id, name, username, email, role, school, profile_img, has_taken_diagnostic FROM users WHERE id = $1",
+      "SELECT id, name, username, email, role, school, profile_img, has_taken_diagnostic, total_points, current_streak, longest_streak, last_activity_date FROM users WHERE id = $1",
       [req.user.id],
     );
 
@@ -106,7 +106,9 @@ router.put("/password", requireAuth, async (req, res) => {
   if (newPassword.length < 8) {
     return res
       .status(400)
-      .json({ message: "La nueva contraseña debe tener al menos 8 caracteres" });
+      .json({
+        message: "La nueva contraseña debe tener al menos 8 caracteres",
+      });
   }
 
   try {
@@ -118,7 +120,10 @@ router.put("/password", requireAuth, async (req, res) => {
       return res.status(404).json({ message: "Usuario no encontrado" });
     }
 
-    const match = await bcrypt.compare(currentPassword, result.rows[0].password);
+    const match = await bcrypt.compare(
+      currentPassword,
+      result.rows[0].password,
+    );
     if (!match) {
       return res.status(401).json({ message: "Contraseña actual incorrecta" });
     }

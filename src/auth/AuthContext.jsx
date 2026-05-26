@@ -13,6 +13,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [pendingInvitationCount, setPendingInvitationCount] = useState(0);
+  const [totalPoints, setTotalPoints] = useState(0);
 
   // On first render, check if a token exists and restore the session
   useEffect(() => {
@@ -31,10 +32,16 @@ export function AuthProvider({ children }) {
       fetch(`${BASE_URL}/invitations/pending`, { headers })
         .then((res) => (res.ok ? res.json() : []))
         .catch(() => []),
+      fetch(`${BASE_URL}/me/points`, { headers }).then((res) =>
+        res.ok ? res.json() : null,
+      ),
     ])
-      .then(([userData, invitations]) => {
+      .then(([userData, invitations, pointsData]) => {
         setUser(userData);
-        setPendingInvitationCount(Array.isArray(invitations) ? invitations.length : 0);
+        setPendingInvitationCount(
+          Array.isArray(invitations) ? invitations.length : 0,
+        );
+        setTotalPoints(pointsData?.totalPoints ?? 0);
       })
       .catch(() => localStorage.removeItem("token"))
       .finally(() => setIsLoading(false));
@@ -56,11 +63,14 @@ export function AuthProvider({ children }) {
     const { token, user } = await res.json();
     localStorage.setItem("token", token); //Persiste aunque la pagina se recargue
     setUser(user);
+    setTotalPoints(user?.totalPoints ?? 0);
   }
 
   function logout() {
     localStorage.removeItem("token");
     setUser(null);
+    setTotalPoints(0);
+    setPendingInvitationCount(0);
   }
 
   async function signup(credentials) {
@@ -93,6 +103,8 @@ export function AuthProvider({ children }) {
     signup,
     pendingInvitationCount,
     setPendingInvitationCount,
+    totalPoints,
+    setTotalPoints,
     markDiagnosticTaken,
   };
 

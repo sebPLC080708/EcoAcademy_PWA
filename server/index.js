@@ -12,6 +12,7 @@ import groupRouter from "./routes/groups.js";
 import diagnosticRouter from "./routes/diagnostic.js";
 import lessonsRouter from "./routes/lessons.js";
 import invitationsRouter from "./routes/invitations.js";
+import meRouter from "./routes/me.js";
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.use("/api/groups", groupRouter);
 app.use("/api/diagnostic", diagnosticRouter);
 app.use("/api/lessons", lessonsRouter);
 app.use("/api/invitations", invitationsRouter);
+app.use("/api/me", meRouter);
 app.listen(PORT, () => {
   console.log(`Server running on port http://localhost:${PORT}`);
 });
