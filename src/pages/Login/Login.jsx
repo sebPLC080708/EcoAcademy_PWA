@@ -69,9 +69,11 @@ function Login() {
                 type="button"
                 className="toggle-password-btn"
                 onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                aria-label={
+                  showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
+                }
               >
-                {showPassword ? "🙈 Ocultar contraseña" : "👁 Mostrar contraseña"}
+                {showPassword ? "Ocultar contraseña" : "👁 Mostrar contraseña"}
               </button>
             </div>
             {authError && <p className="auth-error">{authError}</p>}

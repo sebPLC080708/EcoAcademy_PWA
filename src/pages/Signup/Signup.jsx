@@ -95,9 +95,7 @@ function Signup() {
                   showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
                 }
               >
-                {showPassword
-                  ? "🙈 Ocultar contraseña"
-                  : "👁 Mostrar contraseña"}
+                {showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
               </button>
             </div>
             {authError && <p className="auth-error">{authError}</p>}

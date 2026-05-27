@@ -103,15 +103,15 @@ function Home() {
           <Carousel
             slidesArray={[
               {
-                placeholder: "Placeholder",
+                placeholder: "",
                 source: "/images/carousel_1.jpg",
               },
               {
-                placeholder: "Placeholder",
+                placeholder: "",
                 source: "/images/carousel_2.jpg",
               },
               {
-                placeholder: "Placeholder",
+                placeholder: "",
                 source: "/images/carousel_3.jpg",
               },
             ]}
