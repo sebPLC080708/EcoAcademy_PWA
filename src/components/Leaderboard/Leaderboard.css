@@ -1,0 +1,153 @@
+/* ═══════════════════════════════════════════════════════════════
+   Leaderboard — top 10 del grupo
+   ═══════════════════════════════════════════════════════════════ */
+
+.lb-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lb-empty {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #64748b;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  margin: 0;
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 70px 44px 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.lb-row:hover {
+  border-color: #cbd5e1;
+}
+
+.lb-row--me {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border-color: #86efac;
+}
+
+.lb-row--me .lb-name {
+  color: #15803d;
+}
+
+/* ─── Rank ─── */
+
+.lb-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-medal {
+  flex-shrink: 0;
+}
+
+/* ─── Avatar ─── */
+
+.lb-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(47, 111, 58, 0.15);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lb-avatar-initials {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #2f6f3a;
+}
+
+/* ─── User info ─── */
+
+.lb-user {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.lb-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a2e1d;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-username {
+  font-size: 0.72rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ─── Points ─── */
+
+.lb-points {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #15803d;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.lb-points-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #4a7a52;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 480px) {
+  .lb-row {
+    grid-template-columns: 50px 36px 1fr auto;
+    gap: 0.6rem;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .lb-name {
+    font-size: 0.82rem;
+  }
+
+  .lb-username {
+    display: none;
+  }
+
+  .lb-points {
+    font-size: 0.85rem;
+  }
+}

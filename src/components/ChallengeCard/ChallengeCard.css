@@ -1,0 +1,180 @@
+/* ═══════════════════════════════════════════════════════════════
+   ChallengeCard — tarjeta de reto con progreso
+   ═══════════════════════════════════════════════════════════════ */
+
+.cc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.cc--active {
+  border-color: #cbd5e1;
+}
+
+.cc--active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.cc--completed {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border-color: #86efac;
+}
+
+.cc--expired {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  opacity: 0.6;
+}
+
+/* ─── Header (badge tipo + puntos) ───────────────────────────── */
+
+.cc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cc-type-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.cc-type-badge--daily {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.cc-type-badge--weekly {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.cc-type-badge--seasonal {
+  background: #fae8ff;
+  color: #86198f;
+}
+
+.cc-points {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #16a34a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Cuerpo ─────────────────────────────────────────────────── */
+
+.cc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cc-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.cc-description {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ─── Barra de progreso ──────────────────────────────────────── */
+
+.cc-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cc-progress-track {
+  flex: 1;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cc-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80, #16a34a);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.cc--completed .cc-progress-fill {
+  background: linear-gradient(90deg, #16a34a, #15803d);
+}
+
+.cc--expired .cc-progress-fill {
+  background: #cbd5e1;
+}
+
+.cc-progress-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ─── Footer (estado / tiempo) ──────────────────────────────── */
+
+.cc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.25rem;
+}
+
+.cc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cc-status--done {
+  color: #15803d;
+}
+
+.cc-status--expired {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.cc-status--time {
+  color: #64748b;
+}
+
+/* ─── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .cc {
+    padding: 0.95rem 1rem;
+    gap: 0.6rem;
+  }
+
+  .cc-title {
+    font-size: 0.95rem;
+  }
+}

@@ -1,7 +1,10 @@
 import "./UserGroupView.css";
+import { useEffect } from "react";
 import { useLoaderData, useNavigate } from "react-router";
 import { MemberCardV2 } from "../../components/MemberCardV2/MemberCardV2";
 import CourseCard from "../../components/CourseCard/CourseCard";
+import { trackGroupView } from "../../api/me";
+import { useAuth } from "../../hooks/useAuth";
 
 function TeacherCard({ teacher, onClick }) {
   const initials = teacher.name
@@ -44,6 +47,18 @@ export function UserGroupView() {
   const { group, groupMembers, groupCourses, teacher, userInOrg } =
     useLoaderData();
   const navigate = useNavigate();
+  const { setTotalPoints } = useAuth();
+
+  // Dispara el reto diario "Visita a tu equipo" — fire-and-forget.
+  // Solo cuenta si el usuario tiene un grupo asignado.
+  useEffect(() => {
+    if (!group) return;
+    trackGroupView()
+      .then((res) => {
+        if (res?.newTotalPoints != null) setTotalPoints(res.newTotalPoints);
+      })
+      .catch(() => {});
+  }, [group?.id]);
 
   if (!group) {
     const inOrg = !!userInOrg;

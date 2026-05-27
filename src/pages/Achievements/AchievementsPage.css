@@ -100,6 +100,22 @@
   gap: 3rem;
 }
 
+/* ─── Sections (retos, leaderboard, badges) ─────────────────── */
+
+.ach-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ach-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
 /* ─── Recent activity ──────────────────────────────────────── */
 
 .ach-recent {

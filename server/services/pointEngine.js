@@ -293,3 +293,201 @@ async function evaluateCriteria(conn, userId, criteria) {
       return false;
   }
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CHALLENGES (Phase 3 + 4)
+// ═══════════════════════════════════════════════════════════════════════════
+
+/**
+ * Crea instancias activas de retos que el usuario no tiene aún.
+ * Idempotente — llamar repetido es seguro (NOT EXISTS previene duplicados).
+ *
+ * - Daily: ventana = fin del día actual (server time)
+ * - Weekly: ventana = fin del domingo de esta semana ISO
+ * - Seasonal: solo si NOW() está dentro de starts_at/ends_at del catálogo
+ */
+export async function ensureActiveChallenges(userId, client) {
+  const ownsTransaction = !client;
+  const conn = client ?? (await pool.connect());
+
+  try {
+    if (ownsTransaction) await conn.query("BEGIN");
+
+    // Daily: instancias diarias (1 por challenge.id si no hay activa)
+    await conn.query(
+      `INSERT INTO user_challenges (user_id, challenge_id, target, expires_at)
+       SELECT $1, c.id, c.target,
+              DATE_TRUNC('day', NOW()) + INTERVAL '1 day' - INTERVAL '1 second'
+       FROM challenges c
+       WHERE c.type = 'daily' AND c.is_active = true
+         AND NOT EXISTS (
+           SELECT 1 FROM user_challenges uc
+           WHERE uc.user_id = $1
+             AND uc.challenge_id = c.id
+             AND uc.expires_at > NOW()
+         )`,
+      [userId],
+    );
+
+    // Weekly: fin del domingo de esta semana ISO
+    await conn.query(
+      `INSERT INTO user_challenges (user_id, challenge_id, target, expires_at)
+       SELECT $1, c.id, c.target,
+              DATE_TRUNC('week', NOW()) + INTERVAL '7 days' - INTERVAL '1 second'
+       FROM challenges c
+       WHERE c.type = 'weekly' AND c.is_active = true
+         AND NOT EXISTS (
+           SELECT 1 FROM user_challenges uc
+           WHERE uc.user_id = $1
+             AND uc.challenge_id = c.id
+             AND uc.expires_at > NOW()
+         )`,
+      [userId],
+    );
+
+    // Seasonal: solo dentro de la ventana del catálogo, una vez por temporada
+    await conn.query(
+      `INSERT INTO user_challenges (user_id, challenge_id, target, expires_at)
+       SELECT $1, c.id, c.target, c.ends_at
+       FROM challenges c
+       WHERE c.type = 'seasonal'
+         AND c.is_active = true
+         AND c.starts_at <= NOW()
+         AND c.ends_at   > NOW()
+         AND NOT EXISTS (
+           SELECT 1 FROM user_challenges uc
+           WHERE uc.user_id = $1
+             AND uc.challenge_id = c.id
+             AND uc.expires_at >= c.ends_at
+         )`,
+      [userId],
+    );
+
+    if (ownsTransaction) await conn.query("COMMIT");
+  } catch (err) {
+    if (ownsTransaction) {
+      try { await conn.query("ROLLBACK"); } catch {}
+    }
+    console.error("Error en ensureActiveChallenges:", err);
+  } finally {
+    if (ownsTransaction) conn.release();
+  }
+}
+
+/**
+ * Incrementa el progreso de los retos activos del usuario según un evento.
+ *
+ * @param eventType — 'lesson_completion' | 'quiz_passed' | 'course_completed' | 'group_view'
+ * @param opts.courseCategory — necesario cuando eventType=course_completed para retos
+ *                              con kind='category_completed'
+ * @param opts.pointsEarned — si > 0, también incrementa retos kind='points_total'
+ *
+ * @returns array de retos recién completados [{ code, title, points }]
+ */
+export async function updateChallenges(userId, eventType, client, opts = {}) {
+  const { courseCategory, pointsEarned = 0 } = opts;
+
+  // Traemos todos los retos activos en una query
+  const active = await client.query(
+    `SELECT uc.id, uc.progress, uc.target,
+            c.criteria, c.points, c.code, c.title, c.type
+     FROM user_challenges uc
+     INNER JOIN challenges c ON c.id = uc.challenge_id
+     WHERE uc.user_id = $1
+       AND uc.completed = false
+       AND uc.expires_at > NOW()`,
+    [userId],
+  );
+
+  const completedChallenges = [];
+
+  for (const ch of active.rows) {
+    const kind = ch.criteria.kind;
+    let delta = 0;
+
+    // Match directo de eventType ↔ kind
+    if (kind === eventType) {
+      delta = 1;
+    } else if (kind === "category_completed" && eventType === "course_completed") {
+      // category_completed se dispara con course_completed pero filtra por categoría
+      if (ch.criteria.category === courseCategory) delta = 1;
+    } else if (kind === "points_total" && pointsEarned > 0) {
+      // points_total acumula puntos en lugar de incrementar 1
+      delta = pointsEarned;
+    }
+
+    if (delta === 0) continue;
+
+    const newProgress = Math.min(ch.progress + delta, ch.target);
+    const isCompleted = newProgress >= ch.target;
+
+    if (isCompleted) {
+      await client.query(
+        `UPDATE user_challenges
+         SET progress = $1, completed = true, completed_at = NOW()
+         WHERE id = $2 AND completed = false`,
+        [newProgress, ch.id],
+      );
+      // Otorga los puntos del reto
+      await awardPoints({
+        userId,
+        eventType: "challenge_completed",
+        sourceId: ch.id,
+        customPoints: ch.points,
+        client,
+      });
+      completedChallenges.push({
+        code: ch.code,
+        title: ch.title,
+        points: ch.points,
+      });
+    } else {
+      await client.query(
+        `UPDATE user_challenges SET progress = $1 WHERE id = $2`,
+        [newProgress, ch.id],
+      );
+    }
+  }
+
+  return completedChallenges;
+}
+
+/**
+ * Caso especial: streak_min se completa cuando el streak actual alcanza el target.
+ * Se llama después de awardPoints (cuando el streak puede haber cambiado).
+ */
+export async function checkStreakChallenges(userId, currentStreak, client) {
+  if (!currentStreak || currentStreak < 1) return [];
+
+  const active = await client.query(
+    `SELECT uc.id, uc.target, c.points, c.code, c.title
+     FROM user_challenges uc
+     INNER JOIN challenges c ON c.id = uc.challenge_id
+     WHERE uc.user_id = $1
+       AND uc.completed = false
+       AND uc.expires_at > NOW()
+       AND c.criteria->>'kind' = 'streak_min'
+       AND uc.target <= $2`,
+    [userId, currentStreak],
+  );
+
+  const completed = [];
+  for (const ch of active.rows) {
+    await client.query(
+      `UPDATE user_challenges
+       SET progress = target, completed = true, completed_at = NOW()
+       WHERE id = $1 AND completed = false`,
+      [ch.id],
+    );
+    await awardPoints({
+      userId,
+      eventType: "challenge_completed",
+      sourceId: ch.id,
+      customPoints: ch.points,
+      client,
+    });
+    completed.push({ code: ch.code, title: ch.title, points: ch.points });
+  }
+  return completed;
+}
+

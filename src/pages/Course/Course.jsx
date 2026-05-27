@@ -8,7 +8,7 @@ import { useAuth } from "../../hooks/useAuth";
 
 function Course() {
   const { lessons, course, completedLessons } = useLoaderData();
-  const { setTotalPoints } = useAuth();
+  const { setTotalPoints, setCurrentStreak } = useAuth();
   const [activeLesson, setActiveLesson] = useState(lessons?.[0] ?? null);
   const [quizFinished, setQuizFinished] = useState(false);
 
@@ -28,9 +28,12 @@ function Course() {
   async function handleLessonCompleted() {
     try {
       const result = await updateCourseProgress(course.id, activeLesson.id);
-      // Refresca el contador del Header sin recargar la página
+      // Refresca contadores del Header sin recargar
       if (result?.newTotalPoints != null) {
         setTotalPoints(result.newTotalPoints);
+      }
+      if (result?.newCurrentStreak != null) {
+        setCurrentStreak(result.newCurrentStreak);
       }
     } catch {
       //continue navigation

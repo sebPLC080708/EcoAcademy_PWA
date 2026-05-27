@@ -14,6 +14,7 @@ export function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
   const [pendingInvitationCount, setPendingInvitationCount] = useState(0);
   const [totalPoints, setTotalPoints] = useState(0);
+  const [currentStreak, setCurrentStreak] = useState(0);
 
   // On first render, check if a token exists and restore the session
   useEffect(() => {
@@ -42,6 +43,7 @@ export function AuthProvider({ children }) {
           Array.isArray(invitations) ? invitations.length : 0,
         );
         setTotalPoints(pointsData?.totalPoints ?? 0);
+        setCurrentStreak(pointsData?.currentStreak ?? 0);
       })
       .catch(() => localStorage.removeItem("token"))
       .finally(() => setIsLoading(false));
@@ -64,12 +66,14 @@ export function AuthProvider({ children }) {
     localStorage.setItem("token", token); //Persiste aunque la pagina se recargue
     setUser(user);
     setTotalPoints(user?.totalPoints ?? 0);
+    setCurrentStreak(user?.currentStreak ?? 0);
   }
 
   function logout() {
     localStorage.removeItem("token");
     setUser(null);
     setTotalPoints(0);
+    setCurrentStreak(0);
     setPendingInvitationCount(0);
   }
 
@@ -89,6 +93,7 @@ export function AuthProvider({ children }) {
     setUser(user);
     // El backend ya disparó evaluateBadges (early_adopter) y refrescó el total.
     setTotalPoints(user?.totalPoints ?? 0);
+    setCurrentStreak(user?.currentStreak ?? 0);
   }
 
   // Updates the local user state after the diagnostic is completed, so the
@@ -107,6 +112,8 @@ export function AuthProvider({ children }) {
     setPendingInvitationCount,
     totalPoints,
     setTotalPoints,
+    currentStreak,
+    setCurrentStreak,
     markDiagnosticTaken,
   };
 

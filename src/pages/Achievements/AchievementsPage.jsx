@@ -1,7 +1,10 @@
 import "./AchievementsPage.css";
 import { useLoaderData } from "react-router";
 import { BadgeGrid } from "../../components/BadgeGrid/BadgeGrid";
+import { ChallengeList } from "../../components/ChallengeList/ChallengeList";
+import { Leaderboard } from "../../components/Leaderboard/Leaderboard";
 import { PointsCounter } from "../../components/PointsCounter/PointsCounter";
+import { StreakBadge } from "../../components/StreakBadge/StreakBadge";
 
 function formatDate(value) {
   if (!value) return "—";
@@ -12,11 +15,24 @@ function formatDate(value) {
   });
 }
 
+function labelForSource(sourceType) {
+  switch (sourceType) {
+    case "lesson":    return "Lección completada";
+    case "quiz":      return "Quiz aprobado";
+    case "course":    return "Curso completado";
+    case "badge":     return "Insignia ganada";
+    case "challenge": return "Reto cumplido";
+    default:          return sourceType;
+  }
+}
+
 export function AchievementsPage() {
-  const { points, badges } = useLoaderData();
+  const { points, badges, challenges, leaderboard } = useLoaderData();
 
   const earnedBadges = badges.filter((b) => b.earned);
   const totalBadges = badges.length;
+  const activeChallenges = (challenges ?? []).filter((c) => !c.completed);
+  const recentlyDone = (challenges ?? []).filter((c) => c.completed);
 
   return (
     <section className="ach-shell">
@@ -35,6 +51,13 @@ export function AchievementsPage() {
               variant="large"
             />
 
+            {points?.currentStreak > 0 && (
+              <StreakBadge
+                streak={points.currentStreak}
+                variant="large"
+              />
+            )}
+
             <div className="ach-stat-card">
               <span className="ach-stat-value">
                 {earnedBadges.length}
@@ -51,21 +74,43 @@ export function AchievementsPage() {
                 Racha máxima (días seguidos)
               </span>
             </div>
-
-            <div className="ach-stat-card">
-              <span className="ach-stat-value">
-                {points?.currentStreak ?? 0}
-              </span>
-              <span className="ach-stat-label">Racha actual</span>
-            </div>
           </div>
         </div>
       </header>
 
       <div className="ach-body">
         <div className="ach-body-inner">
-          <BadgeGrid badges={badges} groupBy="category" size="lg" showNames />
+          {/* ── Retos activos ── */}
+          {activeChallenges.length > 0 && (
+            <section className="ach-section">
+              <h2 className="ach-section-title">Retos activos</h2>
+              <ChallengeList challenges={activeChallenges} />
+            </section>
+          )}
 
+          {/* ── Leaderboard del grupo ── */}
+          {leaderboard && leaderboard.length > 0 && (
+            <section className="ach-section">
+              <h2 className="ach-section-title">Ranking de tu grupo</h2>
+              <Leaderboard entries={leaderboard} />
+            </section>
+          )}
+
+          {/* ── Catálogo de badges ── */}
+          <section className="ach-section">
+            <h2 className="ach-section-title">Insignias</h2>
+            <BadgeGrid badges={badges} groupBy="category" size="lg" showNames />
+          </section>
+
+          {/* ── Retos cumplidos esta semana ── */}
+          {recentlyDone.length > 0 && (
+            <section className="ach-section">
+              <h2 className="ach-section-title">Retos cumplidos esta semana</h2>
+              <ChallengeList challenges={recentlyDone} />
+            </section>
+          )}
+
+          {/* ── Actividad reciente ── */}
           {points?.recentEvents && points.recentEvents.length > 0 && (
             <section className="ach-recent">
               <h2 className="ach-recent-title">Actividad reciente</h2>
@@ -90,21 +135,4 @@ export function AchievementsPage() {
       </div>
     </section>
   );
-}
-
-function labelForSource(sourceType) {
-  switch (sourceType) {
-    case "lesson":
-      return "Lección completada";
-    case "quiz":
-      return "Quiz aprobado";
-    case "course":
-      return "Curso completado";
-    case "badge":
-      return "Insignia ganada";
-    case "challenge":
-      return "Reto cumplido";
-    default:
-      return sourceType;
-  }
 }

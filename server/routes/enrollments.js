@@ -1,5 +1,10 @@
 import { Router } from "express";
-import { awardPoints, evaluateBadges } from "../services/pointEngine.js";
+import {
+  awardPoints,
+  evaluateBadges,
+  updateChallenges,
+  checkStreakChallenges,
+} from "../services/pointEngine.js";
 import pool from "../db.js";
 import { requireAuth } from "../middleware/auth.js";
 
@@ -47,23 +52,26 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
     const wasFirstCompletion = insertionResult.rows.length > 0;
 
     // 3. Otorgar puntos solo si fue la primera vez que se completa esta lección
+    let lessonEventType = null;
+    let lastCurrentStreak = null;
     if (wasFirstCompletion) {
       const categoryQuery = await client.query(
         `SELECT category FROM lessons WHERE id = $1`,
         [lessonId],
       );
       const category = categoryQuery.rows[0]?.category;
-      const eventType =
+      lessonEventType =
         category === "quiz" ? "quiz_passed" : "lesson_completion";
 
       const lessonAward = await awardPoints({
         userId,
-        eventType,
+        eventType: lessonEventType,
         sourceId: Number(lessonId),
         client,
       });
       pointsAwarded += lessonAward.points;
       newTotalPoints = lessonAward.totalPoints;
+      lastCurrentStreak = lessonAward.currentStreak;
     }
 
     // 4. Recalcular progreso del curso
@@ -103,11 +111,8 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
     );
 
     // 6. Bonus por terminar curso — solo en la transición false→true real.
-    if (
-      completed &&
-      wasNotCompletedBefore &&
-      wasFirstCompletion
-    ) {
+    let courseCategory = null;
+    if (completed && wasNotCompletedBefore && wasFirstCompletion) {
       const courseAward = await awardPoints({
         userId,
         eventType: "course_completed",
@@ -116,14 +121,67 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
       });
       pointsAwarded += courseAward.points;
       newTotalPoints = courseAward.totalPoints;
+      lastCurrentStreak = courseAward.currentStreak;
+
+      // Capturar categoría para category_completed challenges
+      const catQuery = await client.query(
+        `SELECT category FROM courses WHERE id = $1`,
+        [courseId],
+      );
+      courseCategory = catQuery.rows[0]?.category;
     }
 
-    // 7. Evaluar badges al final — ve los streaks/totals/completions ya actualizados.
-    // Los puntos de badges ganados se suman a pointsAwarded y refrescamos el total.
+    // 7. Actualizar retos (challenges)
+    const newChallenges = [];
+
+    if (lessonEventType) {
+      // Incrementa retos diarios/semanales que matchean el evento
+      const completedCh = await updateChallenges(
+        userId,
+        lessonEventType,
+        client,
+        { pointsEarned: 0 },
+      );
+      newChallenges.push(...completedCh);
+    }
+
+    if (completed && wasNotCompletedBefore && wasFirstCompletion) {
+      // weekly_1_course, seasonal_earth_day, seasonal_category_completed
+      const completedCh = await updateChallenges(
+        userId,
+        "course_completed",
+        client,
+        { courseCategory, pointsEarned: 0 },
+      );
+      newChallenges.push(...completedCh);
+    }
+
+    // Acumular puntos en weekly_200_points (kind=points_total)
+    if (pointsAwarded > 0) {
+      const completedCh = await updateChallenges(userId, "points_total", client, {
+        pointsEarned: pointsAwarded,
+      });
+      newChallenges.push(...completedCh);
+    }
+
+    // Verificar streak_min challenges si el streak cambió
+    if (lastCurrentStreak != null) {
+      const completedCh = await checkStreakChallenges(
+        userId,
+        lastCurrentStreak,
+        client,
+      );
+      newChallenges.push(...completedCh);
+    }
+
+    // 8. Evaluar badges al final — ve streaks/totals/completions actualizados
     const newBadges = await evaluateBadges(userId, client);
-    if (newBadges.length > 0) {
-      const badgePoints = newBadges.reduce((sum, b) => sum + b.points, 0);
-      pointsAwarded += badgePoints;
+
+    // 9. Refrescar total final si algo nuevo otorgó puntos
+    if (newChallenges.length > 0 || newBadges.length > 0) {
+      const challengePoints = newChallenges.reduce((s, c) => s + c.points, 0);
+      const badgePoints = newBadges.reduce((s, b) => s + b.points, 0);
+      pointsAwarded += challengePoints + badgePoints;
       const fresh = await client.query(
         `SELECT total_points AS "totalPoints" FROM users WHERE id = $1`,
         [userId],
@@ -138,7 +196,9 @@ router.patch("/update/:courseId", requireAuth, async (req, res) => {
       completed,
       pointsAwarded,
       newTotalPoints,
+      newCurrentStreak: lastCurrentStreak,
       newBadges,
+      newChallenges,
     });
   } catch (err) {
     try {

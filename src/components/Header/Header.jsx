@@ -3,6 +3,7 @@ import { Link, useMatches } from "react-router";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { PointsCounter } from "../PointsCounter/PointsCounter";
+import { StreakBadge } from "../StreakBadge/StreakBadge";
 import logo from "../../assets/images/logo_horizontal_blanco.svg";
 import logoCurso from "../../assets/images/logo_ind.png";
 
@@ -18,8 +19,14 @@ function Header() {
     ? activeMatch.handle.cId(activeMatch.loaderData)
     : null;
 
-  const { isAuthenticated, user, logout, pendingInvitationCount, totalPoints } =
-    useAuth();
+  const {
+    isAuthenticated,
+    user,
+    logout,
+    pendingInvitationCount,
+    totalPoints,
+    currentStreak,
+  } = useAuth();
   const pendingCount = pendingInvitationCount;
   const [menuOpen, setMenuOpen] = useState(false);
   const [roleMenuOpen, setRoleMenuOpen] = useState(false);
@@ -97,7 +104,10 @@ function Header() {
                 Hola {user.name}
               </Link>
               {isStudent && (
-                <PointsCounter points={totalPoints} variant="compact" />
+                <>
+                  <PointsCounter points={totalPoints} variant="compact" />
+                  <StreakBadge streak={currentStreak} variant="compact" />
+                </>
               )}
               <Link to="/dashboard" className="nav-link nav-link--with-badge">
                 Dashboard
@@ -230,7 +240,10 @@ function Header() {
                 >
                   Hola {user.name}
                   {isStudent && (
-                    <PointsCounter points={totalPoints} variant="compact" />
+                    <>
+                      <PointsCounter points={totalPoints} variant="compact" />
+                      <StreakBadge streak={currentStreak} variant="compact" />
+                    </>
                   )}
                 </Link>
                 <Link

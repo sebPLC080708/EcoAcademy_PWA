@@ -4,10 +4,11 @@ import { useInvitations } from "../../hooks/useInvitations.js";
 import { InvitationCard } from "../../components/InvitationCard/InvitationCard.jsx";
 import CourseCard from "../../components/CourseCard/CourseCard";
 import { BadgeGrid } from "../../components/BadgeGrid/BadgeGrid";
+import { ChallengeList } from "../../components/ChallengeList/ChallengeList";
 import { useAuth } from "../../hooks/useAuth";
 
 function Dashboard() {
-  const { courses, pendingInvitations, badges } = useLoaderData();
+  const { courses, pendingInvitations, badges, challenges } = useLoaderData();
   const { user } = useAuth();
   const navigate = useNavigate();
   const { invitations, error, handleAccept, handleReject } =
@@ -17,6 +18,9 @@ function Dashboard() {
   // Tomamos los 6 destacados (ya vienen ordenados por earned DESC)
   const earnedBadges = (badges ?? []).filter((b) => b.earned);
   const featuredBadges = (badges ?? []).slice(0, 6);
+
+  // Retos: activos primero, luego completados (orden viene del backend)
+  const activeChallenges = (challenges ?? []).filter((c) => !c.completed);
 
   return (
     <section className="main">
@@ -50,6 +54,20 @@ function Dashboard() {
             </div>
           </div>
         </div>
+      )}
+
+      {isStudent && activeChallenges.length > 0 && (
+        <section className="dash-challenges">
+          <div className="dash-challenges-header">
+            <div>
+              <h2 className="dash-challenges-title">Tus retos activos</h2>
+              <p className="dash-challenges-subtitle">
+                Complétalos antes de que expiren para ganar puntos extra.
+              </p>
+            </div>
+          </div>
+          <ChallengeList challenges={activeChallenges} />
+        </section>
       )}
 
       {courses.length === 0 ? (
