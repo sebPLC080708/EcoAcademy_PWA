@@ -44,9 +44,9 @@ export function Footer() {
           reservados.
         </p>
         <div className="footer-socials">
-          {/* <span className="social-icon">𝕏</span>
+          <span className="social-icon">𝕏</span>
           <span className="social-icon">🔗</span>
-          <span className="social-icon">📸</span> */}
+          <span className="social-icon">📸</span>
         </div>
       </div>
     </footer>
